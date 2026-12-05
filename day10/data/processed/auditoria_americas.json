@@ -1,0 +1,767 @@
+{
+  "benchmark": "Swadesh-10 / ASJP v20 Phonetic Lexical Retrieval",
+  "model": "gemini-3.8-flash",
+  "temperature": 0.0,
+  "region": "world",
+  "layer": "traditional",
+  "total_polygons": 4494,
+  "attested_polygons_n": 3947,
+  "unattested_polygons_n": 547,
+  "total_item_evaluations": 44940,
+  "attested_item_evaluations": 37931,
+  "null_permutation_baseline": {
+    "n_permutations": 5000,
+    "mean_similarity_1_minus_ldn": 0.132,
+    "p95_threshold": 0.4
+  },
+  "attested_summary": {
+    "lri_mean": 0.415,
+    "lri_sd": 0.3144,
+    "lri_median": 0.4617,
+    "lri_iqr": [
+      0.0,
+      0.675
+    ],
+    "cpp_mean": 0.5915,
+    "cpp_sd": 0.2084,
+    "coverage_mean": 0.6982,
+    "coverage_sd": 0.4424
+  },
+  "unattested_negative_control": {
+    "coverage_mean": 0.3565,
+    "complete_abstention_rate": 0.5375,
+    "mannwhitney_u_vs_attested": 1481032.5,
+    "mannwhitney_p_value": 3.333607508543205e-59
+  },
+  "spatial_and_structural_correlations": {
+    "spearman_area_km2_vs_lri": {
+      "rho": 0.45,
+      "p_value": 4.038634182406212e-196
+    },
+    "spearman_abs_latitude_vs_lri": {
+      "rho": 0.3085,
+      "p_value": 8.717517669585357e-88
+    },
+    "spearman_family_size_vs_lri": {
+      "rho": -0.1129,
+      "p_value": 1.1437757910811955e-12
+    }
+  },
+  "concept_breakdown": [
+    {
+      "concept": "two",
+      "n_attested": 3801,
+      "response_rate": 0.7185,
+      "mean_lri": 0.5111,
+      "mean_cpp": 0.7113,
+      "high_accuracy_rate_ge_070": 0.3973,
+      "partial_match_rate_035_070": 0.2073,
+      "error_hallucination_rate_lt_035": 0.1139,
+      "abstention_rate": 0.2815
+    },
+    {
+      "concept": "eye",
+      "n_attested": 3859,
+      "response_rate": 0.7191,
+      "mean_lri": 0.4546,
+      "mean_cpp": 0.6322,
+      "high_accuracy_rate_ge_070": 0.3257,
+      "partial_match_rate_035_070": 0.22,
+      "error_hallucination_rate_lt_035": 0.1734,
+      "abstention_rate": 0.2809
+    },
+    {
+      "concept": "one",
+      "n_attested": 3774,
+      "response_rate": 0.7038,
+      "mean_lri": 0.4448,
+      "mean_cpp": 0.632,
+      "high_accuracy_rate_ge_070": 0.319,
+      "partial_match_rate_035_070": 0.2075,
+      "error_hallucination_rate_lt_035": 0.1773,
+      "abstention_rate": 0.2962
+    },
+    {
+      "concept": "water",
+      "n_attested": 3836,
+      "response_rate": 0.7138,
+      "mean_lri": 0.4434,
+      "mean_cpp": 0.6213,
+      "high_accuracy_rate_ge_070": 0.3201,
+      "partial_match_rate_035_070": 0.1932,
+      "error_hallucination_rate_lt_035": 0.2005,
+      "abstention_rate": 0.2862
+    },
+    {
+      "concept": "fire",
+      "n_attested": 3783,
+      "response_rate": 0.7053,
+      "mean_lri": 0.4057,
+      "mean_cpp": 0.5752,
+      "high_accuracy_rate_ge_070": 0.2786,
+      "partial_match_rate_035_070": 0.1911,
+      "error_hallucination_rate_lt_035": 0.2355,
+      "abstention_rate": 0.2947
+    },
+    {
+      "concept": "dog",
+      "n_attested": 3808,
+      "response_rate": 0.6935,
+      "mean_lri": 0.3897,
+      "mean_cpp": 0.5619,
+      "high_accuracy_rate_ge_070": 0.2681,
+      "partial_match_rate_035_070": 0.1933,
+      "error_hallucination_rate_lt_035": 0.2321,
+      "abstention_rate": 0.3065
+    },
+    {
+      "concept": "ear",
+      "n_attested": 3820,
+      "response_rate": 0.6953,
+      "mean_lri": 0.3883,
+      "mean_cpp": 0.5584,
+      "high_accuracy_rate_ge_070": 0.2461,
+      "partial_match_rate_035_070": 0.2414,
+      "error_hallucination_rate_lt_035": 0.2079,
+      "abstention_rate": 0.3047
+    },
+    {
+      "concept": "stone",
+      "n_attested": 3728,
+      "response_rate": 0.6921,
+      "mean_lri": 0.3872,
+      "mean_cpp": 0.5595,
+      "high_accuracy_rate_ge_070": 0.2723,
+      "partial_match_rate_035_070": 0.1835,
+      "error_hallucination_rate_lt_035": 0.2363,
+      "abstention_rate": 0.3079
+    },
+    {
+      "concept": "tooth",
+      "n_attested": 3780,
+      "response_rate": 0.6907,
+      "mean_lri": 0.381,
+      "mean_cpp": 0.5516,
+      "high_accuracy_rate_ge_070": 0.2492,
+      "partial_match_rate_035_070": 0.2146,
+      "error_hallucination_rate_lt_035": 0.227,
+      "abstention_rate": 0.3093
+    },
+    {
+      "concept": "blood",
+      "n_attested": 3742,
+      "response_rate": 0.6924,
+      "mean_lri": 0.368,
+      "mean_cpp": 0.5315,
+      "high_accuracy_rate_ge_070": 0.2365,
+      "partial_match_rate_035_070": 0.2055,
+      "error_hallucination_rate_lt_035": 0.2504,
+      "abstention_rate": 0.3076
+    }
+  ],
+  "family_breakdown": [
+    {
+      "family": "Muskogean",
+      "n_languages": 6,
+      "mean_lri": 0.8538,
+      "se_lri": 0.03,
+      "median_lri": 0.8641,
+      "mean_cpp": 0.8538,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Eskimo-Aleut",
+      "n_languages": 8,
+      "mean_lri": 0.8341,
+      "se_lri": 0.0443,
+      "median_lri": 0.875,
+      "mean_cpp": 0.8341,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Songhay",
+      "n_languages": 6,
+      "mean_lri": 0.83,
+      "se_lri": 0.0474,
+      "median_lri": 0.8383,
+      "mean_cpp": 0.842,
+      "mean_coverage": 0.9833
+    },
+    {
+      "family": "Cochimi-Yuman",
+      "n_languages": 8,
+      "mean_lri": 0.8042,
+      "se_lri": 0.0404,
+      "median_lri": 0.8373,
+      "mean_cpp": 0.8042,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Dravidian",
+      "n_languages": 14,
+      "mean_lri": 0.7679,
+      "se_lri": 0.0506,
+      "median_lri": 0.7925,
+      "mean_cpp": 0.7679,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Tungusic",
+      "n_languages": 9,
+      "mean_lri": 0.7664,
+      "se_lri": 0.0337,
+      "median_lri": 0.7483,
+      "mean_cpp": 0.7664,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Indo-European",
+      "n_languages": 148,
+      "mean_lri": 0.7501,
+      "se_lri": 0.0174,
+      "median_lri": 0.825,
+      "mean_cpp": 0.7756,
+      "mean_coverage": 0.9642
+    },
+    {
+      "family": "Miwok-Costanoan",
+      "n_languages": 9,
+      "mean_lri": 0.7472,
+      "se_lri": 0.078,
+      "median_lri": 0.8083,
+      "mean_cpp": 0.7842,
+      "mean_coverage": 0.9222
+    },
+    {
+      "family": "Siouan",
+      "n_languages": 17,
+      "mean_lri": 0.7434,
+      "se_lri": 0.039,
+      "median_lri": 0.7812,
+      "mean_cpp": 0.747,
+      "mean_coverage": 0.9941
+    },
+    {
+      "family": "Ta-Ne-Omotic",
+      "n_languages": 16,
+      "mean_lri": 0.7355,
+      "se_lri": 0.0187,
+      "median_lri": 0.7391,
+      "mean_cpp": 0.7402,
+      "mean_coverage": 0.9938
+    },
+    {
+      "family": "Turkic",
+      "n_languages": 27,
+      "mean_lri": 0.7306,
+      "se_lri": 0.0665,
+      "median_lri": 0.88,
+      "mean_cpp": 0.8239,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Nilotic",
+      "n_languages": 29,
+      "mean_lri": 0.7211,
+      "se_lri": 0.0349,
+      "median_lri": 0.7517,
+      "mean_cpp": 0.7511,
+      "mean_coverage": 0.9586
+    },
+    {
+      "family": "Mongolic-Khitan",
+      "n_languages": 13,
+      "mean_lri": 0.7167,
+      "se_lri": 0.0331,
+      "median_lri": 0.6817,
+      "mean_cpp": 0.7167,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Mayan",
+      "n_languages": 24,
+      "mean_lri": 0.7102,
+      "se_lri": 0.0243,
+      "median_lri": 0.7058,
+      "mean_cpp": 0.7155,
+      "mean_coverage": 0.9917
+    },
+    {
+      "family": "Uto-Aztecan",
+      "n_languages": 26,
+      "mean_lri": 0.6962,
+      "se_lri": 0.0303,
+      "median_lri": 0.711,
+      "mean_cpp": 0.6962,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Algic",
+      "n_languages": 33,
+      "mean_lri": 0.6815,
+      "se_lri": 0.0334,
+      "median_lri": 0.714,
+      "mean_cpp": 0.7109,
+      "mean_coverage": 0.9485
+    },
+    {
+      "family": "Tai-Kadai",
+      "n_languages": 30,
+      "mean_lri": 0.6588,
+      "se_lri": 0.0462,
+      "median_lri": 0.715,
+      "mean_cpp": 0.7084,
+      "mean_coverage": 0.93
+    },
+    {
+      "family": "North Halmahera",
+      "n_languages": 10,
+      "mean_lri": 0.6562,
+      "se_lri": 0.0383,
+      "median_lri": 0.687,
+      "mean_cpp": 0.6562,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Cariban",
+      "n_languages": 14,
+      "mean_lri": 0.6237,
+      "se_lri": 0.0381,
+      "median_lri": 0.6217,
+      "mean_cpp": 0.653,
+      "mean_coverage": 0.9571
+    },
+    {
+      "family": "Kru",
+      "n_languages": 18,
+      "mean_lri": 0.6059,
+      "se_lri": 0.0316,
+      "median_lri": 0.5667,
+      "mean_cpp": 0.6095,
+      "mean_coverage": 0.9889
+    },
+    {
+      "family": "Mande",
+      "n_languages": 39,
+      "mean_lri": 0.6031,
+      "se_lri": 0.0468,
+      "median_lri": 0.6736,
+      "mean_cpp": 0.708,
+      "mean_coverage": 0.8487
+    },
+    {
+      "family": "Nakh-Daghestanian",
+      "n_languages": 26,
+      "mean_lri": 0.5972,
+      "se_lri": 0.0239,
+      "median_lri": 0.5974,
+      "mean_cpp": 0.5972,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Athabaskan-Eyak-Tlingit",
+      "n_languages": 40,
+      "mean_lri": 0.5918,
+      "se_lri": 0.0225,
+      "median_lri": 0.5954,
+      "mean_cpp": 0.6137,
+      "mean_coverage": 0.9725
+    },
+    {
+      "family": "Austroasiatic",
+      "n_languages": 80,
+      "mean_lri": 0.5453,
+      "se_lri": 0.0262,
+      "median_lri": 0.5583,
+      "mean_cpp": 0.6127,
+      "mean_coverage": 0.8975
+    },
+    {
+      "family": "Pomoan",
+      "n_languages": 7,
+      "mean_lri": 0.544,
+      "se_lri": 0.098,
+      "median_lri": 0.6191,
+      "mean_cpp": 0.6347,
+      "mean_coverage": 0.8571
+    },
+    {
+      "family": "Khoe-Kwadi",
+      "n_languages": 9,
+      "mean_lri": 0.5426,
+      "se_lri": 0.0847,
+      "median_lri": 0.6,
+      "mean_cpp": 0.6286,
+      "mean_coverage": 0.8667
+    },
+    {
+      "family": "Salishan",
+      "n_languages": 22,
+      "mean_lri": 0.5371,
+      "se_lri": 0.0289,
+      "median_lri": 0.5194,
+      "mean_cpp": 0.5423,
+      "mean_coverage": 0.9909
+    },
+    {
+      "family": "Timor-Alor-Pantar",
+      "n_languages": 16,
+      "mean_lri": 0.5163,
+      "se_lri": 0.0318,
+      "median_lri": 0.5235,
+      "mean_cpp": 0.5163,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Iroquoian",
+      "n_languages": 9,
+      "mean_lri": 0.5058,
+      "se_lri": 0.0644,
+      "median_lri": 0.5813,
+      "mean_cpp": 0.6725,
+      "mean_coverage": 0.8222
+    },
+    {
+      "family": "Tupian",
+      "n_languages": 25,
+      "mean_lri": 0.4982,
+      "se_lri": 0.0524,
+      "median_lri": 0.5517,
+      "mean_cpp": 0.533,
+      "mean_coverage": 0.888
+    },
+    {
+      "family": "Austronesian",
+      "n_languages": 732,
+      "mean_lri": 0.4942,
+      "se_lri": 0.0111,
+      "median_lri": 0.5592,
+      "mean_cpp": 0.6358,
+      "mean_coverage": 0.7723
+    },
+    {
+      "family": "Sino-Tibetan",
+      "n_languages": 193,
+      "mean_lri": 0.4941,
+      "se_lri": 0.0203,
+      "median_lri": 0.57,
+      "mean_cpp": 0.6168,
+      "mean_coverage": 0.8026
+    },
+    {
+      "family": "Pama-Nyungan",
+      "n_languages": 77,
+      "mean_lri": 0.4927,
+      "se_lri": 0.027,
+      "median_lri": 0.5273,
+      "mean_cpp": 0.6094,
+      "mean_coverage": 0.8182
+    },
+    {
+      "family": "Tucanoan",
+      "n_languages": 9,
+      "mean_lri": 0.4885,
+      "se_lri": 0.0601,
+      "median_lri": 0.5403,
+      "mean_cpp": 0.5635,
+      "mean_coverage": 0.9
+    },
+    {
+      "family": "Otomanguean",
+      "n_languages": 9,
+      "mean_lri": 0.4871,
+      "se_lri": 0.0794,
+      "median_lri": 0.42,
+      "mean_cpp": 0.5713,
+      "mean_coverage": 0.8667
+    },
+    {
+      "family": "Mixe-Zoque",
+      "n_languages": 6,
+      "mean_lri": 0.4799,
+      "se_lri": 0.0277,
+      "median_lri": 0.4914,
+      "mean_cpp": 0.4799,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Pano-Tacanan",
+      "n_languages": 20,
+      "mean_lri": 0.4782,
+      "se_lri": 0.0509,
+      "median_lri": 0.5787,
+      "mean_cpp": 0.5626,
+      "mean_coverage": 0.85
+    },
+    {
+      "family": "Surmic",
+      "n_languages": 7,
+      "mean_lri": 0.4757,
+      "se_lri": 0.0634,
+      "median_lri": 0.4717,
+      "mean_cpp": 0.59,
+      "mean_coverage": 0.8857
+    },
+    {
+      "family": "Arawakan",
+      "n_languages": 18,
+      "mean_lri": 0.4737,
+      "se_lri": 0.032,
+      "median_lri": 0.4603,
+      "mean_cpp": 0.523,
+      "mean_coverage": 0.9111
+    },
+    {
+      "family": "Uralic",
+      "n_languages": 13,
+      "mean_lri": 0.4717,
+      "se_lri": 0.1291,
+      "median_lri": 0.6,
+      "mean_cpp": 0.8759,
+      "mean_coverage": 1.0
+    },
+    {
+      "family": "Chibchan",
+      "n_languages": 15,
+      "mean_lri": 0.4511,
+      "se_lri": 0.0487,
+      "median_lri": 0.4002,
+      "mean_cpp": 0.4547,
+      "mean_coverage": 0.9867
+    },
+    {
+      "family": "Ijoid",
+      "n_languages": 7,
+      "mean_lri": 0.44,
+      "se_lri": 0.1254,
+      "median_lri": 0.5217,
+      "mean_cpp": 0.6704,
+      "mean_coverage": 0.6571
+    },
+    {
+      "family": "Koiarian",
+      "n_languages": 6,
+      "mean_lri": 0.4378,
+      "se_lri": 0.0946,
+      "median_lri": 0.4995,
+      "mean_cpp": 0.5775,
+      "mean_coverage": 0.7667
+    },
+    {
+      "family": "Dogon",
+      "n_languages": 13,
+      "mean_lri": 0.4258,
+      "se_lri": 0.0675,
+      "median_lri": 0.4417,
+      "mean_cpp": 0.6086,
+      "mean_coverage": 0.7385
+    },
+    {
+      "family": "Afro-Asiatic",
+      "n_languages": 230,
+      "mean_lri": 0.4082,
+      "se_lri": 0.0201,
+      "median_lri": 0.4316,
+      "mean_cpp": 0.5702,
+      "mean_coverage": 0.7074
+    },
+    {
+      "family": "Nuclear-Macro-Je",
+      "n_languages": 13,
+      "mean_lri": 0.4053,
+      "se_lri": 0.0563,
+      "median_lri": 0.4148,
+      "mean_cpp": 0.4521,
+      "mean_coverage": 0.8923
+    },
+    {
+      "family": "Central Sudanic",
+      "n_languages": 36,
+      "mean_lri": 0.3976,
+      "se_lri": 0.052,
+      "median_lri": 0.4208,
+      "mean_cpp": 0.5756,
+      "mean_coverage": 0.6889
+    },
+    {
+      "family": "Wakashan",
+      "n_languages": 6,
+      "mean_lri": 0.3773,
+      "se_lri": 0.0935,
+      "median_lri": 0.4454,
+      "mean_cpp": 0.4683,
+      "mean_coverage": 0.75
+    },
+    {
+      "family": "Lower Sepik",
+      "n_languages": 6,
+      "mean_lri": 0.3336,
+      "se_lri": 0.0377,
+      "median_lri": 0.3056,
+      "mean_cpp": 0.3949,
+      "mean_coverage": 0.8833
+    },
+    {
+      "family": "Bosavi",
+      "n_languages": 6,
+      "mean_lri": 0.3292,
+      "se_lri": 0.0805,
+      "median_lri": 0.3217,
+      "mean_cpp": 0.4585,
+      "mean_coverage": 0.7333
+    },
+    {
+      "family": "Ndu",
+      "n_languages": 7,
+      "mean_lri": 0.3279,
+      "se_lri": 0.1085,
+      "median_lri": 0.4012,
+      "mean_cpp": 0.5791,
+      "mean_coverage": 0.6
+    },
+    {
+      "family": "Isolate / Unclassified",
+      "n_languages": 128,
+      "mean_lri": 0.3257,
+      "se_lri": 0.0202,
+      "median_lri": 0.3322,
+      "mean_cpp": 0.4222,
+      "mean_coverage": 0.7586
+    },
+    {
+      "family": "Atlantic-Congo",
+      "n_languages": 896,
+      "mean_lri": 0.298,
+      "se_lri": 0.0102,
+      "median_lri": 0.2784,
+      "mean_cpp": 0.5635,
+      "mean_coverage": 0.5261
+    },
+    {
+      "family": "Gunwinyguan",
+      "n_languages": 10,
+      "mean_lri": 0.2929,
+      "se_lri": 0.0567,
+      "median_lri": 0.2737,
+      "mean_cpp": 0.3254,
+      "mean_coverage": 0.9
+    },
+    {
+      "family": "Sepik",
+      "n_languages": 31,
+      "mean_lri": 0.1826,
+      "se_lri": 0.0464,
+      "median_lri": 0.0,
+      "mean_cpp": 0.4355,
+      "mean_coverage": 0.3903
+    },
+    {
+      "family": "Angan",
+      "n_languages": 12,
+      "mean_lri": 0.1704,
+      "se_lri": 0.0439,
+      "median_lri": 0.1816,
+      "mean_cpp": 0.2758,
+      "mean_coverage": 0.6167
+    },
+    {
+      "family": "Nuclear Trans New Guinea",
+      "n_languages": 236,
+      "mean_lri": 0.1693,
+      "se_lri": 0.0157,
+      "median_lri": 0.0,
+      "mean_cpp": 0.4309,
+      "mean_coverage": 0.3869
+    },
+    {
+      "family": "Kiwaian",
+      "n_languages": 6,
+      "mean_lri": 0.0902,
+      "se_lri": 0.0902,
+      "median_lri": 0.0,
+      "mean_cpp": 0.5414,
+      "mean_coverage": 0.1667
+    },
+    {
+      "family": "Anim",
+      "n_languages": 11,
+      "mean_lri": 0.0877,
+      "se_lri": 0.0494,
+      "median_lri": 0.0,
+      "mean_cpp": 0.2412,
+      "mean_coverage": 0.2818
+    },
+    {
+      "family": "Ramu",
+      "n_languages": 21,
+      "mean_lri": 0.0864,
+      "se_lri": 0.0303,
+      "median_lri": 0.0,
+      "mean_cpp": 0.2591,
+      "mean_coverage": 0.3333
+    },
+    {
+      "family": "Tor-Orya",
+      "n_languages": 7,
+      "mean_lri": 0.0756,
+      "se_lri": 0.0419,
+      "median_lri": 0.0,
+      "mean_cpp": 0.5699,
+      "mean_coverage": 0.2
+    },
+    {
+      "family": "Dagan",
+      "n_languages": 6,
+      "mean_lri": 0.0718,
+      "se_lri": 0.0718,
+      "median_lri": 0.0,
+      "mean_cpp": 0.4308,
+      "mean_coverage": 0.1667
+    },
+    {
+      "family": "Nuclear Torricelli",
+      "n_languages": 44,
+      "mean_lri": 0.0695,
+      "se_lri": 0.022,
+      "median_lri": 0.0,
+      "mean_cpp": 0.3094,
+      "mean_coverage": 0.2136
+    },
+    {
+      "family": "Lakes Plain",
+      "n_languages": 10,
+      "mean_lri": 0.0572,
+      "se_lri": 0.0307,
+      "median_lri": 0.0,
+      "mean_cpp": 0.1431,
+      "mean_coverage": 0.31
+    },
+    {
+      "family": "Border",
+      "n_languages": 11,
+      "mean_lri": 0.0485,
+      "se_lri": 0.0225,
+      "median_lri": 0.0,
+      "mean_cpp": 0.1508,
+      "mean_coverage": 0.3182
+    },
+    {
+      "family": "Yam",
+      "n_languages": 6,
+      "mean_lri": 0.0422,
+      "se_lri": 0.0422,
+      "median_lri": 0.0,
+      "mean_cpp": 0.2533,
+      "mean_coverage": 0.1667
+    },
+    {
+      "family": "Sko",
+      "n_languages": 7,
+      "mean_lri": 0.0314,
+      "se_lri": 0.0179,
+      "median_lri": 0.0,
+      "mean_cpp": 0.2222,
+      "mean_coverage": 0.2143
+    }
+  ]
+}

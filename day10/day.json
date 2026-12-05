@@ -1,0 +1,29 @@
+{
+  "day": 10,
+  "date": "2026-11-10",
+  "theme": "Prompting only",
+  "concept": "El silencio de los tokens: La presencia latente de las lenguas indígenas de América en un LLM",
+  "sources": [
+    {
+      "id": "glottography",
+      "label": "Glottography dataset derived from Asher and Moseley 2007 Atlas of the World's Languages",
+      "page": "https://github.com/Glottography/asher2007world",
+      "url": "https://raw.githubusercontent.com/Glottography/asher2007world/main/cldf/traditional/languages.geojson",
+      "filename": "languages_traditional.geojson",
+      "format": "geojson",
+      "required": true,
+      "attribution": "Asher & Moseley (2007) / The Glottography Consortium (CC-BY 4.0)",
+      "instructions": "Traditional language polygons covering the Americas; mapped to Glottocodes."
+    }
+  ],
+  "steps": [
+    "Descargar el dataset vectorial de Glottography (Asher & Moseley 2007) con los 669 territorios ancestrales de las Américas.",
+    "Sondear a Gemini (gemini-2.0-flash) mediante prompts estructurados sin acceso a internet para evaluar oralidad, retención léxica de 'Agua' y sintaxis.",
+    "Guardar respuestas en JSONL con caché incremental para garantizar reproducibilidad y auditoría completa.",
+    "Calcular métricas de latencia digital y clasificar polígonos por categoría epistemológica.",
+    "Renderizar la lámina cartográfica continental en proyección Equal Earth Americas con tipografía y dashboard analítico integrado."
+  ],
+  "special_rules": [
+    "Sondeo paramétrico sin acceso a internet; registrar el modelo exacto, temperatura y prompts."
+  ]
+}

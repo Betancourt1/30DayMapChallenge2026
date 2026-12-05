@@ -1,0 +1,417 @@
+title,family,glottocode,water_word_clean,water_word_confidence,sample_phrase
+Algonquin,Algic,algo1255,nipi,3,Kwe kwe (Hello)
+Arapaho,Algic,arap1274,nec,3,Héébe (Hello)
+Atikamekw,Algic,atik1240,nipi,3,"Kwe, tan ecinikasoian? (Hello, what is your name?)"
+Carolina Algonquian,Algic,caro1243,umpe,2,
+Central Ojibwa,Algic,cent2136,nibi,3,Aaniin (Hello)
+Cheyenne,Algic,chey1247,mahpe,3,Péve-vóona'o (Good morning)
+Eastern Abenaki,Algic,east2544,nəbi,3,kwey (hello)
+Eastern Ojibwa,Algic,east2542,nbiish,3,"Aaniin, aaniish ezhi-bmaadzoyin? (Hello, how are you?)"
+Kickapoo,Algic,kick1244,nepi,3,Kemai (Hello)
+Mahican,Algic,mahi1248,mpe,2,
+Malecite-Passamaquoddy,Algic,male1292,samaqan,3,Kci-woliwon (Thank you very much)
+Menominee,Algic,meno1252,nepēw,3,Posoh (Hello)
+Meskwaki,Algic,mesk1242,nepi,3,
+Mi'kmaq,Algic,mikm1235,samqwan,3,Wela'lin (Thank you)
+Miami,Algic,miam1252,neepi,3,aya ceeki (hello everyone)
+Mohegan-Montauk-Narragansett,Algic,mohe1244,nuppe,3,Netompauog (My friends)
+Montagnais,Algic,mont1268,nipi,3,Kuei (Hello)
+Munsee,Algic,muns1251,mbəy,3,Kulamàlsi he? (Are you well?)
+Naskapi,Algic,nask1242,nipiy,3,Wachiya (Hello)
+Nipmuck,Algic,loup1243,nipi,2,
+Northern East Cree,Algic,nort1552,nipî,3,Wâchîye (Hello)
+Ottawa,Algic,otta1242,nbi,3,"Aaniin, ezhi-bmaadzayin? (Hello, how are you living?)"
+Plains Cree,Algic,plai1258,nipiy,3,tānsi kīya (hello / how are you)
+Potawatomi,Algic,pota1247,mbish,3,"Bozho, nikan (Hello, friend)"
+Powhatan,Algic,powh1243,nip,2,Wingapo (Welcome / My beloved friend)
+Severn Ojibwa,Algic,seve1240,nipi,3,Wachiya (Hello)
+Shawnee,Algic,shaw1249,nipi,3,
+Siksika,Algic,siks1238,aohkíí,3,Oki (Hello)
+Swampy Cree,Algic,swam1239,nipiy,3,Tānsi (Hello / How are you?)
+Unami,Algic,unam1242,mbi,3,"He, kulamàlsi hà? (Hello, how are you?)"
+Wampano,Algic,wamp1250,nuppe,2,
+Western Abenaki,Algic,west2630,nebi,3,Kwai kwai (Hello)
+Western Ojibwa,Algic,west1510,nibi,3,"Aaniin, mino-giizhigad (Hello, it is a good day)"
+Woods Cree,Algic,wood1236,nipīy,3,tānsi (hello)
+Yurok,Algic,yuro1248,pa'ah,3,Ayekwee' ('Hello')
+Mapudungun,Araucanian,mapu1245,ko,3,Mari mari (Hello)
+Achagua,Arawakan,acha1250,uni,2,
+Apurinã,Arawakan,apur1254,wẽni,2,
+Baure,Arawakan,baur1253,in,2,
+Lokono,Arawakan,araw1276,oni,3,Kaimen ka (It is good / hello)
+Maipure-Avane,Arawakan,maip1247,ueni,2,
+Palikúr,Arawakan,pali1279,one,2,
+Paraujano,Arawakan,para1316,wün,1,
+Parecís,Arawakan,pare1272,one,2,
+Piapoco,Arawakan,piap1246,úni,3,
+Tariana,Arawakan,tari1256,uni,3,matsia (good / well)
+Terena-Kinikinao-Chane,Arawakan,tere1279,ône,2,
+Wapishana,Arawakan,wapi1253,wun,2,Kaimen
+Wayuu,Arawakan,wayu1243,wüin,3,Jamaya pia (How are you?)
+Yanesha',Arawakan,yane1238,oñ,2,
+Culina,Arawan,culi1244,paha,2,
+Madi,Arawan,jama1261,faha,2,
+Paumari,Arawan,paum1247,faaha,2,
+Ahtena,Athabaskan-Eyak-Tlingit,ahte1237,tuu,3,Tsin'aen (Thank you)
+Beaver,Athabaskan-Eyak-Tlingit,beav1236,tu,2,
+Central Carrier,Athabaskan-Eyak-Tlingit,carr1249,too,3,Hadih ('Hello')
+Chilcotin-Nicola,Athabaskan-Eyak-Tlingit,chil1280,tu,2,
+Chipewyan,Athabaskan-Eyak-Tlingit,chip1261,tu,3,Edlanet'e? (How are you?)
+Dena'ina,Athabaskan-Eyak-Tlingit,tana1289,tu,2,Chin'an (Thank you)
+Dogrib,Athabaskan-Eyak-Tlingit,dogr1252,tı,3,Edlanet'e? (How are you?)
+Eel River Athabaskan,Athabaskan-Eyak-Tlingit,wail1244,tō,2,
+Eyak,Athabaskan-Eyak-Tlingit,eyak1241,te:,2,AwA'ahdah (Thank you)
+Gwich'in,Athabaskan-Eyak-Tlingit,gwic1235,chuu,3,Drin gwinzii (Good day)
+Han,Athabaskan-Eyak-Tlingit,hann1241,chù',2,
+Holikachuk,Athabaskan-Eyak-Tlingit,holi1241,too,2,
+Hupa-Chilula,Athabaskan-Eyak-Tlingit,hupa1239,ta'na:n,3,He:yung (Hello)
+Jicarilla Apache,Athabaskan-Eyak-Tlingit,jica1244,kó,2,Danzhó (Hello / It is good)
+Kaska,Athabaskan-Eyak-Tlingit,kask1239,tu,3,Dédānītsʼedēle (How are you?)
+Kato,Athabaskan-Eyak-Tlingit,kato1244,tō,2,
+Kiowa Apache,Athabaskan-Eyak-Tlingit,kiow1264,tó,2,
+Koyukon,Athabaskan-Eyak-Tlingit,koyu1237,too,3,Dzaanh nezoonh (Good day)
+Lipan Apache,Athabaskan-Eyak-Tlingit,lipa1241,kó,2,
+Lower Tanana,Athabaskan-Eyak-Tlingit,lowe1425,too,3,Do'eent'aa? ('How are you?')
+Mattole-Bear River,Athabaskan-Eyak-Tlingit,matt1238,to·,2,
+Mescalero-Chiricahua Apache,Athabaskan-Eyak-Tlingit,mesc1238,tú,3,
+Navajo,Athabaskan-Eyak-Tlingit,nava1243,tó,3,Yá'át'ééh (Hello / It is good)
+North Slavey,Athabaskan-Eyak-Tlingit,nort2942,tu,3,Ehdlanet’e (How are you?)
+Northern Tutchone,Athabaskan-Eyak-Tlingit,nort2941,tù,2,
+Sarsi,Athabaskan-Eyak-Tlingit,sars1236,tú,2,
+Sekani,Athabaskan-Eyak-Tlingit,seka1250,tu,2,
+South Slavey,Athabaskan-Eyak-Tlingit,sout2959,tu,3,"Dáonét'e? (""How are you?"")"
+Southern Tutchone,Athabaskan-Eyak-Tlingit,sout2957,chù,2,Dä̀nchʼi? (How are you?)
+Tagish,Athabaskan-Eyak-Tlingit,tagi1240,tù,1,
+Tahltan,Athabaskan-Eyak-Tlingit,tahl1239,tu,3,Mēduh (Thank you)
+Tanacross,Athabaskan-Eyak-Tlingit,tana1290,tuu,3,Nts'é t'á hųt'ee? (How are you?)
+Tlingit,Athabaskan-Eyak-Tlingit,tlin1245,héen,3,Gunalchéesh (Thank you)
+Tolowa-Chetco,Athabaskan-Eyak-Tlingit,tolo1259,taa-ghii~,2,Dung-laa-k'wii-t'aash-nin
+Tututni,Athabaskan-Eyak-Tlingit,tutu1242,tó,2,
+Upper Kuskokwim,Athabaskan-Eyak-Tlingit,uppe1438,too,2,
+Western Apache,Athabaskan-Eyak-Tlingit,west2615,tú,3,Dagot'ee (Hello / How are things?)
+Witsuwit'en-Babine,Athabaskan-Eyak-Tlingit,babi1235,to,3,Hadih ('Hello')
+Awa-Cuaiquer,Barbacoan,awac1239,pi,2,
+Cha'palaa,Barbacoan,chac1249,pi,3,
+Guambiano,Barbacoan,guam1248,pi,3,Nam Trik ('our language')
+Totoro,Barbacoan,toto1306,pi,2,
+Tsafiki,Barbacoan,colo1256,pi,3,
+Chorotega,Bookkeeping,chor1275,nimbu,2,
+Bora,Boran,bora1263,dúúju,1,
+Bororo,Bororoan,boro1282,pó,2,
+Arikara,Caddoan,arik1262,čísuʼ,2,Nawa (Hello)
+Caddo,Caddoan,cadd1256,kúhkuʼ,2,Kúhaʼahat (Hello / It is good)
+Pawnee,Caddoan,pawn1254,kícuʼ,3,Nawa (Hello)
+Wichita,Caddoan,wich1260,kitsa,2,
+Akurio,Cariban,akur1238,tuna,2,
+Apalaí,Cariban,apal1257,tuna,3,kure
+Bakairí,Cariban,baka1277,tuna,2,
+Carijona,Cariban,cari1279,tuna,2,
+Galibi Carib,Cariban,gali1262,tuna,3,Kari'na auran (Carib language)
+Kaxuiâna,Cariban,kaxu1237,tuna,2,
+Macushi,Cariban,macu1259,tuna,3,morî pe man
+Panare,Cariban,enap1235,tuna,3,amën këye (you are sitting)
+Pemon,Cariban,pemo1248,tuna,3,Waküpe man (It is good)
+Trió,Cariban,trio1238,tuna,3,tuna se wa (I want water)
+Waimiri-Atroari,Cariban,waim1253,tuna,2,
+Waiwai,Cariban,waiw1244,tuna,3,
+Wayana,Cariban,waya1269,tuna,3,
+Ye'kwana,Cariban,maqu1238,tuna,3,
+Arhuaco,Chibchan,arhu1242,dʉya,2,
+Boruca,Chibchan,boru1252,dí,2,
+Bribri,Chibchan,brib1243,di',3,Bua'ë (Hello / Well)
+Cabécar,Chibchan,cabe1245,diʼ,2,
+Chibcha,Chibchan,chib1270,sié,3,muysca cubun (language of the people)
+Cogui,Chibchan,cogu1240,ni,2,
+Ngäbere,Chibchan,ngab1239,ñö,3,Köbö kwin (Good day)
+Rama,Chibchan,rama1270,si,2,naas bang (I want)
+Teribe,Chibchan,teri1250,di,3,
+Aguaruna,Chicham,agua1253,yumi,3,Pújamek? (Are you well?)
+Clatsop-Shoalwater Chinook,Chinookan,chin1286,ɬ-čə́qʷ,2,
+Kathlamet,Chinookan,kath1253,łtčóqw,2,
+Upper Chinook,Chinookan,wasc1239,iłchqw,2,
+Epena,Chocoan,epen1239,p'ano,2,
+Northern Emberá,Chocoan,nort2972,baidó,2,bia boma (how are you / good)
+Woun Meu,Chocoan,woun1238,dö,2,
+Barbareño,Chumashan,barb1263,’o’,2,"Haku (""Hello"")"
+Ineseño,Chumashan,ines1240,ʔoʔ,2,Haku (Hello)
+Purisimeño,Chumashan,puri1259,ʔoʔ,1,
+Ventureño,Chumashan,vent1242,'o',2,
+Cochimi,Cochimi-Yuman,coch1272,kahál,2,
+Cocopa,Cochimi-Yuman,coco1261,'xá,2,
+Havasupai-Walapai-Yavapai,Cochimi-Yuman,hava1248,'aha,3,Gamyu? ('How are you?')
+Ipai,Cochimi-Yuman,ipai1240,'axá,2,
+Maricopa,Cochimi-Yuman,mari1440,'xaa,2,
+Mohave,Cochimi-Yuman,moha1256,'aha,3,
+Paipai,Cochimi-Yuman,paip1241,xá,2,
+Quechan,Cochimi-Yuman,quec1382,'axá,3,
+Tipai,Cochimi-Yuman,kumi1248,'xaa,2,Haawka (Hello)
+Aleut,Eskimo-Aleut,aleu1260,taangax̂,3,Aang (Hello)
+Central Alaskan Yupik,Eskimo-Aleut,cent2127,meq,3,"Waqaa, cangacit? (Hello, how are you?)"
+Eastern Canadian Inuktitut,Eskimo-Aleut,east2534,imiq,3,Ullukkut (Good day)
+Kalaallisut,Eskimo-Aleut,kala1399,imeq,3,Qujanaq (Thank you)
+North Alaskan Inupiatun,Eskimo-Aleut,nort2943,imiq,3,Qanuq itpit? (How are you?)
+Pacific Gulf Yupik,Eskimo-Aleut,paci1278,meq,3,Cama'i (Hello)
+Seward Alaska Inupiatun,Eskimo-Aleut,nort2945,imiq,3,"Aarigaa (""It is good"")"
+Tunumiisiut,Eskimo-Aleut,tunu1234,imiq,2,
+Western Canadian Inuktitut,Eskimo-Aleut,west2618,imiq,3,Tunngasugit ('Welcome')
+Cuiba,Guahiboan,cuib1242,mera,2,
+Sikuani,Guahiboan,guah1255,mera,3,
+Amarakaeri,Harakmbut,amar1274,wẽy,2,
+Huachipaeri,Harakmbut,huac1244,we,2,
+Cholón,Hibito-Cholon,chol1284,kot,2,
+Cayuga,Iroquoian,cayu1261,onekaʼ,3,Sgę́:nǫʼ (Hello / Peace)
+Cherokee,Iroquoian,cher1273,ama,3,osiyo (hello)
+Huron-Wyandot,Iroquoian,wyan1247,awen,2,Kwe
+Laurentian,Iroquoian,laur1250,ame,2,
+Mohawk,Iroquoian,moha1258,óhneka',3,Shé:kon (Hello)
+Oneida,Iroquoian,onei1249,ohné:kanos,3,Shekóli (Hello)
+Onondaga,Iroquoian,onon1246,ohné:kaˀ,2,Sgę́:nǫˀ (Hello / Peace)
+Seneca,Iroquoian,sene1264,oneka',3,Nya:wëh sgë:nö' (Hello / How are you?)
+Susquehannock,Iroquoian,susq1241,onegha,1,
+Tuscarora,Iroquoian,tusc1257,á·węʔ,2,
+Kamakan,Kamakanan,kama1372,dzo,1,
+Qawasqar,Kawesqar,qawa1238,ár,2,
+Eastern Keres,Keresan,east1472,ts'íits'i,2,Guwaadzi ('Hello / Greetings')
+Western Keres,Keresan,west2632,ts'ítsi,2,Guw'aadzi (Greetings / Hello)
+Arizona Tewa,Kiowa-Tanoan,ariz1237,p'o,2,
+Kiowa,Kiowa-Tanoan,kiow1266,tó,3,Hàchò? ('How are things?' / 'Hello')
+Rio Grande Tewa,Kiowa-Tanoan,tewa1260,p'oe,3,Ku'daa wôha (Thank you very much)
+Southern Tiwa,Kiowa-Tanoan,sout2961,p'â,2,
+Taos Northern Tiwa,Kiowa-Tanoan,nort1550,p'òne,2,
+Lenca-Honduras,Lencan,lenc1242,was,2,
+Lenca-Salvador,Lencan,lenc1243,uás,2,
+Nisenan,Maiduan,nise1244,mom,2,
+Northeast Maidu,Maiduan,nort2952,mómi,3,
+Northwest Maidu,Maiduan,nort2951,momi,3,
+Maká,Mataguayan,maca1260,in'at,2,
+Aguacateco,Mayan,agua1252,a',2,
+Ch'orti',Mayan,chor1273,ja',3,
+Chicomuceltec,Mayan,chic1271,ha',2,
+Chol,Mayan,chol1282,ja',3,Wokolix awälä (Thank you)
+Cholti,Mayan,chol1283,ha',3,
+Chuj,Mayan,chuj1250,ja',3,Wach' am a k'ool? (How are you?)
+Huastec,Mayan,huas1242,ja',3,Alwa' k'ichaj (Good day)
+K'iche',Mayan,kich1262,ja',3,Utz awach? (How are you?)
+Kaqchikel,Mayan,kaqc1270,ya',3,Ütz awäch? (How are you?)
+Mam,Mayan,mamm1241,a',3,B'a'ntzin teya (How are you?)
+Mopan,Mayan,mopa1243,ja',3,Dios b'o'otik (Thank you)
+Poqomam,Mayan,poqo1253,ja',2,
+Poqomchi',Mayan,poqo1254,ha',2,
+Q'anjob'al,Mayan,qanj1241,a',3,Watx' mi a k'ul (How are you?)
+Q'eqchi',Mayan,kekc1242,ha',3,Chan ru wankat? (How are you?)
+Sacapulteco,Mayan,saca1238,ja',2,
+Sipacapense,Mayan,sipa1247,ja',2,
+Tabasco Chontal,Mayan,taba1266,ja',3,Uts'ata k'in (Good day)
+Tektiteko,Mayan,tekt1235,a',2,
+Tojolabal,Mayan,tojo1241,ja',3,Lek ay (It is good)
+Tz'utujil,Mayan,tzut1248,ya',3,Utz awäch (How are you?)
+Tzeltal,Mayan,tzel1254,ja',3,Lekbal ayat? (Are you well?)
+Tzotzil,Mayan,tzot1259,vo',3,K'uxi avo'on? (How are you?)
+Uspanteco,Mayan,uspa1245,ja',2,
+Yucatec Maya,Mayan,yuca1254,ja',3,Bix a beel? (How are you?)
+Cacaopera,Misumalpan,caca1247,li,2,
+Matagalpa,Misumalpan,mata1288,li,2,
+Mískito,Misumalpan,misk1235,li,3,Nakisma? (How are you?)
+Ulwa,Misumalpan,ulwa1239,was,3,suukalu (his/her dog)
+Awaswas,Miwok-Costanoan,sant1428,si,2,
+Central Sierra Miwok,Miwok-Costanoan,cent2140,kik·ɨ,2,
+Chalon,Miwok-Costanoan,chal1270,si,2,
+Coast Miwok,Miwok-Costanoan,coas1301,lí·ka,2,
+Lake Miwok,Miwok-Costanoan,lake1258,kíik,3,
+Mutsun,Miwok-Costanoan,muts1243,sii,3,
+Northern Sierra Miwok,Miwok-Costanoan,nort2968,kīku-,2,
+Plains Miwok,Miwok-Costanoan,plai1259,kíˑku,2,
+Rumsen,Miwok-Costanoan,rums1243,sii,2,
+San Francisco Bay Ohlone,Miwok-Costanoan,nort2969,sii,2,Horše túuxi (Good day)
+Southern Sierra Miwok,Miwok-Costanoan,sout2985,kik·y,3,mí·w·y-ŋ (people / Miwok)
+Chimalapa Zoque,Mixe-Zoque,chim1300,nï',2,
+Highland Popoluca,Mixe-Zoque,high1276,nɨ́ʔ,2,
+Oluta Popoluca,Mixe-Zoque,olut1240,nɨʔ,2,
+Sayula Popoluca,Mixe-Zoque,sayu1241,nʉ́,2,
+Texistepec Popoluca,Mixe-Zoque,texi1237,nɨʔ,2,
+Alabama,Muskogean,alab1237,oki,3,Chíkàa (Hello)
+Chickasaw,Muskogean,chic1270,oka',3,Chokma'shki (Greetings)
+Choctaw,Muskogean,choc1276,oka,3,"Halito, chim achukma?"
+Creek,Muskogean,cree1270,uewa,3,Hesci (Hello)
+Koasati,Muskogean,koas1236,oki,3,Kano (Good)
+Mikasuki,Muskogean,mika1239,oki,3,
+Dâw,Naduhup,daww1239,dêh,2,
+Hup,Naduhup,hupd1244,dèh,3,
+Apinayé,Nuclear-Macro-Je,apin1244,ngô,2,
+Kaingang,Nuclear-Macro-Je,kain1272,goj,3,ẽg mỹ
+Karajá,Nuclear-Macro-Je,kara1500,be,2,
+Maxakalí,Nuclear-Macro-Je,maxa1247,kõnãg,3,
+Mebengokre,Nuclear-Macro-Je,kaya1330,ngô,3,mẽ bê ngô kre ('people of the water hole/source')
+Suyá,Nuclear-Macro-Je,suya1243,ngô,2,
+Xavánte,Nuclear-Macro-Je,xava1240,ö,2,
+Xerénte,Nuclear-Macro-Je,xere1240,kô,2,
+Chochotec,Otomanguean,choc1279,inda,2,
+Ixtenco Otomi,Otomanguean,ixte1237,dehe,2,
+Northwest Oaxaca Mixtec,Otomanguean,nort2986,nduta,2,
+Querétaro Otomi,Otomanguean,quer1236,dehe,3,Häxäju (Good morning)
+San Felipe Otlaltepec Popoloca,Otomanguean,sanf1264,nandá,2,
+San Luís Temalacayuca Popoloca,Otomanguean,sanl1248,nda,2,
+San Marcos Tlalcoyalco Popoloca,Otomanguean,sanm1301,nandá,2,
+Subtiaba,Otomanguean,subt1250,iya,2,
+Tilapa Otomi,Otomanguean,tila1239,dehe,2,
+Achumawi,Palaihnihan,achu1247,as,2,
+Araona,Pano-Tacanan,arao1248,ena,2,
+Capanahua,Pano-Tacanan,capa1241,jene,2,
+Cashibo-Cacataibo,Pano-Tacanan,cash1251,onpax,2,
+Cavineña,Pano-Tacanan,cavi1250,ena,3,Ike diruya (I am going)
+Chácobo,Pano-Tacanan,chac1251,jene,2,
+Ese Ejja,Pano-Tacanan,esee1248,ena,3,
+Pacahuara,Pano-Tacanan,paca1246,jene,1,
+Reyesano,Pano-Tacanan,reye1240,ena,2,
+Shipibo-Conibo,Pano-Tacanan,ship1254,jene,3,Jakon shaba (Good morning)
+Tacana,Pano-Tacanan,taca1256,ena,3,
+Yagua,Peba-Yagua,yagu1244,jaa,3,
+Central Pomo,Pomoan,cent2138,kʰa,2,
+Eastern Pomo,Pomoan,east2545,xa,2,
+Kashaya,Pomoan,kash1280,ʔahqʰa,3,ʔahqʰa ya·cu (drink water)
+Northern Pomo,Pomoan,nort2966,kʰa,2,
+Southeastern Pomo,Pomoan,sout2982,xa,2,
+Southern Pomo,Pomoan,sout2984,ʔahkʰa,2,
+Puri,Puri-Coroado,puri1262,iamê,2,
+Lambayeque Quechua,Quechuan,lamb1276,yaku,3,Allillanchu? (Are you well?)
+North Junín Quechua,Quechuan,nort2980,yaku,3,Allillam kaykaa (I am doing well)
+Yauyos Quechua,Quechuan,yauy1235,yaku,2,
+Nez Perce,Sahaptian,nezp1238,kuus,3,táʔc méywi (Good morning)
+Bella Coola,Salishan,bell1243,qla,3,yaw (hello)
+Clallam,Salishan,clal1241,qʷuʔ,2,ʔə́yʔ skʷáči ('good day')
+Coeur d'Alene,Salishan,coeu1236,sétkʷ,2,x̣est sx̣lx̣alt ('good day')
+Comox,Salishan,como1259,qaʔ,2,
+Cowlitz,Salishan,cowl1242,qáʔ,2,
+Halkomelem,Salishan,halk1245,qa',3,'Éy swáyel (Good day)
+Kalispel-Pend d'Oreille,Salishan,kali1308,séw̓ɬkʷ,3,X̣est sx̣lx̣alt (Good day)
+Lillooet,Salishan,lill1248,qúqwa7,3,Kúkwstum̓ckacw (Thank you)
+Lower Chehalis,Salishan,lowe1427,qaʔ,2,
+Northern Lushootseed,Salishan,lush1252,qʷuʔ,3,haʔɬ sləx̌il (Good day)
+Northern Straits Salish,Salishan,stra1244,qoʔ,2,ÍY SCÁĆEL (Good day)
+Okanagan,Salishan,okan1243,siwɬkʷ,3,"way̓ x̌ast sx̌lx̌alt (hello, good day)"
+Shuswap,Salishan,shus1248,séwllkwe,3,Weytk-p (Hello everyone)
+Squamish,Salishan,squa1248,stáḵw,3,wa chexw yuu ('take care')
+Thompson,Salishan,thom1243,séwɬkʷe,2,
+Upper Chehalis,Salishan,uppe1439,qaʔ,2,
+Shasta,Shastan,shas1239,atsa,2,
+Assiniboine,Siouan,assi1247,mini,3,"Háu, tókhiya ya hé? (Hello, where are you going?)"
+Biloxi,Siouan,bilo1248,aⁿni,2,
+Catawba,Siouan,cata1286,yą,3,Yą hireh (The water is good)
+Crow,Siouan,crow1244,bilí,3,Shoo dáachik (How are you?)
+Dakota,Siouan,dako1258,mni,3,Taŋyáŋ yahí (Welcome / Glad you have come)
+Hidatsa,Siouan,hida1246,mirí,3,Miri áahtu (The water is clear)
+Ho-Chunk,Siouan,hoch1243,nįį,3,Hąąhe piinį (Good evening)
+Iowa-Oto,Siouan,iowa1245,ñí,3,"Háu, dánita je? (Hello, how are you?)"
+Kansa,Siouan,kans1243,ní,3,Háu (Hello)
+Lakota,Siouan,lako1247,mní,3,"Háu kȟolá (Hello, friend)"
+Mandan,Siouan,mand1446,mį́ʔti,2,
+Ofo,Siouan,ofoo1242,ani,2,
+Omaha-Ponca,Siouan,omah1247,ní,3,Wíbthahaⁿ (Thank you)
+Osage,Siouan,osag1243,ní,3,Hawe (Hello)
+Quapaw,Siouan,quap1242,ni,3,
+Stoney,Siouan,ston1242,mini,2,Âba wathtec (Good day)
+Tutelo,Siouan,tute1247,māni,2,
+Woccon,Siouan,wocc1242,yau,2,
+Lowland Oaxaca Chontal,Tequistlatecan,lowl1260,laja',2,
+Ticuna,Ticuna-Yuri,ticu1245,de'e,2,
+Gitxsan,Tsimshian,gitx1241,aks,3,Ama sah (Good day)
+Nisga'a,Tsimshian,nisg1240,aks,3,Ama sah (Good day)
+Southern-Coastal Tsimshian,Tsimshian,nucl1649,aks,3,Ndahl waan? (What is your name?)
+Cubeo,Tucanoan,cube1242,oco,2,
+Koreguaje,Tucanoan,kore1283,okó,2,
+Kotiria,Tucanoan,guan1269,kó,2,
+Macuna,Tucanoan,macu1260,ide,2,
+Maijiki,Tucanoan,orej1242,oko,2,
+Tucano,Tucanoan,tuca1252,ahko,2,
+Tuyuca,Tucanoan,tuyu1244,oko,2,diiga apéwi (he played soccer [visual evidential])
+Amanayé,Tupian,aman1266,'y,2,
+Apiaká,Tupian,apia1248,'y,2,
+Avá-Canoeiro,Tupian,avac1239,y,1,
+Awetí,Tupian,awet1244,ɨ,2,
+Guarayu,Tupian,guar1292,y,2,
+Kamayurá,Tupian,kama1373,'y,3,Aha 'y kutyr (I go to the river / water)
+Kayabí,Tupian,kaya1329,'y,2,
+Mundurukú,Tupian,mund1330,ti,2,pũg (one)
+Paraguayan Guaraní,Tupian,para1311,y,3,Mba'éichapa (How are you?)
+Parakanã,Tupian,para1312,'y,2,
+Sateré-Mawé,Tupian,sate1243,y,2,
+Tapirapé,Tupian,tapi1254,'y,2,
+Tenetehara,Tupian,temb1276,'y,2,
+Tenharim-Parintintin-Diahoi,Tupian,tenh1241,y,3,
+Tupinambá,Tupian,tupi1273,'y,3,Eîori kôpe (Come here)
+Wayampi,Tupian,waya1270,y,3,ereiko pa (How are you?)
+Chipaya,Uru-Chipaya,chip1262,xaz,2,xaz tsoni ('water person')
+Cahuilla,Uto-Aztecan,cahu1264,pál,3,Míyaxwe (Hello)
+Comanche,Uto-Aztecan,coma1245,paa,3,Maruawe ('Hello')
+Cupeño,Uto-Aztecan,cupe1243,pál,3,Míyaxwen (Hello / How is it)
+Eudeve,Uto-Aztecan,eude1234,bat,2,
+Hopi,Uto-Aztecan,hopi1249,paahu,3,Kwakwhá (Thank you)
+Huarijio,Uto-Aztecan,huar1255,pa'wí,2,
+Huichol,Uto-Aztecan,huic1243,ha,3,Pampariyutsi (Thank you)
+Kawaiisu,Uto-Aztecan,kawa1283,paa,3,
+Luiseno-Juaneño,Uto-Aztecan,luis1253,páala,3,Míiyu (Hello)
+Mayo,Uto-Aztecan,mayo1264,ba'a,3,Ket chem allea (Hello / Are you happy?)
+Michoacán Nahuatl,Uto-Aztecan,mich1245,atl,2,
+Mono (USA),Uto-Aztecan,mono1275,paa,2,Maanahuu (Hello)
+Northern Paiute,Uto-Aztecan,nort2954,paa,3,Pesa tabeno (Good day)
+Northern Tepehuan,Uto-Aztecan,nort2959,sudái,2,
+Panamint,Uto-Aztecan,pana1305,paa,3,
+Pima Bajo,Uto-Aztecan,pima1248,sudag,2,
+Pipil,Uto-Aztecan,pipi1250,at,3,Ken tinemi? (How are you?)
+Pochutec,Uto-Aztecan,poch1244,at,2,
+Serrano,Uto-Aztecan,serr1255,paat,2,
+Shoshoni,Uto-Aztecan,shos1248,paa,3,Oyoo'usen (That is all)
+Teguima,Uto-Aztecan,opat1246,vat,2,
+Tohono O'odham,Uto-Aztecan,toho1245,ṣu:dagi,3,S-ke:g taṣ ('Good day')
+Tongva,Uto-Aztecan,tong1329,paaxar,2,Miyiiro ('Greetings' / 'Hello')
+Tubar,Uto-Aztecan,tuba1279,ba,2,
+Tübatulabal,Uto-Aztecan,tuba1278,pāl,3,pāl waʔatin (there is no water)
+Ute-Southern Paiute,Uto-Aztecan,utes1238,paa,3,Maikü (Hello)
+Yaqui,Uto-Aztecan,yaqu1251,baa'am,3,Lios em chania (God help you / Hello)
+Ditidaht,Wakashan,diti1235,c̓aʔak,1,
+Kwak'wala,Wakashan,kwak1269,wa̱p,3,’Gilakas’la (Thank you / Welcome)
+Makah,Wakashan,maka1318,č̓aʔak,2,
+Nuu-chah-nulth,Wakashan,nuuc1236,č̓aʔak,3,čuu (goodbye / hello)
+Patwin,Wintuan,patw1250,mem,2,
+Wintu,Wintuan,wint1259,mem,3,
+Ninam,Yanomamic,nina1238,mãu,2,
+Sanumá,Yanomamic,sanu1240,ma u,2,
+Northern Yokuts,Yokutsan,yoku1256,'ilik',2,
+Tule-Kaweah Yokuts,Yokutsan,tule1245,idik,1,
+Northern Yukian,Yuki-Wappo,yuki1243,uk,2,
+Wappo,Yuki-Wappo,wapp1239,me',2,
+Ayoreo,Zamucoan,ayor1240,yoc,2,
+Alsea-Yaquina,,alse1251,qālt,1,
+Atakapa,,atak1252,kaukau,2,
+Beothuk,,beot1247,ebadooth,2,
+Camsá,,cams1241,béjay,2,Ts̈̈ngan (Hello / Greetings)
+Chimariko,,chim1301,aqa,2,
+Chitimacha,,chit1248,kʼa,2,
+Cofán,,cofa1242,na'e,2,A'i tsu giyambi (The person is not sick)
+Comecrudan,,come1251,ax,2,
+Culli,,cull1235,coñ,2,
+Esselen,,esse1238,asanax,2,
+Fulniô,,fuln1247,tô,2,
+Kariri,,kari1254,dzu,2,
+Karuk,,karo1304,ishaha,3,Ayukîi (Hello)
+Klamath-Modoc,,klam1254,ʔambo,3,ʔambo sʔewanʔi (Give [me] water)
+Kunza,,kunz1244,puri,3,puri tama (hot water)
+Kutenai,,kute1249,ʔwuʔu,3,Kiʔsuk kyukyit (Good day)
+Leco,,leco1242,dúa,1,
+Mosetén-Chimané,,mose1249,oñi',2,
+Movima,,movi1243,to:mi,3,in joy-chet ('I go')
+Natchez,,natc1249,kù:n,2,
+Pirahã,,pira1253,píi,2,ti xoi kohoi
+Pumé,,pume1238,ui,2,
+Páez,,paez1247,yu',3,nasa yuwe (the people's language)
+Salinan,,sali1253,tca',1,
+Seri,,seri1257,haax,3,haax quij (the water)
+Timucua,,timu1245,ibine,3,Ibine hebi
+Tonkawa,,tonk1249,ʔax,2,
+Trumai,,trum1247,de,2,
+Urarina,,urar1246,akau,2,
+Warao,,wara1303,ho,3,Yakera witu (Very good / Greetings)
+Washo,,wash1253,dí:meʔ,3,Dáʔaw gaʔlá:mi (I love Lake Tahoe / the lake)
+Yana,,yana1271,hana,2,
+Yuchi,,yuch1247,tsô,2,hęnó (hello)
+Zuni,,zuni1245,k'ya:we,3,K'eshshi ('Hello')
