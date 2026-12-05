@@ -1,0 +1,47 @@
+{
+  "day": 28,
+  "date": "2026-11-28",
+  "theme": "Senses: Feeling",
+  "concept": "A personal Melbourne walk, annotated honestly",
+  "sources": [
+    {
+      "id": "feelings",
+      "label": "Maker’s real subjective walk annotations",
+      "page": "https://www.melbourne.vic.gov.au/",
+      "url": null,
+      "filename": "feeling_observations.csv",
+      "format": "csv",
+      "required": true,
+      "columns": [
+        "label",
+        "latitude",
+        "longitude",
+        "feeling",
+        "intensity",
+        "observed_on",
+        "notes"
+      ],
+      "attribution": "Maker-authored subjective observations; any shared contribution requires consent",
+      "instructions": "Record your actual impressions on a real public walk. Define personal feeling categories and an ordinal 1–5 intensity scale. No fabricated rows or inferred emotions of strangers. Coarsen sensitive places/times, obtain consent for any identifiable contribution and record privacy choices. The source page is official place context only: the observations themselves must be supplied by people, not downloaded from that website."
+    },
+    {
+      "id": "osm",
+      "label": "Optional Carlton walking baseline",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(way[\"highway\"~\"^(footway|path|pedestrian|residential)$\"](-37.81,144.955,-37.79,144.98););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": false,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = -37.81,144.955,-37.79,144.98. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Define personal categories/privacy boundaries, take a real public walk and create genuine dated feeling rows with intensity 1–5.",
+    "Review the CSV for sensitive locations or routines and coarsen or omit them before sharing; retain the subjective context rather than diagnosing anyone.",
+    "If used, convert the optional OSM baseline and project in MGA zone 55 or a verified local metric CRS; verify any shown route separately.",
+    "Render personal annotations, ordinal intensity key and an explicit “one person, one walk” note."
+  ],
+  "special_rules": []
+}

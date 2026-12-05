@@ -1,0 +1,27 @@
+{
+  "day": 21,
+  "date": "2026-11-21",
+  "theme": "OpenStreetMap",
+  "concept": "Kathmandu’s mapped drinking-water features",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Kathmandu drinking-water and tap features",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(nwr[\"amenity\"=\"drinking_water\"](27.695,85.30,27.715,85.33);nwr[\"man_made\"=\"water_tap\"](27.695,85.30,27.715,85.33););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 27.695,85.30,27.715,85.33. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert the returned features, preserving OSM type/id, tags and explicit drinking_water values if present.",
+    "Deduplicate overlapping query matches by type/id and inspect tap versus drinking-water classifications without inferring potability.",
+    "Project and place symbols/verified names; retain unknown names/status as unknown.",
+    "Render tag-based categories, attribution and a note that any future OSM edits require independent verification and responsible editing practice."
+  ],
+  "special_rules": []
+}

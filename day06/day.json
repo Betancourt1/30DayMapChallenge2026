@@ -1,0 +1,27 @@
+{
+  "day": 6,
+  "date": "2026-11-06",
+  "theme": "Vintage",
+  "concept": "Present-day Kyoto streets in a vintage style",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Central Kyoto streets",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(way[\"highway\"](34.99,135.755,35.02,135.78););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 34.99,135.755,35.02,135.78. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert OSM highway ways into connected line geometry and retain highway/name/access tags.",
+    "Clip and project locally; group major streets, residential/service streets and paths without claiming every way is publicly accessible.",
+    "Design a sepia line hierarchy, paper-like flat background and restrained labels; avoid downloading an unlicensed antique texture.",
+    "Render a scale bar, category legend and explicit contemporary-data note."
+  ],
+  "special_rules": []
+}

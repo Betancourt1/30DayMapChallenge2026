@@ -1,0 +1,27 @@
+{
+  "day": 4,
+  "date": "2026-11-04",
+  "theme": "Clusters",
+  "concept": "Istanbul cafés in projected-distance clusters",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Beyoğlu mapped cafés",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(nwr[\"amenity\"=\"cafe\"](41.025,28.965,41.055,28.995););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 41.025,28.965,41.055,28.995. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert café nodes, ways and relations to valid features; choose representative points for polygons and deduplicate by OSM identity without double-counting obvious node/polygon duplicates.",
+    "Project to metres and implement a DBSCAN-style clustering pass with epsilon 150 m and min_samples 4; record how self-membership is counted.",
+    "Inspect edge effects and repeat at a second radius to assess sensitivity; do not interpret clusters as demand or popularity.",
+    "Render clusters, noise points, parameter legend, count and coverage/crop warning."
+  ],
+  "special_rules": []
+}

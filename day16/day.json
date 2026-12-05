@@ -1,0 +1,48 @@
+{
+  "day": 16,
+  "date": "2026-11-16",
+  "theme": "Collaborative map",
+  "concept": "A Cape Town walk co-designed with another person",
+  "sources": [
+    {
+      "id": "observations",
+      "label": "Human collaborator’s real walk observations",
+      "page": "https://www.capetown.gov.za/",
+      "url": null,
+      "filename": "collaborative_observations.csv",
+      "format": "csv",
+      "required": true,
+      "columns": [
+        "observer",
+        "label",
+        "latitude",
+        "longitude",
+        "observed_on",
+        "notes"
+      ],
+      "attribution": "User-authored observations; credit participants only with consent",
+      "instructions": "Walk or plan with a real human collaborator and record their actual dated observations. Use consented names or pseudonyms in observer; do not fabricate rows. Jointly choose route/story/symbols and record contributions/permission in a collaboration note. The source page is official place context only: the observations themselves must be supplied by people, not downloaded from that website."
+    },
+    {
+      "id": "osm",
+      "label": "Optional Sea Point walking baseline",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(way[\"highway\"~\"^(footway|path|pedestrian)$\"](-33.93,18.37,-33.90,18.40);nwr[\"amenity\"=\"bench\"](-33.93,18.37,-33.90,18.40););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": false,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = -33.93,18.37,-33.90,18.40. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Invite a real person, agree public/consent boundaries and write a collaboration note describing each person’s contribution.",
+    "Collect genuine dated observation rows and jointly choose what to show; review locations for privacy before publishing.",
+    "If used, convert the optional OSM walking baseline and project in a local metric CRS (UTM zone 34S); manually verify the agreed trace rather than drawing straight lines as a claimed walk.",
+    "Implement the route/stop layout and have the collaborator review wording, symbol choices and credit before export."
+  ],
+  "special_rules": [
+    "A human friend, colleague or stranger must collaborate. AI does not count as the collaborator; input readiness cannot certify collaboration."
+  ]
+}

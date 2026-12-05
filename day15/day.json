@@ -1,0 +1,38 @@
+{
+  "day": 15,
+  "date": "2026-11-15",
+  "theme": "Inside out",
+  "concept": "Wellington’s water becomes the figure",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Wellington local coast and water",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(way[\"natural\"=\"coastline\"](-41.34,174.75,-41.27,174.84);way[\"natural\"=\"water\"](-41.34,174.75,-41.27,174.84);relation[\"natural\"=\"water\"][\"type\"=\"multipolygon\"](-41.34,174.75,-41.27,174.84););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = -41.34,174.75,-41.27,174.84. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    },
+    {
+      "id": "coastline",
+      "label": "Natural Earth Coastline linework, 1:10 million",
+      "page": "https://www.naturalearthdata.com/downloads/",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_coastline.zip",
+      "filename": "ne_10m_coastline.zip",
+      "format": "zip",
+      "required": false,
+      "attribution": "Made with Natural Earth; public-domain data",
+      "instructions": "Acquire the official ZIP and retain its companion metadata and shapefile components together when extracting. Record the data version. Generalized cartography is not survey geometry; small local features may be omitted or displaced."
+    }
+  ],
+  "steps": [
+    "Convert the local coast ways and water multipolygons; inspect open coastline endpoints and multipart relations.",
+    "Construct and validate land/water masks within the crop, explicitly documenting how shorelines close at frame edges; do not fill an open line as a polygon blindly.",
+    "Use any Natural Earth coast only for a wider-context inset and disclose that it is too generalized for local harbour detail.",
+    "Render water as figure, land as negative space and a minimal water-focused label/legend system."
+  ],
+  "special_rules": []
+}

@@ -1,0 +1,45 @@
+{
+  "day": 8,
+  "date": "2026-11-08",
+  "theme": "Utopia",
+  "concept": "Greener Amsterdam: an imagined street scenario",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "De Pijp observed mapped baseline",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(way[\"highway\"](52.348,4.886,52.363,4.906);nwr[\"leisure\"=\"park\"](52.348,4.886,52.363,4.906););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 52.348,4.886,52.363,4.906. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    },
+    {
+      "id": "scenario",
+      "label": "User-authored fictional greening scenario",
+      "page": "https://www.amsterdam.nl/",
+      "url": null,
+      "filename": "proposed_greening.csv",
+      "format": "csv",
+      "required": true,
+      "columns": [
+        "id",
+        "latitude",
+        "longitude",
+        "proposal",
+        "label"
+      ],
+      "attribution": "User-authored fictional proposals; not City of Amsterdam plans",
+      "instructions": "Author your own explicitly fictional proposal rows within the bbox. proposal describes the imagined intervention and label is its display name. These are not observations or real municipal plans. Record author/date and do not copy unverified plans."
+    }
+  ],
+  "steps": [
+    "Convert the observed OSM street/park baseline, assembling park relations as needed; retain its retrieval date.",
+    "Write a real user-authored scenario CSV of proposed point locations and descriptions, with no suggestion that they are approved or existing works.",
+    "Validate coordinates, project both layers and style observed and imagined geometry separately; do not use proposals to overwrite baseline attributes.",
+    "Render the neighborhood scenario with a two-part legend and conspicuous fictional-scenario subtitle."
+  ],
+  "special_rules": []
+}
