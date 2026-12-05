@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Estima y cartografía visibilidad estelar en tres regiones urbanas.
+
+Uso: python mapa.py --config config.json
+Consulte METODOLOGIA.md para unidades, ecuaciones y limitaciones.
+Las descargas se conservan en data/ y las escrituras se completan con rename.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import shutil
+import zipfile
+from pathlib import Path
+
+import astropy.units as u
+from astropy.coordinates import AltAz, EarthLocation, SkyCoord
+from astropy.time import Time
+from astropy.utils import iers
+import matplotlib
+matplotlib.use("Agg")
+import numpy as np
+from pyproj import Transformer
+import rasterio
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
+from rasterio.transform import from_origin
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+from diseno import draw_map
+from geometria import calculate_per_cell
+
+ATLAS_URL = "https://datapub.gfz-potsdam.de/download/10.5880.GFZ.1.4.2016.001/World_Atlas_2015.zip"
+STARS_URL = "https://raw.githubusercontent.com/brettonw/YaleBrightStarCatalog/master/bsc5-short.json"
+
+
+def sha256(path: Path) -> str:
+    """Calcula la huella de un archivo sin cargarlo entero en memoria."""
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def download(url: str, destination: Path) -> None:
+    """Descarga completa con reintentos HTTP y reemplazo atómico.
+
+    Un archivo terminado se reutiliza. Un .part se sobrescribe al reintentar.
+    Se rechaza HTTP 206 para evitar confundir una respuesta parcial con el ZIP.
+    """
+    if destination.exists():
+        return
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_suffix(destination.suffix + ".part")
+    session = requests.Session()
+    retry = Retry(total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504])
+    session.mount("https://", HTTPAdapter(max_retries=retry))
+    print(f"Descargando {destination.name}", flush=True)
+    with session.get(url, stream=True, timeout=(30, 180)) as response:
+        response.raise_for_status()
+        if response.status_code != 200:
+            raise ValueError(f"Se esperaba HTTP 200, recibido {response.status_code}")
+        with temporary.open("wb") as output:
+            for block in response.iter_content(1024 * 1024):
+                output.write(block)
+        expected = response.headers.get("Content-Length")
+        if expected and not response.headers.get("Content-Encoding") and temporary.stat().st_size != int(expected):
+            raise ValueError(f"Descarga incompleta de {url}")
+    temporary.replace(destination)
+
+
+def prepare_data(directory: Path) -> tuple[Path, Path]:
+    """Obtiene el catálogo y extrae solamente el TIFF y su aviso de uso.
+
+    Se usan nombres explícitos, evitando extractall y rutas arbitrarias del ZIP.
+    El ZIP global requiere unos 653 MiB y el TIFF unos 2.8 GiB adicionales.
+    """
+    directory.mkdir(parents=True, exist_ok=True)
+    stars = directory / "bsc5-short.json"
+    download(STARS_URL, stars)
+    atlas = directory / "World_Atlas_2015.tif"
+    if not atlas.exists():
+        archive = directory / "World_Atlas_2015.zip"
+        download(ATLAS_URL, archive)
+        with zipfile.ZipFile(archive) as package:
+            for member in ["README.txt", "World_Atlas_2015.tif"]:
+                target = directory / member
+                temporary = target.with_suffix(target.suffix + ".part")
+                with package.open(member) as source, temporary.open("wb") as output:
+                    shutil.copyfileobj(source, output, 1024 * 1024)
+                temporary.replace(target)
+    return atlas, stars
+
+
+def load_stars(path: Path, catalog_limit: float) -> tuple[SkyCoord, np.ndarray]:
+    """Lee coordenadas J2000 y magnitud V, limitando el catálogo a V <= 6.5.
+
+    Los componentes catalogados se cuentan individualmente. Las binarias
+    no resueltas y estrellas variables son una limitación de este conteo.
+    """
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    magnitudes = np.array([float(row["V"]) for row in rows])
+    coordinates = SkyCoord(
+        [row["RA"] for row in rows], [row["Dec"] for row in rows],
+        unit=(u.hourangle, u.deg), frame="icrs",
+    )
+    selected = np.isfinite(magnitudes) & (magnitudes <= catalog_limit)
+    return coordinates[selected], magnitudes[selected]
+
+
+def limiting_magnitude(artificial: np.ndarray, natural: float) -> np.ndarray:
+    """Convierte mcd/m² artificiales en magnitud límite aproximada.
+
+    Se suma el fondo natural antes de convertir a mag/arcsec². Se emplea
+    la relación Schaefer/Knoll recogida por Birriel et al. (2014), ec. 1.
+    El cero fotométrico adoptado satisface mu=22 cuando B=0.174 mcd/m².
+    """
+    brightness = 22.0 - 2.5 * np.log10((artificial + natural) / 0.174)
+    return 7.93 - 5.0 * np.log10(10.0 ** (4.316 - brightness / 5.0) + 1.0)
+
+
+def sample_atlas(atlas: Path, city: dict, config: dict) -> tuple[np.ndarray, dict]:
+    """Remuestrea por vecino más cercano a una ventana UTM de tamaño común.
+
+    La celda de salida es 1 km. No se suaviza ni se interpreta el remuestreo
+    como ganancia de resolución. Los nodata y negativos se conservan como NaN.
+    """
+    crs = f"EPSG:{city['epsg']}"
+    project = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
+    center_x, center_y = project.transform(city["lon"], city["lat"])
+    size = config["width_km"] * 1000
+    resolution = config["cell_m"]
+    cells = int(round(size / resolution))
+    transform = from_origin(center_x - size / 2, center_y + size / 2, resolution, resolution)
+    destination = np.full((cells, cells), np.nan, dtype="float32")
+    with rasterio.open(atlas) as source:
+        if source.crs is None:
+            raise ValueError("El atlas carece de CRS")
+        reproject(
+            source=rasterio.band(source, 1), destination=destination,
+            src_transform=source.transform, src_crs=source.crs,
+            src_nodata=source.nodata, dst_transform=transform, dst_crs=crs,
+            dst_nodata=np.nan, resampling=Resampling.nearest,
+        )
+    destination[destination < 0] = np.nan
+    if not np.any(np.isfinite(destination)):
+        raise ValueError(f"Sin cobertura para {city['name']}")
+    return destination, {"crs": crs, "transform": transform}
+
+
+def visible_distribution(coordinates: SkyCoord, magnitudes: np.ndarray,
+                         city: dict, config: dict) -> np.ndarray:
+    """Devuelve magnitudes aparentes ordenadas de estrellas altas en el cielo.
+
+    Se calcula la geometría en el centro de cada ventana. Todas sus celdas
+    comparten la muestra astronómica para aislar la variación del brillo.
+    La extinción k*secz usa un k fijo y editable en las tres ciudades.
+    """
+    iers.conf.auto_download = False
+    location = EarthLocation.from_geodetic(city["lon"] * u.deg, city["lat"] * u.deg,
+                                          city["height_m"] * u.m)
+    frame = AltAz(obstime=Time(config["utc"]), location=location, pressure=0 * u.hPa)
+    horizontal = coordinates.transform_to(frame)
+    selected = horizontal.alt.deg >= config["min_altitude_deg"]
+    observed = magnitudes[selected] + config["extinction_mag"] * horizontal.secz[selected].value
+    return np.sort(observed)
+
+
+def percentages(distribution: np.ndarray, threshold: np.ndarray,
+                dark_threshold: float, offset: float = 0) -> tuple[np.ndarray, int]:
+    """Calcula 100*Nvisible/Noscuro con el mismo observador en ambos escenarios.
+
+    offset desplaza ambos umbrales y sirve como sensibilidad determinista,
+    sin interpretación probabilística ni de intervalo de confianza.
+    """
+    denominator = int(np.searchsorted(distribution, dark_threshold + offset, side="right"))
+    if denominator == 0:
+        raise ValueError("El cielo de referencia no contiene estrellas en esta configuración")
+    counts = np.searchsorted(distribution, threshold + offset, side="right")
+    result = 100.0 * counts / denominator
+    result[~np.isfinite(threshold)] = np.nan
+    if np.nanmax(result) > 100.00001:
+        raise ValueError("Conteo visible superior a la referencia")
+    return result, denominator
+
+
+
+
+def run(config_path: Path, data_dir: Path, output: Path) -> None:
+    """Ejecuta descarga, geometría, cálculo, exportación y trazabilidad."""
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    if not (60 <= config["min_altitude_deg"] < 90):
+        raise ValueError("min_altitude_deg debe estar entre 60 y 90, excluyendo 90")
+    if config["natural_mcd_m2"] <= 0 or config["extinction_mag"] < 0:
+        raise ValueError("Fondo natural positivo y extinción no negativa requeridos")
+    if config["width_km"] != 80 or config["cell_m"] != 1000:
+        raise ValueError("Esta composición cartográfica requiere 80 km y celdas de 1000 m")
+    if not (0 < config["catalog_limit"] <= 6.5):
+        raise ValueError("catalog_limit debe ser positivo y no superar 6.5")
+    output.mkdir(parents=True, exist_ok=True)
+    atlas, stars = prepare_data(data_dir)
+    coordinates, magnitudes = load_stars(stars, config["catalog_limit"])
+    dark = float(limiting_magnitude(np.array(0.0), config["natural_mcd_m2"]))
+    results, summaries, metadata = [], [], []
+    for city in config["cities"]:
+        print(f"Calculando {city['name']}", flush=True)
+        artificial, geographic = sample_atlas(atlas, city, config)
+        threshold = limiting_magnitude(artificial, config["natural_mcd_m2"])
+        percentage, reference, visible = calculate_per_cell(coordinates, magnitudes, city, config, geographic, threshold, dark)
+        results.append({"city": city, "percentage": percentage, "dark_count": int(np.median(reference))})
+        summaries.append({"ciudad": city["name"], "referencia_mediana": float(np.nanmedian(reference)),
+                          "min_pct": float(np.nanmin(percentage)), "mediana_pct": float(np.nanmedian(percentage)),
+                          "max_pct": float(np.nanmax(percentage)), "celdas_validas": int(np.isfinite(percentage).sum())})
+        np.savez_compressed(output / f"celdas_{city['id']}.npz", porcentaje=percentage,
+                            estrellas_visibles=visible, estrellas_referencia=reference)
+        metadata.append({"city": city["id"], "crs": geographic["crs"],
+                         "transform": list(geographic["transform"]), "shape": list(percentage.shape)})
+    with (output / "resumen.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(summaries[0]))
+        writer.writeheader()
+        writer.writerows(summaries)
+    draw_map(results, config, output)
+    manifest = {"config": config, "grid": metadata, "dark_limiting_magnitude": dark,
+                "input_sha256": {atlas.name: sha256(atlas), stars.name: sha256(stars)},
+                "sources": {"atlas": ATLAS_URL, "catalog": STARS_URL},
+                "boundary_sha256": {p.name: sha256(p) for p in Path(__file__).with_name("cartografia").glob("*.geojson")}}
+    (output / "ejecucion.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Resultados en {output.resolve()}", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path(__file__).with_name("config.json"))
+    parser.add_argument("--data-dir", type=Path, default=Path(__file__).with_name("data"))
+    parser.add_argument("--output", type=Path, default=Path(__file__).with_name("resultados"))
+    arguments = parser.parse_args()
+    run(arguments.config, arguments.data_dir, arguments.output)

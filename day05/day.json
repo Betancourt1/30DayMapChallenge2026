@@ -1,0 +1,26 @@
+{
+  "day": 5,
+  "date": "2026-11-05",
+  "theme": "Senses: Sight",
+  "concept": "Seeing from Mount Fuji",
+  "sources": [
+    {
+      "id": "dsm",
+      "label": "Copernicus DEM GLO-30 surface model — Mount Fuji",
+      "page": "https://registry.opendata.aws/copernicus-dem/",
+      "url": null,
+      "filename": "fuji_dsm.tif",
+      "format": "geotiff",
+      "required": true,
+      "attribution": "Copernicus DEM; © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018; provided under the Copernicus DEM licence. Preserve the exact tile copyright/licence notice.",
+      "instructions": "Manually select the GLO-30 GeoTIFF tile(s) covering 35.15–35.55°N, 138.48–138.98°E plus enough buffer for a 20 km sight radius on the registry page. Record exact tile IDs, release, vertical datum, native resolution, original object URLs and licence. Supply a georeferenced subset or mosaic named fuji_dsm.tif; retain originals outside the kit if needed. No guessed tile URLs or automatic large raster downloads. This is a DSM (surface, including vegetation/buildings), not guaranteed bare earth."
+    }
+  ],
+  "steps": [
+    "Manually acquire sufficient GLO-30 tiles, verify their georeferencing, licence and vertical datum, and create fuji_dsm.tif without filling no-data as zero.",
+    "Reproject/resample to a local metre grid (UTM zone 54N); record interpolation, cell size and any mosaic seams.",
+    "Implement a viewshed from the verified summit cell: observer 1.7 m above the DSM, target height 0 m above DSM, radius 20 km; initially neglect curvature/refraction and state that assumption.",
+    "Compute hillshade/contours independently of visibility and mask no-data; render the overlay, observer and model legend."
+  ],
+  "special_rules": []
+}
