@@ -1,0 +1,38 @@
+{
+  "day": 18,
+  "date": "2026-11-18",
+  "theme": "NULL",
+  "concept": "Tor infrastructure vs. NULL (.onion): visible relays, exit-node voids, and unmappable hidden services",
+  "sources": [
+    {
+      "id": "countries",
+      "label": "Natural Earth Country polygons, 1:110 million",
+      "page": "https://www.naturalearthdata.com/downloads/",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+      "filename": "ne_110m_admin_0_countries.zip",
+      "format": "zip",
+      "required": true,
+      "attribution": "Made with Natural Earth; public-domain data",
+      "instructions": "Acquire the official 1:110m Admin 0 Countries ZIP; project to Equal Earth (EPSG:8857) for global equal-area boundaries."
+    },
+    {
+      "id": "onionoo",
+      "label": "Tor Project Onionoo live running relays snapshot",
+      "page": "https://metrics.torproject.org/onionoo.html",
+      "url": null,
+      "filename": "onionoo_relays.csv",
+      "format": "csv",
+      "columns": ["fingerprint", "ip", "country", "country_name", "region", "city", "lat", "lon", "is_exit", "is_guard", "observed_bandwidth", "as", "as_name", "relays_published"],
+      "required": true,
+      "attribution": "Tor Project — Onionoo (public consensus) · IP geolocation by DB-IP (db-ip.com, CC-BY-4.0)",
+      "instructions": "Fetched from https://onionoo.torproject.org/details?type=relay&running=true and joined by IPv4 with DB-IP City Lite (2026-11) for city-level coordinates."
+    }
+  ],
+  "steps": [
+    "Load Natural Earth 1:110m countries (excluding Antarctica) and project to Equal Earth (EPSG:8857).",
+    "Parse Onionoo running relays: separate relays with valid GeoIP coordinates vs. missing GeoIP, and identify Exit nodes vs. non-Exit relays.",
+    "Render Map A (day18-tor-visible-vs-null.png): minimalist dark map of visible Tor relay infrastructure (points + bandwidth emphasis) contrasted with NULL coordinates of .onion hidden services.",
+    "Render Map B (day18-tor-exit-voids.png): minimalist dark choropleth of Tor Exit Node presence/density by country highlighting NULL/zero-exit regions."
+  ],
+  "special_rules": []
+}
