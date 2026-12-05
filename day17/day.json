@@ -1,0 +1,37 @@
+{
+  "day": 17,
+  "date": "2026-11-17",
+  "theme": "Light & dark",
+  "concept": "Earthquakes after dark: luminous symbols, not night lights",
+  "sources": [
+    {
+      "id": "earthquakes",
+      "label": "USGS past-month earthquake feed",
+      "page": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.geojson",
+      "filename": "earthquakes.geojson",
+      "format": "geojson",
+      "required": true,
+      "attribution": "USGS Earthquake Hazards Program; preserve snapshot retrieval date",
+      "instructions": "Cache the moving past-month snapshot. Record UTC retrieval time and actual minimum/maximum event times; this is not a fixed November 2026 dataset. Retain event identifiers and magnitude type; a later refresh changes the sample."
+    },
+    {
+      "id": "land",
+      "label": "Natural Earth World land, 1:110 million",
+      "page": "https://www.naturalearthdata.com/downloads/",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip",
+      "filename": "ne_110m_land.zip",
+      "format": "zip",
+      "required": true,
+      "attribution": "Made with Natural Earth; public-domain data",
+      "instructions": "Acquire the official ZIP and retain its companion metadata and shapefile components together when extracting. Record the data version. Generalized cartography is not survey geometry; small local features may be omitted or displaced."
+    }
+  ],
+  "steps": [
+    "Read the moving USGS snapshot, validate/deduplicate point events and derive actual UTC event-time range.",
+    "Keep magnitude types and unknown values; choose the stated core-area scale and a separate missing-value symbol.",
+    "Extract/project land and events with seam handling; implement glow as a styling layer without altering event counts or positions.",
+    "Render a dark poster with readable legend/labels and explicit snapshot dates, not an inferred nighttime classification."
+  ],
+  "special_rules": []
+}
