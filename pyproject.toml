@@ -1,0 +1,16 @@
+[project]
+name = "30-day-map-challenge"
+version = "0.1.0"
+description = "Personal map-making work for the 30 Day Map Challenge"
+requires-python = ">=3.12"
+dependencies = [
+    "city2graph>=1.1.0",
+    "geopandas>=1.2.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "osmnx>=2.2.0",
+    "pyarrow>=26.0.1",
+    "rasterio>=1.5.2",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+]

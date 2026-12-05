@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+day*/data/raw/
+.DS_Store
+.env
+.thinkrail/
+/cache/
+/day11/data/cache_tiles/
+
+
+# Snapshots de datos importados: conservar localmente, no publicar por defecto.
+/day02/mibici-septiembre/datos/
+/day02/mibici-septiembre/datos_procesados/frames/
+/day03/day03/data/
+/day03/day03/datos_fichas.*
+/day03/day03/html_renderizado/
+/day03/day03/otra-data/
+/day03/day03/descarga.log
+/day01/versiones-importadas/bibliotecas-work/fuente_sic_rnbp.csv
+/day09/**/data/raw/
+
+# Video original de 117 MB (supera el límite de 100 MB de GitHub): conservar localmente.
+/day02/mibici-septiembre/video_viajes_por_hora.mp4
