@@ -1,0 +1,27 @@
+{
+  "day": 20,
+  "date": "2026-11-20",
+  "theme": "Hexagons",
+  "concept": "New York’s mapped drinking fountains",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Lower Manhattan mapped drinking water",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(nwr[\"amenity\"=\"drinking_water\"](40.70,-74.02,40.735,-73.975););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 40.70,-74.02,40.735,-73.975. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert and deduplicate mapped drinking-water features; choose representative points for area objects without double-counting node/area versions.",
+    "Define the local equal-area CRS and stable hex-grid origin; create regular 500 m across-flats cells covering the query extent.",
+    "Assign each point to exactly one cell with a documented edge tie-break; count unique features and identify cells truncated by the observation/query boundary.",
+    "Render integer-count bins and boundary/coverage markings, explicitly separating zero mapped count from unknown feature coverage."
+  ],
+  "special_rules": []
+}
