@@ -1,0 +1,27 @@
+{
+  "day": 24,
+  "date": "2026-11-24",
+  "theme": "Network",
+  "concept": "Barcelona metro geometry as a network",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Central Barcelona subway geometry",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(way[\"railway\"=\"subway\"](41.36,2.12,41.42,2.20);relation[\"type\"=\"route\"][\"route\"=\"subway\"](41.36,2.12,41.42,2.20);nwr[\"railway\"=\"station\"][\"station\"=\"subway\"](41.36,2.12,41.42,2.20););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 41.36,2.12,41.42,2.20. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert subway ways and inspect route relation members without duplicating track geometry; keep original OSM node references where available.",
+    "Build a graph from actual shared node IDs/endpoints; review near-coincident features and grade/layer tags before any documented snapping.",
+    "Separate geometric crossings from verified connections and associate stations cautiously; mark bbox-truncated links.",
+    "Render geographic edges, graph nodes and verified labels with the topology assumptions and no timetable/service claims."
+  ],
+  "special_rules": []
+}

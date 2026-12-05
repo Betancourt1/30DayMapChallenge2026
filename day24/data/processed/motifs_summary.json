@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "guanajuato",
+    "name": "Guanajuato",
+    "lcc_nodes": 8196,
+    "lcc_edges": 10378,
+    "mean_degree": 2.5325,
+    "total_3node": 18806,
+    "total_4node": 38558,
+    "counts": {
+      "P3": 18345,
+      "K3": 461,
+      "P4": 30052,
+      "K13": 6233,
+      "C4": 648,
+      "paw": 1608,
+      "diamond": 17,
+      "K4": 0
+    },
+    "share_3node": {
+      "P3": 0.975487,
+      "K3": 0.024513
+    },
+    "share_4node": {
+      "P4": 0.779397,
+      "K13": 0.161653,
+      "C4": 0.016806,
+      "paw": 0.041703,
+      "diamond": 0.000441,
+      "K4": 0.0
+    },
+    "identities_verified": true,
+    "elapsed_sec": 0.26,
+    "log2_rel_3node": {
+      "P3": -0.0148,
+      "K3": 0.7599
+    },
+    "log2_rel_4node": {
+      "P4": 0.0086,
+      "K13": -0.1328,
+      "C4": -0.546,
+      "paw": 0.8464,
+      "diamond": 0.7078,
+      "K4": -18.9316
+    }
+  },
+  {
+    "slug": "zacatecas",
+    "name": "Zacatecas",
+    "lcc_nodes": 8193,
+    "lcc_edges": 11977,
+    "mean_degree": 2.9237,
+    "total_3node": 24950,
+    "total_4node": 58763,
+    "counts": {
+      "P3": 24440,
+      "K3": 510,
+      "P4": 45418,
+      "K13": 9904,
+      "C4": 1513,
+      "paw": 1902,
+      "diamond": 26,
+      "K4": 0
+    },
+    "share_3node": {
+      "P3": 0.979559,
+      "K3": 0.020441
+    },
+    "share_4node": {
+      "P4": 0.772901,
+      "K13": 0.168541,
+      "C4": 0.025747,
+      "paw": 0.032367,
+      "diamond": 0.000442,
+      "K4": 0.0
+    },
+    "identities_verified": true,
+    "elapsed_sec": 0.14,
+    "log2_rel_3node": {
+      "P3": -0.0088,
+      "K3": 0.4978
+    },
+    "log2_rel_4node": {
+      "P4": -0.0035,
+      "K13": -0.0726,
+      "C4": 0.0695,
+      "paw": 0.4808,
+      "diamond": 0.7111,
+      "K4": -18.9316
+    }
+  },
+  {
+    "slug": "oaxaca",
+    "name": "Oaxaca de Juárez",
+    "lcc_nodes": 9176,
+    "lcc_edges": 12675,
+    "mean_degree": 2.7626,
+    "total_3node": 26217,
+    "total_4node": 62756,
+    "counts": {
+      "P3": 25943,
+      "K3": 274,
+      "P4": 49168,
+      "K13": 11257,
+      "C4": 1255,
+      "paw": 1070,
+      "diamond": 6,
+      "K4": 0
+    },
+    "share_3node": {
+      "P3": 0.989549,
+      "K3": 0.010451
+    },
+    "share_4node": {
+      "P4": 0.783479,
+      "K13": 0.179377,
+      "C4": 0.019998,
+      "paw": 0.01705,
+      "diamond": 9.6e-05,
+      "K4": 0.0
+    },
+    "identities_verified": true,
+    "elapsed_sec": 0.2,
+    "log2_rel_3node": {
+      "P3": 0.0059,
+      "K3": -0.47
+    },
+    "log2_rel_4node": {
+      "P4": 0.0161,
+      "K13": 0.0173,
+      "C4": -0.2951,
+      "paw": -0.444,
+      "diamond": -1.4919,
+      "K4": -18.9316
+    }
+  },
+  {
+    "slug": "cancun",
+    "name": "Cancún",
+    "lcc_nodes": 24021,
+    "lcc_edges": 34454,
+    "mean_degree": 2.8687,
+    "total_3node": 74175,
+    "total_4node": 181600,
+    "counts": {
+      "P3": 73464,
+      "K3": 711,
+      "P4": 139832,
+      "K13": 33866,
+      "C4": 5341,
+      "paw": 2516,
+      "diamond": 45,
+      "K4": 0
+    },
+    "share_3node": {
+      "P3": 0.990415,
+      "K3": 0.009585
+    },
+    "share_4node": {
+      "P4": 0.77,
+      "K13": 0.186487,
+      "C4": 0.029411,
+      "paw": 0.013855,
+      "diamond": 0.000248,
+      "K4": 0.0
+    },
+    "identities_verified": true,
+    "elapsed_sec": 0.41,
+    "log2_rel_3node": {
+      "P3": 0.0071,
+      "K3": -0.5948
+    },
+    "log2_rel_4node": {
+      "P4": -0.0089,
+      "K13": 0.0734,
+      "C4": 0.2614,
+      "paw": -0.7433,
+      "diamond": -0.1226,
+      "K4": -18.9316
+    }
+  },
+  {
+    "slug": "merida",
+    "name": "Mérida",
+    "lcc_nodes": 38091,
+    "lcc_edges": 58550,
+    "mean_degree": 3.0742,
+    "total_3node": 132623,
+    "total_4node": 339531,
+    "counts": {
+      "P3": 131308,
+      "K3": 1315,
+      "P4": 260915,
+      "K13": 62572,
+      "C4": 10907,
+      "paw": 5081,
+      "diamond": 55,
+      "K4": 1
+    },
+    "share_3node": {
+      "P3": 0.990085,
+      "K3": 0.009915
+    },
+    "share_4node": {
+      "P4": 0.768457,
+      "K13": 0.18429,
+      "C4": 0.032124,
+      "paw": 0.014965,
+      "diamond": 0.000162,
+      "K4": 3e-06
+    },
+    "identities_verified": true,
+    "elapsed_sec": 0.72,
+    "log2_rel_3node": {
+      "P3": 0.0067,
+      "K3": -0.546
+    },
+    "log2_rel_4node": {
+      "P4": -0.0118,
+      "K13": 0.0563,
+      "C4": 0.3887,
+      "paw": -0.6321,
+      "diamond": -0.737,
+      "K4": 2.585
+    }
+  },
+  {
+    "slug": "puebla",
+    "name": "Puebla",
+    "lcc_nodes": 41828,
+    "lcc_edges": 58115,
+    "mean_degree": 2.7788,
+    "total_3node": 122501,
+    "total_4node": 298805,
+    "counts": {
+      "P3": 121037,
+      "K3": 1464,
+      "P4": 231371,
+      "K13": 54708,
+      "C4": 6913,
+      "paw": 5744,
+      "diamond": 69,
+      "K4": 0
+    },
+    "share_3node": {
+      "P3": 0.988049,
+      "K3": 0.011951
+    },
+    "share_4node": {
+      "P4": 0.774321,
+      "K13": 0.183089,
+      "C4": 0.023135,
+      "paw": 0.019223,
+      "diamond": 0.000231,
+      "K4": 0.0
+    },
+    "identities_verified": true,
+    "elapsed_sec": 0.8,
+    "log2_rel_3node": {
+      "P3": 0.0037,
+      "K3": -0.2765
+    },
+    "log2_rel_4node": {
+      "P4": -0.0008,
+      "K13": 0.0468,
+      "C4": -0.0849,
+      "paw": -0.2709,
+      "diamond": -0.2251,
+      "K4": -18.9316
+    }
+  }
+]
