@@ -1,0 +1,27 @@
+{
+  "day": 23,
+  "date": "2026-11-23",
+  "theme": "Senses: Taste",
+  "concept": "Oaxaca’s mapped food landscape",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Central Oaxaca food venues",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(nwr[\"amenity\"~\"^(marketplace|cafe|restaurant)$\"](17.055,-96.735,17.075,-96.71););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 17.055,-96.735,17.075,-96.71. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert OSM venues and market polygons to features/representative points, preserving actual amenity/name/cuisine tags where present.",
+    "Deduplicate obvious point/area duplicates and validate coordinates before projecting to UTM 14N.",
+    "Classify only by observed tags; cuisine may be shown verbatim when present but never inferred from location or venue name.",
+    "Render category symbols, sparse names and a proxy/coverage note; do not rate taste or claim personal visits."
+  ],
+  "special_rules": []
+}
