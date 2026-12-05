@@ -1,0 +1,8 @@
+MAPA DE PUNTOS — BIBLIOTECAS PUBLICAS DE MEXICO
+
+Fuente SIC/RNBP: https://sic.cultura.gob.mx/datos.php?table=rnbp
+El mapa contiene 7464 de los 7476 registros descargados. Se excluyeron 12 con (0,0).
+No interpreta las bibliotecas como actualmente abiertas y no representa prestamos.
+Ver manifest.json para limitaciones, fecha, checksum y proyeccion.
+El CSV bruto esta en cp1252; el CSV depurado esta en UTF-8 con BOM.
+Los puntos coincidentes no se desplazan. Hay 7436 pares de coordenadas distintos.

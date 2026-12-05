@@ -1,0 +1,484 @@
+{
+  "construido_utc": "2026-11-01T21:22:20.089473+00:00",
+  "concepto": "Una biblioteca, un punto",
+  "fuente_url": "https://sic.cultura.gob.mx/opendata/d/0_rnbp_directorio.csv",
+  "fuente_pagina": "https://sic.cultura.gob.mx/datos.php?table=rnbp",
+  "atribucion": "Secretaría de Cultura, Sistema de Información Cultural / Red Nacional de Bibliotecas Públicas; conservar fecha de descarga y enlaces a registros. Licencia de reutilización pendiente de verificar.",
+  "archivo_fuente": "0_rnbp_directorio.csv",
+  "fuente_sha256": "3f7262609a4d28fae7ead49e3a4074121f73a3005930964ab593c0acf2f858ff",
+  "fuente_bytes": 2311425,
+  "adquisicion": {
+    "modo": "cache_verificada",
+    "url": "https://sic.cultura.gob.mx/opendata/d/0_rnbp_directorio.csv",
+    "query": null,
+    "fetched_at": "2026-11-01T21:10:22.208711+00:00",
+    "bytes": 2311425,
+    "sha256": "3f7262609a4d28fae7ead49e3a4074121f73a3005930964ab593c0acf2f858ff"
+  },
+  "codificacion_fuente": "cp1252",
+  "codificacion_csv_salida": "utf-8-sig",
+  "generador_sha256": "13bfd5f60f01373369eb9862394ec085cf40c20c0ecdad4c56bc427cca1cb843",
+  "crs_salida": "OGC:CRS84 (longitud, latitud; supuesto WGS84 no confirmado con metadatos del SIC)",
+  "envolvente_control": {
+    "oeste_sur_este_norte": [
+      -119.0,
+      14.0,
+      -86.0,
+      33.5
+    ],
+    "es_frontera_territorial": false
+  },
+  "fechas_modificacion_registro": {
+    "minima": "2022-01-07T09:58:59-06:00",
+    "maxima": "2023-03-23T22:28:06-06:00",
+    "ausentes_o_invalidas": 0,
+    "representan_fecha_de_apertura_o_verificacion": false
+  },
+  "calidad": {
+    "registros_leidos": 7476,
+    "ids_distintos_no_vacios": 7476,
+    "cartografiables": 7464,
+    "revision": 12,
+    "motivos_revision": {
+      "coordenadas_cero": 12
+    },
+    "alertas": {
+      "coordenada_compartida": 53
+    },
+    "ids_repetidos": [],
+    "posiciones_distintas_cartografiables": 7436,
+    "grupos_coordenadas_compartidas": 25,
+    "registros_en_coordenadas_compartidas": 53,
+    "coordenadas_compartidas": [
+      {
+        "longitud": -116.85354,
+        "latitud": 32.51446,
+        "ids_sic": [
+          "77663",
+          "81087"
+        ]
+      },
+      {
+        "longitud": -101.46286,
+        "latitud": 21.78551,
+        "ids_sic": [
+          "78549",
+          "79950"
+        ]
+      },
+      {
+        "longitud": -101.43993,
+        "latitud": 26.86712,
+        "ids_sic": [
+          "75904",
+          "81125"
+        ]
+      },
+      {
+        "longitud": -101.34917,
+        "latitud": 20.65347,
+        "ids_sic": [
+          "78338",
+          "78463",
+          "81341"
+        ]
+      },
+      {
+        "longitud": -100.3613,
+        "latitud": 20.67397,
+        "ids_sic": [
+          "77091",
+          "77093"
+        ]
+      },
+      {
+        "longitud": -100.17278,
+        "latitud": 25.96106,
+        "ids_sic": [
+          "78077",
+          "82324"
+        ]
+      },
+      {
+        "longitud": -99.66005,
+        "latitud": 19.28785,
+        "ids_sic": [
+          "76062",
+          "76169"
+        ]
+      },
+      {
+        "longitud": -99.14414,
+        "latitud": 19.28384,
+        "ids_sic": [
+          "80326",
+          "80354"
+        ]
+      },
+      {
+        "longitud": -99.11252,
+        "latitud": 19.24129,
+        "ids_sic": [
+          "76749",
+          "76750"
+        ]
+      },
+      {
+        "longitud": -99.06839,
+        "latitud": 19.32163,
+        "ids_sic": [
+          "79596",
+          "79600"
+        ]
+      },
+      {
+        "longitud": -98.99962,
+        "latitud": 19.23234,
+        "ids_sic": [
+          "81657",
+          "81658",
+          "81659",
+          "81660"
+        ]
+      },
+      {
+        "longitud": -98.2856,
+        "latitud": 19.13377,
+        "ids_sic": [
+          "81501",
+          "82095"
+        ]
+      },
+      {
+        "longitud": -98.04883,
+        "latitud": 18.20147,
+        "ids_sic": [
+          "79437",
+          "79438"
+        ]
+      },
+      {
+        "longitud": -98.03096,
+        "latitud": 19.83822,
+        "ids_sic": [
+          "75723",
+          "79823"
+        ]
+      },
+      {
+        "longitud": -98.01601,
+        "latitud": 18.95574,
+        "ids_sic": [
+          "77437",
+          "79533"
+        ]
+      },
+      {
+        "longitud": -97.96023,
+        "latitud": 19.93229,
+        "ids_sic": [
+          "79707",
+          "79708"
+        ]
+      },
+      {
+        "longitud": -97.95788,
+        "latitud": 20.2759,
+        "ids_sic": [
+          "79782",
+          "79785"
+        ]
+      },
+      {
+        "longitud": -97.93165,
+        "latitud": 19.06188,
+        "ids_sic": [
+          "81665",
+          "81670"
+        ]
+      },
+      {
+        "longitud": -97.65752,
+        "latitud": 18.59916,
+        "ids_sic": [
+          "79765",
+          "79766"
+        ]
+      },
+      {
+        "longitud": -97.58932,
+        "latitud": 19.89335,
+        "ids_sic": [
+          "79269",
+          "79270"
+        ]
+      },
+      {
+        "longitud": -97.58877,
+        "latitud": 19.87353,
+        "ids_sic": [
+          "79293",
+          "79294"
+        ]
+      },
+      {
+        "longitud": -97.47544,
+        "latitud": 18.32969,
+        "ids_sic": [
+          "81503",
+          "82097"
+        ]
+      },
+      {
+        "longitud": -97.22532,
+        "latitud": 17.45838,
+        "ids_sic": [
+          "75142",
+          "75504"
+        ]
+      },
+      {
+        "longitud": -93.27883,
+        "latitud": 18.2602,
+        "ids_sic": [
+          "79009",
+          "79045"
+        ]
+      },
+      {
+        "longitud": -90.03161,
+        "latitud": 21.16586,
+        "ids_sic": [
+          "75692",
+          "76498"
+        ]
+      }
+    ],
+    "por_estado": [
+      {
+        "estado": "Aguascalientes",
+        "registros": 67,
+        "cartografiables": 67,
+        "revision": 0
+      },
+      {
+        "estado": "Baja California",
+        "registros": 93,
+        "cartografiables": 93,
+        "revision": 0
+      },
+      {
+        "estado": "Baja California Sur",
+        "registros": 62,
+        "cartografiables": 62,
+        "revision": 0
+      },
+      {
+        "estado": "Campeche",
+        "registros": 71,
+        "cartografiables": 71,
+        "revision": 0
+      },
+      {
+        "estado": "Chiapas",
+        "registros": 404,
+        "cartografiables": 404,
+        "revision": 0
+      },
+      {
+        "estado": "Chihuahua",
+        "registros": 166,
+        "cartografiables": 166,
+        "revision": 0
+      },
+      {
+        "estado": "Ciudad de México",
+        "registros": 385,
+        "cartografiables": 385,
+        "revision": 0
+      },
+      {
+        "estado": "Coahuila de Zaragoza",
+        "registros": 145,
+        "cartografiables": 144,
+        "revision": 1
+      },
+      {
+        "estado": "Colima",
+        "registros": 57,
+        "cartografiables": 57,
+        "revision": 0
+      },
+      {
+        "estado": "Durango",
+        "registros": 161,
+        "cartografiables": 161,
+        "revision": 0
+      },
+      {
+        "estado": "Guanajuato",
+        "registros": 194,
+        "cartografiables": 194,
+        "revision": 0
+      },
+      {
+        "estado": "Guerrero",
+        "registros": 213,
+        "cartografiables": 213,
+        "revision": 0
+      },
+      {
+        "estado": "Hidalgo",
+        "registros": 288,
+        "cartografiables": 288,
+        "revision": 0
+      },
+      {
+        "estado": "Jalisco",
+        "registros": 283,
+        "cartografiables": 283,
+        "revision": 0
+      },
+      {
+        "estado": "Michoacán de Ocampo",
+        "registros": 237,
+        "cartografiables": 237,
+        "revision": 0
+      },
+      {
+        "estado": "Morelos",
+        "registros": 155,
+        "cartografiables": 154,
+        "revision": 1
+      },
+      {
+        "estado": "México",
+        "registros": 675,
+        "cartografiables": 675,
+        "revision": 0
+      },
+      {
+        "estado": "Nayarit",
+        "registros": 87,
+        "cartografiables": 87,
+        "revision": 0
+      },
+      {
+        "estado": "Nuevo León",
+        "registros": 312,
+        "cartografiables": 312,
+        "revision": 0
+      },
+      {
+        "estado": "Oaxaca",
+        "registros": 481,
+        "cartografiables": 481,
+        "revision": 0
+      },
+      {
+        "estado": "Puebla",
+        "registros": 615,
+        "cartografiables": 615,
+        "revision": 0
+      },
+      {
+        "estado": "Querétaro",
+        "registros": 67,
+        "cartografiables": 67,
+        "revision": 0
+      },
+      {
+        "estado": "Quintana Roo",
+        "registros": 51,
+        "cartografiables": 51,
+        "revision": 0
+      },
+      {
+        "estado": "San Luis Potosí",
+        "registros": 119,
+        "cartografiables": 119,
+        "revision": 0
+      },
+      {
+        "estado": "Sinaloa",
+        "registros": 181,
+        "cartografiables": 171,
+        "revision": 10
+      },
+      {
+        "estado": "Sonora",
+        "registros": 148,
+        "cartografiables": 148,
+        "revision": 0
+      },
+      {
+        "estado": "Tabasco",
+        "registros": 564,
+        "cartografiables": 564,
+        "revision": 0
+      },
+      {
+        "estado": "Tamaulipas",
+        "registros": 135,
+        "cartografiables": 135,
+        "revision": 0
+      },
+      {
+        "estado": "Tlaxcala",
+        "registros": 140,
+        "cartografiables": 140,
+        "revision": 0
+      },
+      {
+        "estado": "Veracruz de Ignacio de la Llave",
+        "registros": 519,
+        "cartografiables": 519,
+        "revision": 0
+      },
+      {
+        "estado": "Yucatán",
+        "registros": 160,
+        "cartografiables": 160,
+        "revision": 0
+      },
+      {
+        "estado": "Zacatecas",
+        "registros": 241,
+        "cartografiables": 241,
+        "revision": 0
+      }
+    ]
+  },
+  "advertencias": [],
+  "notas": [
+    "Directorio SIC/RNBP; no es un censo de todas las bibliotecas de México ni prueba de apertura actual.",
+    "Cartografiable significa que pasa controles automáticos; no acredita exactitud de la sede ni pertenencia al territorio.",
+    "No se consultan fichas, geocodifican, intercambian ejes, redondean ni desplazan coordenadas.",
+    "Coordenadas inválidas, cero o exteriores a la envolvente se separan, no se corrigen.",
+    "IDs conflictivos se separan completos; de duplicados idénticos se conserva la primera aparición.",
+    "Coordenadas compartidas se conservan con alerta; no prueban duplicación ni co-ubicación real.",
+    "registro_csv es el ordinal de registro desde 1, no el número de línea física.",
+    "CSV original intacto; textos derivados con entidades HTML decodificadas, NFC y espacios de extremos eliminados.",
+    "IDs y códigos postales se mantienen como texto; no se infieren ceros faltantes.",
+    "Licencia de reutilización pendiente de verificar; la descarga pública no la acredita.",
+    "El manifiesto se publica al final; verificar hashes antes de usar salidas de una ejecución interrumpida."
+  ],
+  "archivos": {
+    "bibliotecas.csv": {
+      "bytes": 2289987,
+      "sha256": "bcb7e7dfc84a07dfe3cc9c4d120cfa23866d66aa6990b13b41f2448257df8b22"
+    },
+    "bibliotecas.geojson": {
+      "bytes": 8428324,
+      "sha256": "f23d103d45040b099f203e38d3343a66ca63026005ba0b6fcbd890bb08731036"
+    },
+    "registros.csv": {
+      "bytes": 2293316,
+      "sha256": "9ecb72c0439b162e3f6e00b09d9d7ad07ccc6caf0cd6764d0c7fd3cf5c2e5ed0"
+    },
+    "revision.csv": {
+      "bytes": 3658,
+      "sha256": "fe8a9ad6e58b592ddd80afd5674bbc22e89824a03d30b0b1d0389a3b08108789"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "day": 1,
+  "date": "2026-11-01",
+  "theme": "Points",
+  "concept": "Una biblioteca, un punto: bibliotecas públicas registradas en México",
+  "sources": [
+    {
+      "id": "libraries",
+      "label": "Directorio SIC/RNBP — Secretaría de Cultura",
+      "page": "https://sic.cultura.gob.mx/datos.php?table=rnbp",
+      "url": "https://sic.cultura.gob.mx/opendata/d/0_rnbp_directorio.csv",
+      "filename": "0_rnbp_directorio.csv",
+      "format": "csv",
+      "encoding": "cp1252",
+      "required": true,
+      "columns": ["rnbp_id", "rnbp_numero_coleccion", "rnbp_nombre", "nom_ent", "nom_mun", "nom_loc", "gmaps_longitud", "gmaps_latitud", "link_sic", "fecha_mod"],
+      "attribution": "Secretaría de Cultura, Sistema de Información Cultural / Red Nacional de Bibliotecas Públicas; conservar fecha de descarga y enlaces a registros. Licencia de reutilización pendiente de verificar.",
+      "instructions": "Conservar bytes originales y procedencia. El CSV observado no es UTF-8: usar cp1252 estricto y normalizar entidades HTML solo en los derivados. Ejecutar build_dataset.py después de adquirir. Coordenadas de origen sin geocodificar ni desplazar; no acreditan precisión, apertura actual ni cobertura exhaustiva."
+    }
+  ],
+  "steps": [
+    "Adquirir explícitamente el CSV SIC/RNBP y conservar su SHA-256 y fecha de descarga.",
+    "Ejecutar build_dataset.py para normalizar textos, auditar IDs y separar coordenadas dudosas sin modificarlas.",
+    "Inspeccionar manifest.json y revision.csv, incluidos puntos coincidentes y el supuesto CRS WGS84 no confirmado.",
+    "Ejecutar map.py para generar el diseño elegido sin contorno, sin equiparar registros a usuarios, actividad o cobertura de acceso."
+  ],
+  "special_rules": []
+}
