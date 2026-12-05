@@ -1,0 +1,74 @@
+{
+  "day": 12,
+  "date": "2026-11-12",
+  "theme": "Power",
+  "concept": "Out of sight: global area density of military, prison, diplomatic, and gated-residential land across four spatial granularities",
+  "sources": [
+    {
+      "id": "countries",
+      "label": "Natural Earth Country polygons, 1:110 million",
+      "page": "https://www.naturalearthdata.com/downloads/",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+      "filename": "ne_110m_admin_0_countries.zip",
+      "format": "zip",
+      "required": true,
+      "attribution": "Made with Natural Earth; public-domain data",
+      "instructions": "Acquire the official 1:110m Admin 0 Countries ZIP; project to Equal Earth (EPSG:8857) for global equal-area land boundaries."
+    },
+    {
+      "id": "global_military",
+      "label": "QLever OSM Planet global military landuse polygons (area + centroid CSV)",
+      "page": "https://qlever.cs.uni-freiburg.de/osm-planet",
+      "url": "https://qlever.cs.uni-freiburg.de/api/osm-planet?action=csv_export&query=PREFIX+osmkey%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Fwiki%2FKey%3A%3E+PREFIX+osm2rdf%3A+%3Chttps%3A%2F%2Fosm2rdf.cs.uni-freiburg.de%2Frdf%23%3E+PREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E+PREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E+SELECT+%3Fx+%3Farea+%28geof%3Acentroid%28%3Fwkt%29+AS+%3Fcentroid%29+WHERE+%7B+%3Fx+osmkey%3Alanduse+%22military%22+.+%3Fx+osm2rdf%3Aarea+%3Farea+.+%3Fx+geo%3AhasGeometry%2Fgeo%3AasWKT+%3Fwkt+.+%7D",
+      "filename": "global_military.csv",
+      "format": "csv",
+      "required": true,
+      "columns": ["x", "area", "centroid"],
+      "attribution": "© OpenStreetMap contributors (ODbL, https://opendatacommons.org/licenses/odbl/); queried via QLever OSM Planet",
+      "instructions": "Global OSM landuse=military polygon areas (m²) and centroids; deduplicate by OSM URI before summing."
+    },
+    {
+      "id": "global_prisons",
+      "label": "QLever OSM Planet global prison polygons (area + centroid CSV)",
+      "page": "https://qlever.cs.uni-freiburg.de/osm-planet",
+      "url": "https://qlever.cs.uni-freiburg.de/api/osm-planet?action=csv_export&query=PREFIX+osmkey%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Fwiki%2FKey%3A%3E+PREFIX+osm2rdf%3A+%3Chttps%3A%2F%2Fosm2rdf.cs.uni-freiburg.de%2Frdf%23%3E+PREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E+PREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E+SELECT+%3Fx+%3Farea+%28geof%3Acentroid%28%3Fwkt%29+AS+%3Fcentroid%29+WHERE+%7B+%3Fx+osmkey%3Aamenity+%22prison%22+.+%3Fx+osm2rdf%3Aarea+%3Farea+.+%3Fx+geo%3AhasGeometry%2Fgeo%3AasWKT+%3Fwkt+.+%7D",
+      "filename": "global_prisons.csv",
+      "format": "csv",
+      "required": true,
+      "columns": ["x", "area", "centroid"],
+      "attribution": "© OpenStreetMap contributors (ODbL, https://opendatacommons.org/licenses/odbl/); queried via QLever OSM Planet",
+      "instructions": "Global OSM amenity=prison polygon areas (m²) and centroids; deduplicate by OSM URI before summing."
+    },
+    {
+      "id": "global_diplomatic",
+      "label": "QLever OSM Planet global diplomatic & embassy polygons (area + centroid CSV)",
+      "page": "https://qlever.cs.uni-freiburg.de/osm-planet",
+      "url": "https://qlever.cs.uni-freiburg.de/api/osm-planet?action=csv_export&query=PREFIX+osmkey%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Fwiki%2FKey%3A%3E+PREFIX+osm2rdf%3A+%3Chttps%3A%2F%2Fosm2rdf.cs.uni-freiburg.de%2Frdf%23%3E+PREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E+PREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E+SELECT+%3Fx+%3Farea+%28geof%3Acentroid%28%3Fwkt%29+AS+%3Fcentroid%29+WHERE+%7B+%7B+%3Fx+osmkey%3Adiplomatic+%3Fd+.+%7D+UNION+%7B+%3Fx+osmkey%3Aamenity+%22embassy%22+.+%7D+%3Fx+osm2rdf%3Aarea+%3Farea+.+%3Fx+geo%3AhasGeometry%2Fgeo%3AasWKT+%3Fwkt+.+%7D",
+      "filename": "global_diplomatic.csv",
+      "format": "csv",
+      "required": true,
+      "columns": ["x", "area", "centroid"],
+      "attribution": "© OpenStreetMap contributors (ODbL, https://opendatacommons.org/licenses/odbl/); queried via QLever OSM Planet",
+      "instructions": "Global OSM diplomatic/embassy polygon areas (m²) and centroids; deduplicate by OSM URI before summing."
+    },
+    {
+      "id": "global_gated",
+      "label": "QLever OSM Planet global gated residential polygons (area + centroid CSV)",
+      "page": "https://qlever.cs.uni-freiburg.de/osm-planet",
+      "url": "https://qlever.cs.uni-freiburg.de/api/osm-planet?action=csv_export&query=PREFIX+osmkey%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Fwiki%2FKey%3A%3E+PREFIX+osm2rdf%3A+%3Chttps%3A%2F%2Fosm2rdf.cs.uni-freiburg.de%2Frdf%23%3E+PREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E+PREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E+SELECT+%3Fx+%3Farea+%28geof%3Acentroid%28%3Fwkt%29+AS+%3Fcentroid%29+WHERE+%7B+%3Fx+osmkey%3Aresidential+%22gated%22+.+%3Fx+osm2rdf%3Aarea+%3Farea+.+%3Fx+geo%3AhasGeometry%2Fgeo%3AasWKT+%3Fwkt+.+%7D",
+      "filename": "global_gated.csv",
+      "format": "csv",
+      "required": true,
+      "columns": ["x", "area", "centroid"],
+      "attribution": "© OpenStreetMap contributors (ODbL, https://opendatacommons.org/licenses/odbl/); queried via QLever OSM Planet",
+      "instructions": "Global OSM residential=gated polygon areas (m²) and centroids; deduplicate by OSM URI before summing."
+    }
+  ],
+  "steps": [
+    "Load Natural Earth 1:110m countries (excluding Antarctica) and project to Equal Earth (EPSG:8857).",
+    "Load and deduplicate global OSM polygon areas and centroids across military, prison, diplomatic, and gated-residential categories.",
+    "Aggregate out-of-sight area (% of land area) across four granularities: Countries, 600 km hexbin, 300 km hexbin, and 120 km hexbin.",
+    "Render a 4-panel granularity comparison sheet and standalone high-resolution global plates with ODbL/Natural Earth attribution and OSM completeness caveats."
+  ],
+  "special_rules": []
+}
