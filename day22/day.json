@@ -1,0 +1,26 @@
+{
+  "day": 22,
+  "date": "2026-11-22",
+  "theme": "Projections",
+  "concept": "One world, three views",
+  "sources": [
+    {
+      "id": "land",
+      "label": "Natural Earth World land, 1:110 million",
+      "page": "https://www.naturalearthdata.com/downloads/",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip",
+      "filename": "ne_110m_land.zip",
+      "format": "zip",
+      "required": true,
+      "attribution": "Made with Natural Earth; public-domain data",
+      "instructions": "Acquire the official ZIP and retain its companion metadata and shapefile components together when extracting. Record the data version. Generalized cartography is not survey geometry; small local features may be omitted or displaced."
+    }
+  ],
+  "steps": [
+    "Extract one land dataset and retain the identical feature selection for all three panels.",
+    "Densify/split geometry as needed at seams; clip Mercator to ±85.0511° and clip orthographic to the visible hemisphere before projection.",
+    "Project separately and draw graticules; choose layout extents honestly rather than claiming one common physical scale across panels.",
+    "Render panel names and statements about area, shape, cutoff and visibility distortion with a shared source note."
+  ],
+  "special_rules": []
+}
