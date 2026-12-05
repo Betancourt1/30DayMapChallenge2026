@@ -21,11 +21,11 @@ the environment in a shell instead, run `source .venv/bin/activate`.
 
 ## Repository status and daily kits
 
-`day01/` through `day30/` correspond to November 1–30. Each day starts from a
-standard kit (`MAP.md`, `day.json`, `prepare_data.py`, `map.py`).
-
-- **Completed / recovered projects (18 days):** Days `01`, `02`, `03`, `05`, `09`, `10`, `11`, `12`, `13`, `17`, `18`, `19`, `20`, `22`, `23`, `24`, `25`, and `26` include finished maps, interactive web apps, scripts, and/or processed outputs. See **[INDICE-MAPAS.md](INDICE-MAPAS.md)** for direct links to every deliverable.
-- **Starter kits remaining (12 days):** Days `04`, `06`, `07`, `08`, `14`, `15`, `16`, `21`, `27`, `28`, `29`, and `30` remain initial concept briefs and starter hooks (`NotImplementedError` until implemented).
+This repository keeps the 18 November 2026 challenge days with completed or
+recovered maps, interactive apps, scripts, and/or processed outputs: days `01`,
+`02`, `03`, `05`, `09`, `10`, `11`, `12`, `13`, `17`, `18`, `19`, `20`, `22`,
+`23`, `24`, `25`, and `26`. See **[INDICE-MAPAS.md](INDICE-MAPAS.md)** for
+direct links to every deliverable.
 
 Day 01 includes a built SIC/RNBP library dataset and the selected point-only renderer;
 see [day01/DATASET.md](day01/DATASET.md) and [day01/MAP.md](day01/MAP.md).
@@ -131,24 +131,6 @@ Input checks are deliberately limited:
 
 ## Special challenge days
 
-- **Day 7:** Record the actual ten-minute map-making attempt, not just render time.
-- **Day 10:** Keep the prompting-only workflow and prompt exchanges; manual code
-  edits are not silently treated as compliant.
-- **Day 16:** Work with and credit a real human collaborator, with consent.
-- **Day 27:** Use a genuinely unfamiliar tool. Folium is only a suggestion if new
-  to you, not an automatically installed or mandatory choice.
-- **Day 30:** Draw on real paper and photograph/scan the artifact. Python may
-  prepare references or document the scan; it cannot digitally substitute for the
-  final drawing. An optional-input readiness pass does not complete this day.
+- **Day 10:** Keeps the prompting-only workflow and prompt exchanges in `day10/`.
 
-## Verification and maintenance
-
-```sh
-uv run --locked python -m unittest discover -s tests -v
-```
-
-Tests cover all configurations and entry points, offline checks, mocked downloads,
-cache/provenance failures, manual inputs, unimplemented hooks and the selected
-Day 01 renderer. They do not
-claim to validate scientific processing or finished maps. The shared workflow's
-boundary and design rationale live in [scripts/SPEC.md](scripts/SPEC.md).
+The shared starter workflow boundary and design rationale live in [scripts/SPEC.md](scripts/SPEC.md).
