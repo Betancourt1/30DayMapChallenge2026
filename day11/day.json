@@ -1,0 +1,27 @@
+{
+  "day": 11,
+  "date": "2026-11-11",
+  "theme": "Senses: Sound",
+  "concept": "Barcelona places that suggest a soundscape",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Barcelona sound-place proxies",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(nwr[\"amenity\"~\"^(theatre|arts_centre|nightclub)$\"](41.375,2.16,41.392,2.19);nwr[\"leisure\"=\"park\"](41.375,2.16,41.392,2.19););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 41.375,2.16,41.392,2.19. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert venue and park elements to features, retaining category/name and checking relation geometry.",
+    "Choose representative points for venue areas and optionally retain park outlines; deduplicate node/area representations.",
+    "Project and classify by mapped tag, not inferred acoustic intensity; keep parks as possible sound contexts rather than proven quiet zones.",
+    "Render category symbols with a proxy-only subtitle and retrieval/coverage note."
+  ],
+  "special_rules": []
+}
