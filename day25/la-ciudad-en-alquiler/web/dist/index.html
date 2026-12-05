@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#303747">
+  <meta name="description" content="Simulador de alquiler con parámetros editables, mapa de rentas y flujos de mudanzas.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="https://rentas.fbetancourt.work/">
+  <meta property="og:title" content="La ciudad en alquiler">
+  <meta property="og:description" content="Simulador interactivo de rentas y mudanzas en una malla de 40 × 40 viviendas.">
+  <meta property="og:image" content="https://rentas.fbetancourt.work/miniatura-rentas.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La ciudad en alquiler. Malla de rentas en tonos azules, violetas y ámbar, con tres núcleos y flechas amarillas de mudanza.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Simulador de alquiler</title>
+  <link rel="icon" href="./favicon.ico?v=1" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Simulador de alquiler</h1>
+      <dl class="starting-state" aria-label="Estado inicial">
+        <div><dt>Malla</dt><dd>40 × 40</dd></div>
+        <div><dt>Hogares</dt><dd id="initial-households">1,200</dd></div>
+        <div><dt>Vacantes al inicio</dt><dd id="initial-vacancies">620</dd></div>
+      </dl>
+    </header>
+
+    <section class="controls" aria-label="Controles de la simulación">
+      <div class="controls-top">
+        <div class="playback">
+          <button type="button" id="play" class="primary">Reproducir</button>
+          <button type="button" id="previous">Anterior</button>
+          <button type="button" id="next">+1 turno</button>
+          <button type="button" id="reset" title="Volver al turno 0 y sortear nuevas rentas iniciales">Reiniciar</button>
+          <button type="button" id="export-video" title="Grabar el mapa de todos los turnos sin audio">Descargar video</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <label for="turn-range"><strong>Turno <span id="turn">0</span></strong><span class="timeline-total" id="timeline-total"> / 120</span></label>
+        <div class="track" title="Avanza o retrocede a cualquier turno">
+          <input id="turn-range" type="range" min="0" max="120" step="1" value="0">
+          <span id="attraction-tick" aria-hidden="true"></span>
+        </div>
+        <span class="track-key" id="attraction-key"><i></i>Activación de núcleos</span>
+      </div>
+      <div class="video-export" id="video-export" hidden>
+        <progress id="video-progress" aria-label="Progreso de la grabación"></progress>
+        <span id="video-status" role="status"></span>
+        <button id="cancel-video" type="button">Cancelar grabación</button>
+        <a id="video-ready" download hidden>Volver a descargar</a>
+      </div>
+    </section>
+
+    <details class="settings" id="settings">
+      <summary>Parámetros</summary>
+      <form id="settings-form">
+        <div class="settings-grid">
+          <fieldset><legend>Corrida</legend>
+            <label>Semilla<input type="number" name="seed" min="1" max="4294967295" step="1" inputmode="numeric" required></label>
+            <label>Hogares iniciales<input type="number" name="households" min="1" max="10000" step="1" inputmode="numeric" required></label>
+            <label>Turno final<input type="number" name="maxTurn" min="1" max="600" step="1" inputmode="numeric" required></label>
+            <label>Intervalo automático (ms)<input type="number" name="stepMs" min="50" max="5000" step="1" inputmode="numeric" required></label>
+            <label class="wide-field">Vacantes iniciales mínimas<input type="number" name="initialVacancies" min="0" max="1600" step="1" inputmode="numeric" required></label>
+            <p class="field-help">Los hogares que se quedan sin una opción asequible empiezan en búsqueda.</p>
+          </fieldset>
+          <fieldset><legend>Ingresos y rentas iniciales</legend>
+            <div class="distribution-group wide-field" role="group" aria-label="Salarios iniciales" data-distribution-key="income"></div>
+            <div class="distribution-group wide-field" role="group" aria-label="Rentas iniciales" data-distribution-key="rent"></div>
+            <label>Suavizado espacial (celdas)<input type="number" name="smoothing" min="0" max="20" step="any" inputmode="decimal" required></label>
+            <label>Renta objetivo (% del ingreso)<input type="number" name="targetRentShare" min="0" max="100" step="any" inputmode="decimal" data-percent required></label>
+            <label>Tope de renta (% del ingreso)<input type="number" name="maxRentShare" min="0.01" max="100" step="any" inputmode="decimal" data-percent required></label>
+          </fieldset>
+          <fieldset><legend>Contratos y dinámica</legend>
+            <label>Duración del contrato (turnos)<input type="number" name="lease" min="1" max="600" step="1" inputmode="numeric" required></label>
+            <label>Búsqueda voluntaria por turno (%)<input type="number" name="search" min="0" max="100" step="any" inputmode="decimal" data-percent required></label>
+            <label class="wide-field">Ajuste por renegociación (%)<input type="number" name="renewalAdjustment" min="0" max="100" step="any" inputmode="decimal" data-percent aria-describedby="renewal-help" required></label>
+            <p class="field-help" id="renewal-help">Al renovar, la renta pactada se acerca al promedio de las ofertas vecinas.</p>
+            <label>Costo por cuadra<input type="number" name="distance" min="0" max="1" step="any" inputmode="decimal" required></label>
+            <label>Respuesta de la renta a la vacancia<input type="number" name="rentResponse" min="0" max="10" step="any" inputmode="decimal" required></label>
+            <label>Radio de la ventana de vacancia<input type="number" name="vacancyRadius" min="0" max="20" step="1" inputmode="numeric" required></label>
+            <label class="wide-field">Adaptabilidad a rentas vecinas (%)<input type="number" name="rentAdaptability" min="0" max="100" step="any" inputmode="decimal" data-percent aria-describedby="adaptability-help" required></label>
+            <p class="field-help" id="adaptability-help">Porcentaje de la brecha con la oferta promedio de las viviendas a tres celdas o menos que se cierra cada turno.</p>
+            <label class="wide-field">Tope del recargo por solicitudes (%)<input type="number" name="applicationSurchargeCap" min="0" max="100" step="any" inputmode="decimal" data-percent aria-describedby="application-surcharge-help" required></label>
+            <p class="field-help" id="application-surcharge-help">Se aplica a la oferta del turno siguiente si hubo más de una solicitud. Con 0 se desactiva.</p>
+          </fieldset>
+          <fieldset><legend>Núcleos</legend>
+            <label>Turno de activación<input type="number" name="attractionStarts" min="0" max="600" step="1" inputmode="numeric" required></label>
+            <label>Radio de atractivo (celdas)<input type="number" name="attractionRadius" min="1" max="40" step="any" inputmode="decimal" required></label>
+            <label class="wide-field">Atractivo máximo<input type="number" name="attractionBonus" min="0" max="2" step="any" inputmode="decimal" required></label>
+            <label>Núcleo A · fila<input type="number" name="rowA" min="1" max="40" step="1" inputmode="numeric" required></label>
+            <label>Núcleo A · columna<input type="number" name="columnA" min="1" max="40" step="1" inputmode="numeric" required></label>
+            <label>Núcleo B · fila<input type="number" name="rowB" min="1" max="40" step="1" inputmode="numeric" required></label>
+            <label>Núcleo B · columna<input type="number" name="columnB" min="1" max="40" step="1" inputmode="numeric" required></label>
+            <label>Núcleo C · fila<input type="number" name="rowC" min="1" max="40" step="1" inputmode="numeric" required></label>
+            <label>Núcleo C · columna<input type="number" name="columnC" min="1" max="40" step="1" inputmode="numeric" required></label>
+            <p class="field-help">Un atractivo máximo de 0 desactiva el efecto de los núcleos.</p>
+          </fieldset>
+        </div>
+        <div class="settings-actions">
+          <button type="submit" class="primary">Aplicar parámetros</button>
+          <button type="button" id="load-defaults">Cargar valores iniciales</button>
+          <a class="settings-chart-link" href="#distribuciones-iniciales">Ver distribuciones de la corrida</a>
+          <span>Al aplicar, la simulación vuelve al turno 0.</span>
+        </div>
+        <p class="settings-error" id="settings-error" role="alert" hidden></p>
+      </form>
+    </details>
+
+    <details class="settings" id="presets">
+      <summary>Presets</summary>
+      <div class="preset-panel">
+        <h2>Presets de ejemplo</h2>
+        <ul class="presets-list" id="presets-examples" aria-label="Presets de ejemplo"></ul>
+        <h2>Tus presets</h2>
+        <form id="preset-form">
+          <label>Nombre del preset<input type="text" id="preset-name" maxlength="80" required></label>
+          <button type="submit" class="primary">Guardar preset</button>
+        </form>
+        <p class="support">Guarda los parámetros aplicados, incluida la semilla y la muestra de rentas. Puedes compartirlos por enlace o por archivo.</p>
+        <p class="support" id="presets-empty">Aún no hay presets guardados en este navegador.</p>
+        <ul class="presets-list" id="presets-list" aria-label="Presets guardados"></ul>
+        <label id="preset-share" hidden>Enlace para compartir<input type="url" id="preset-url" readonly></label>
+        <label class="preset-file">Importar preset desde un archivo<input type="file" id="preset-file" accept=".json,application/json"></label>
+        <p class="support" id="preset-status" role="status"></p>
+      </div>
+    </details>
+
+    <template id="distribution-controls">
+      <label class="wide-field">
+        <span data-distribution-title></span>
+        <select data-parameter="Distribution">
+          <option value="normal">Normal truncada</option>
+          <option value="lognormal">Lognormal</option>
+          <option value="uniform">Uniforme</option>
+          <option value="triangular">Triangular</option>
+          <option value="weibull">Weibull</option>
+          <option value="pareto">Pareto</option>
+          <option value="mixture">Mezcla de dos normales</option>
+        </select>
+      </label>
+      <label data-families="normal lognormal mixture">
+        <span data-simple-label="Media ($)" data-mixture-label="Media del grupo 1 ($)">Media ($)</span>
+        <input type="number" data-parameter="Mean" min="1" max="1000000" step="1" inputmode="numeric" required>
+      </label>
+      <label data-families="normal lognormal mixture">
+        <span data-simple-label="Desv. estándar ($)" data-mixture-label="Desv. estándar del grupo 1 ($)">Desv. estándar ($)</span>
+        <input type="number" data-parameter="Deviation" min="0" max="1000000" step="1" inputmode="numeric" required>
+      </label>
+      <label data-families="uniform triangular">Mínimo ($)<input type="number" data-parameter="Min" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+      <label data-families="uniform triangular">Máximo ($)<input type="number" data-parameter="Max" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+      <label data-families="triangular">Moda ($)<input type="number" data-parameter="Mode" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+      <label data-families="weibull">Forma<input type="number" data-parameter="WeibullShape" min="0.2" max="100" step="any" inputmode="decimal" required></label>
+      <label data-families="weibull">Escala ($)<input type="number" data-parameter="WeibullScale" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+      <label data-families="pareto">Mínimo ($)<input type="number" data-parameter="ParetoMin" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+      <label data-families="pareto">Exponente<input type="number" data-parameter="ParetoShape" min="1.01" max="100" step="any" inputmode="decimal" required></label>
+      <label data-families="mixture">Media del grupo 2 ($)<input type="number" data-parameter="SecondMean" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+      <label data-families="mixture">Desv. estándar del grupo 2 ($)<input type="number" data-parameter="SecondDeviation" min="0" max="1000000" step="1" inputmode="numeric" required></label>
+      <label class="wide-field" data-families="mixture">Peso del grupo 2 (%)<input type="number" data-parameter="SecondShare" min="0" max="100" step="any" inputmode="decimal" data-percent required></label>
+    </template>
+
+    <section class="maps-section" aria-label="Mapa de la simulación">
+      <div class="layers">
+        <div class="segmented" role="group" aria-label="Variable del mapa">
+          <button type="button" data-layer="offer" aria-pressed="true">Renta ofertada</button>
+          <button type="button" data-layer="change" aria-pressed="false">Cambio desde el inicio</button>
+          <button type="button" data-layer="paid" aria-pressed="false">Renta pactada</button>
+          <button type="button" data-layer="permanence" aria-pressed="false">Permanencia y reemplazo</button>
+        </div>
+        <label class="option" id="flow-option"><input id="flows" type="checkbox" checked> Mostrar flujos y llegadas</label>
+      </div>
+      <div class="simulation-layout">
+        <article class="map-panel" aria-labelledby="map-heading">
+          <header class="panel-heading">
+            <h2 id="map-heading">Mapa de viviendas</h2>
+            <span class="panel-state" id="activity-status">Núcleos desde el turno 4</span>
+          </header>
+          <div class="map-filter" id="filtro-espacial">
+            <p id="region-status" role="status">Arrastra sobre el mapa para filtrar los gráficos.</p>
+            <div class="map-filter-actions">
+              <button type="button" id="select-region" aria-controls="city-map" aria-pressed="false">Seleccionar zona</button>
+              <button type="button" id="clear-region" hidden>Quitar filtro</button>
+            </div>
+          </div>
+          <div class="map-stage">
+            <canvas id="city-map" width="880" height="880" tabindex="0" aria-label="Malla de 40 por 40. Usa clic, un toque o las flechas para inspeccionar. Arrastra con el ratón, toca dos esquinas en modo Seleccionar zona o usa Mayús con flechas para filtrar. Escape quita el filtro."></canvas>
+            <div class="map-brush" id="map-brush" aria-hidden="true" hidden></div>
+          </div>
+          <div class="legend" aria-label="Leyenda">
+            <div class="scale" id="rent-map-scale">
+              <div class="gradient" id="gradient"></div>
+              <div class="scale-values"><span id="scale-low"></span><span id="scale-middle"></span><span id="scale-high"></span></div>
+            </div>
+            <div class="symbols permanence-key" id="permanence-key" hidden>
+              <span id="income-group-keys" class="symbols"><strong>Ingreso</strong></span>
+              <span><i class="permanence-symbol"></i>Permanece</span>
+              <span><i class="replacement-symbol"></i>Reemplazo</span>
+              <span><i class="new-occupancy-symbol"></i>Ocupa vacante inicial</span>
+              <span><i class="return-symbol"></i>Regresó</span>
+              <span><i class="price-exit-symbol"></i>Salida por renta</span>
+            </div>
+            <div class="symbols">
+              <span><i class="empty-symbol"></i>Vacante</span>
+              <span><i class="zone-symbol"></i>Radio de influencia</span>
+              <span id="flow-key"><i class="flow-symbol"></i>Principales flujos</span>
+              <span id="arrival-key"><i class="arrival-symbol"></i>Llegada</span>
+              <span id="exit-key"><i class="exit-symbol"></i>Salida por renta</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="details" aria-label="Resultados de la simulación">
+          <article class="detail-card">
+            <h2>Movilidad del turno</h2>
+            <dl class="map-stats">
+              <div><dt>Mudanzas</dt><dd id="move-count">0</dd></div>
+              <div><dt>Primer contrato</dt><dd id="entry-count">0</dd></div>
+              <div><dt>Salidas por renta</dt><dd id="exit-count">0</dd></div>
+              <div><dt id="waiting-label">Sin vivienda</dt><dd id="waiting-count">220</dd></div>
+            </dl>
+            <p class="support" id="region-mobility-help" hidden>Mudanzas y primeros contratos por destino. Salidas por origen.</p>
+          </article>
+          <article class="detail-card" id="permanence-panel" hidden>
+            <h2>Permanencia y reemplazo por ingreso</h2>
+            <p class="support" id="permanence-scope"></p>
+            <table class="cell-table permanence-table">
+              <thead><tr>
+                <th scope="col">Ingreso</th>
+                <th scope="col">Al inicio</th>
+                <th scope="col">Siguen aquí</th>
+                <th scope="col">Salidas por renta</th>
+                <th scope="col">Llegaron</th>
+              </tr></thead>
+              <tbody id="permanence-counts"></tbody>
+            </table>
+            <p class="support" id="income-group-cuts"></p>
+            <p class="support">Las salidas por renta se acumulan en la vivienda inicial. Un hogar puede seguir en la zona si se realoja ahí. Las llegadas cuentan a quienes vivían fuera de la zona o estaban sin vivienda al inicio.</p>
+          </article>
+          <article class="detail-card inspection-card">
+            <h2>Explorar una vivienda</h2>
+            <p class="support" id="inspection-help">Selecciona una celda para ver su renta y el atractivo que recibe.</p>
+            <div id="inspection" hidden aria-live="polite">
+              <p class="cell-label" id="cell-label"></p>
+              <table class="cell-table">
+                <tbody>
+                  <tr><th scope="row">Renta ofertada</th><td id="inspect-offer"></td></tr>
+                  <tr><th scope="row">Renta pactada</th><td id="inspect-paid"></td></tr>
+                  <tr><th scope="row">Ingreso del hogar</th><td id="inspect-income"></td></tr>
+                  <tr><th scope="row">Atractivo adicional</th><td id="inspect-attraction"></td></tr>
+                  <tr><th scope="row">Estado</th><td id="inspect-state"></td></tr>
+                  <tr><th scope="row">Llegada del turno</th><td id="inspect-arrival"></td></tr>
+                </tbody>
+                <tbody id="inspect-permanence" hidden>
+                  <tr><th scope="row">Cambio desde el turno 0</th><td id="inspect-change"></td></tr>
+                  <tr><th scope="row">Hogar inicial</th><td id="inspect-initial-resident"></td></tr>
+                  <tr><th scope="row">Ubicación actual del hogar inicial</th><td id="inspect-initial-location"></td></tr>
+                  <tr><th scope="row">Hogar actual</th><td id="inspect-current-resident"></td></tr>
+                  <tr><th scope="row">Salida por renta del hogar inicial</th><td id="inspect-rent-exit"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </aside>
+
+        <section class="results-panel" aria-label="Gráficos de la simulación">
+          <section class="distribution-results" id="distribuciones-iniciales" aria-labelledby="distribution-heading">
+            <h2 id="distribution-heading">Distribuciones de la corrida</h2>
+            <p class="support" id="distribution-region" hidden><span id="distribution-region-label"></span> · <a href="#filtro-espacial">Volver al mapa</a></p>
+            <div class="histogram-panels">
+              <figure class="detail-card histogram-panel" id="income-histogram">
+                <figcaption id="income-histogram-heading">Salarios mensuales</figcaption>
+                <p class="histogram-summary" data-histogram-summary></p>
+                <div class="histogram-screen">
+                  <p class="histogram-unit">Hogares por intervalo</p>
+                  <div class="histogram-plot" data-histogram-plot>
+                    <div class="histogram-y" aria-hidden="true"></div>
+                    <ul class="histogram-bars" aria-label="Frecuencia por intervalo de salario"></ul>
+                    <div class="histogram-x" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <p class="support histogram-note" data-histogram-overflow hidden></p>
+              </figure>
+              <figure class="detail-card histogram-panel" id="rent-histogram">
+                <figcaption>Rentas ofertadas por turno</figcaption>
+                <p class="histogram-summary" data-histogram-summary></p>
+                <div class="histogram-screen">
+                  <div class="histogram-chart-heading">
+                    <p class="histogram-unit">Viviendas por intervalo</p>
+                    <div class="histogram-key" aria-label="Leyenda">
+                      <span><i class="histogram-key-current" aria-hidden="true"></i>Turno <span id="rent-histogram-turn">0</span></span>
+                      <span id="rent-baseline-key" hidden><i class="histogram-key-baseline" aria-hidden="true"></i>Turno 0</span>
+                    </div>
+                  </div>
+                  <div class="histogram-plot" data-histogram-plot>
+                    <div class="histogram-y" aria-hidden="true"></div>
+                    <ul class="histogram-bars" aria-label="Frecuencia por intervalo de renta"></ul>
+                    <div class="histogram-x" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <p class="support histogram-note" data-histogram-overflow hidden></p>
+                <div class="timeline histogram-playback" role="group" aria-label="Controles del histograma de rentas">
+                  <button type="button" id="rent-play" aria-label="Reproducir desde el histograma de rentas">Reproducir</button>
+                  <div class="track">
+                    <input id="rent-turn-range" type="range" min="0" max="120" value="0" aria-label="Turno del histograma de rentas">
+                  </div>
+                </div>
+              </figure>
+            </div>
+          </section>
+          <div class="trend-panels">
+            <article class="detail-card">
+              <h2 id="housing-heading">Viviendas por turno</h2>
+              <dl class="map-stats housing-stats">
+                <div class="rented-stat"><dt>Alquileres del turno</dt><dd id="rental-count">0</dd></div>
+                <div class="cumulative-stat"><dt>Alquileres acumulados</dt><dd id="cumulative-rentals">0</dd></div>
+                <div class="occupied-stat"><dt>Ocupadas</dt><dd id="occupied-count">980</dd></div>
+                <div class="vacant-stat"><dt>Vacantes</dt><dd id="vacant-count">620</dd></div>
+              </dl>
+              <canvas id="housing-chart" role="img" aria-labelledby="housing-heading" aria-describedby="housing-help"></canvas>
+              <p class="support" id="housing-help">El acumulado suma los contratos firmados al ocupar una vivienda vacante desde el turno 1. Usa el control de turnos para consultar cada valor.</p>
+            </article>
+            <article class="detail-card">
+              <h2 id="rent-series-heading">Rentas en los núcleos</h2>
+              <p class="support" id="rent-series-help">Mediana ofertada de las viviendas de cada núcleo.</p>
+              <canvas id="rent-chart" width="960" height="290" role="img" aria-label="Evolución de la renta mediana ofertada en los núcleos A, B y C"></canvas>
+              <table class="cell-table nucleus-table">
+                <thead><tr><th scope="col">Área</th><th scope="col">Renta mediana</th><th scope="col">Ocupación</th></tr></thead>
+                <tbody id="nucleus-stats"></tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <details class="method" id="reglas-del-modelo">
+      <summary>Reglas del modelo</summary>
+      <div class="method-content">
+        <h3>Estado inicial</h3>
+        <p>Malla de 40 × 40, una vivienda por celda y hasta un hogar por vivienda. Población fija de <span data-rule="households">1,200</span> hogares durante <span data-rule="maxTurn">120</span> turnos. Al inicio hay <span data-rule="initiallyHoused">980</span> hogares alojados, <span data-rule="initiallyWaiting">220</span> en búsqueda y <span data-rule="vacancies">620</span> viviendas vacantes.</p>
+        <p><strong>Muestreo.</strong> Ingresos fijos <var>y<sub>i</sub></var> de una <span data-rule="incomeDistribution">lognormal con media de $29,000 y desviación estándar de $22,000</span>. Rentas iniciales de una <span data-rule="rentDistribution">lognormal con media de $11,000 y desviación estándar de $5,500</span>. Ambas distribuciones se configuran por separado en pesos mexicanos. Un filtro gaussiano de <span data-rule="smoothing">2.5</span> celdas ordena dónde van las rentas sin cambiar los montos muestreados.</p>
+        <p><strong>Asignación.</strong> Los cupos se limitan por las vacantes mínimas. Si faltan cupos, se sortea el grupo prioritario. Ese grupo elige de menor a mayor ingreso y el resto sigue en orden del sorteo. Cada hogar toma la vacante asequible más cercana a su renta objetivo y firma a ese precio. Los empates se resuelven por fila y columna.</p>
+        <div class="method-equation">
+          <math display="block" aria-label="La renta objetivo y el tope son proporciones del ingreso.">
+            <mtext>Objetivo</mtext><mo>=</mo><mi>p</mi><mo>&#x2062;</mo><msub><mi>y</mi><mi>i</mi></msub>
+            <mspace width="1em"></mspace>
+            <msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mi>s</mi><mo>&#x2062;</mo><msub><mi>y</mi><mi>i</mi></msub>
+            <mtext>&nbsp;(tope)</mtext>
+          </math>
+        </div>
+        <p>Objetivo <var>p</var> = <span data-rule="targetRentShare">25%</span> y tope <var>s</var> = <span data-rule="maxRentShare">33.333333%</span> del ingreso.</p>
+        <p><strong>Contratos.</strong> Duran <span data-rule="lease">6</span> turnos. Al inicio, cada hogar alojado tiene entre 0 y <span data-rule="maxElapsed">5</span> turnos transcurridos, por sorteo uniforme. Reiniciar vuelve a muestrear rentas y asignar viviendas. Los ingresos y las edades iniciales sorteadas por hogar se conservan. Muestra <span data-rule="rentSample">0</span>.</p>
+
+        <h3>Actualización de cada turno</h3>
+        <p><strong>Turno simultáneo.</strong> Todos evalúan las mismas vacantes de inicio. Los cambios se aplican juntos al cierre.</p>
+        <ol class="method-steps">
+          <li>
+            <strong>Atractivo.</strong>
+            <p><var>d<sub>j</sub></var> es la distancia en línea recta al núcleo más cercano, con desempate alfabético. Núcleos (fila, columna) <span data-rule="centers">A (11, 11), B (17, 27) y C (32, 15)</span>.</p>
+            <div class="method-equation">
+              <math display="block" aria-label="El atractivo adicional es cero antes de la activación. Después, es el atractivo máximo multiplicado por uno menos el cuadrado de la distancia relativa al radio, con un mínimo de cero.">
+                <msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
+                <mrow>
+                  <mo stretchy="true">{</mo>
+                  <mtable columnalign="left left" columnspacing="0.9em">
+                    <mtr><mtd><mn>0</mn></mtd><mtd><mi>t</mi><mo>&lt;</mo><mn data-rule="attractionStarts">4</mn></mtd></mtr>
+                    <mtr>
+                      <mtd>
+                        <mn data-rule="attractionBonus">0.27</mn><mo>&#x2062;</mo><mi mathvariant="normal">max</mi>
+                        <mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo>
+                        <msup><mrow><mo>(</mo><mfrac><msub><mi>d</mi><mi>j</mi></msub><mn data-rule="attractionRadius">8</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>}</mo>
+                      </mtd>
+                      <mtd><mi>t</mi><mo>≥</mo><mn data-rule="attractionStarts">4</mn></mtd>
+                    </mtr>
+                  </mtable>
+                </mrow>
+              </math>
+            </div>
+          </li>
+          <li>
+            <strong>Renta ofertada.</strong>
+            <p>La celda aplica el ajuste por vacancia local, luego el ajuste vecinal y al final el recargo por solicitudes.</p>
+            <p><var>v<sub>j</sub>(t)</var> es la proporción vacante al cierre en la ventana <span data-rule="vacancyWindow">5 × 5</span> centrada en <var>j</var>, dentro de la malla. Con <var>β</var> positivo, la oferta provisional <var>q<sub>j</sub></var> sube si baja la vacancia y baja si sube. Valor aplicado <var>β</var> = <span data-rule="rentResponse">1.6</span>. En el turno 1, <var>v<sub>j</sub>(−1) = v<sub>j</sub>(0)</var>.</p>
+            <div class="method-equation">
+              <math display="block" aria-label="La oferta provisional es la oferta del turno anterior multiplicada por la exponencial de beta por la diferencia entre la vacancia de hace dos turnos y la del turno anterior.">
+                <msub><mi>q</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                <msubsup><mi>r</mi><mi>j</mi><mtext>oferta</mtext></msubsup><mo>(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo>)</mo>
+                <mo>&#x2062;</mo><mi mathvariant="normal">exp</mi><mo>[</mo><mi>β</mi><mo>(</mo>
+                <msub><mi>v</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>−</mo>
+                <msub><mi>v</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>)</mo><mo>]</mo>
+              </math>
+            </div>
+            <p>Luego la oferta se acerca al promedio provisional de <var>N<sub>j</sub></var>, las vecinas de la ventana 7 × 7 (radio de tres celdas, excluido el centro). Adaptabilidad <var>α</var> = <span data-rule="rentAdaptability">10%</span>.</p>
+            <div class="method-equation">
+              <math display="block" aria-label="La oferta con ajuste vecinal es uno menos alfa por la oferta provisional de la vivienda, más alfa por el promedio de las ofertas provisionales de sus vecinas.">
+                <msub><mi>p</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                <mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo><msub><mi>q</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo>
+                <mo>+</mo><mfrac><mi>α</mi><mrow><mo>|</mo><msub><mi>N</mi><mi>j</mi></msub><mo>|</mo></mrow></mfrac>
+                <munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><msub><mi>N</mi><mi>j</mi></msub></mrow></munder>
+                <msub><mi>q</mi><mi>k</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo>
+              </math>
+            </div>
+            <p><var>n<sub>j</sub>(t−1)</var> cuenta todas las solicitudes que recibió la celda en el turno anterior. El tope <var>λ</var> es <span data-rule="applicationSurchargeCap">10%</span>. Con cero o una solicitud, el recargo es cero.</p>
+            <div class="method-equation">
+              <math display="block" aria-label="La oferta final es la oferta con ajuste vecinal, multiplicada por uno más el tope del recargo por uno menos el inverso del máximo entre uno y las solicitudes del turno anterior.">
+                <msubsup><mi>r</mi><mi>j</mi><mtext>oferta</mtext></msubsup><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                <msub><mi>p</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>[</mo><mn>1</mn><mo>+</mo>
+                <mi>λ</mi><mo>&#x2062;</mo><mo>(</mo><mn>1</mn><mo>−</mo>
+                <mfrac><mn>1</mn><mrow><mi mathvariant="normal">max</mi><mo>(</mo><mn>1</mn><mo>,</mo>
+                  <msub><mi>n</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow></mfrac>
+                <mo>)</mo><mo>]</mo>
+              </math>
+            </div>
+          </li>
+          <li>
+            <strong>Renovación al vencimiento.</strong>
+            <p><var>x</var> es la renta pactada y <var>m<sub>j</sub>(t)</var> es el promedio de las ofertas definitivas de esas mismas vecinas. Ajuste <var>γ</var> = <span data-rule="renewalAdjustment">25%</span>.</p>
+            <div class="method-equation">
+              <math display="block" aria-label="La propuesta de renovación es un tercio del ingreso si este es al menos cuatro veces la renta pactada. Para los demás hogares se aplica el ajuste por vecindario.">
+                <msubsup><mi>r</mi><mi>i</mi><mtext>ren</mtext></msubsup><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                <mrow>
+                  <mo stretchy="true">{</mo>
+                  <mtable columnalign="left left" columnspacing="0.9em">
+                    <mtr><mtd><mfrac><msub><mi>y</mi><mi>i</mi></msub><mn>3</mn></mfrac></mtd><mtd><msub><mi>y</mi><mi>i</mi></msub><mo>≥</mo><mn>4</mn><mi>x</mi></mtd></mtr>
+                    <mtr><mtd><mi>x</mi><mo>+</mo><mi>γ</mi><mo>(</mo><msub><mi>m</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><mi>x</mi><mo>)</mo></mtd><mtd><msub><mi>y</mi><mi>i</mi></msub><mo>&lt;</mo><mn>4</mn><mi>x</mi></mtd></mtr>
+                  </mtable>
+                </mrow>
+              </math>
+            </div>
+            <p>Si <var>y<sub>i</sub> ≥ 4x</var>, el rebalanceo activa la búsqueda. Si la propuesta supera <var>b<sub>i</sub></var>, el hogar busca y debe salir al cierre.</p>
+          </li>
+          <li>
+            <strong>Búsqueda.</strong>
+            <p>Buscan los hogares sin vivienda, con renovación impagable o con rebalanceo. Los demás buscan con probabilidad del <span data-rule="search">10%</span> por turno. Eligen la vacante de menor costo entre las que estaban libres al inicio y tienen oferta ≤ <var>b<sub>i</sub></var>.</p>
+            <div class="method-equation">
+              <math display="block" aria-label="El costo de mudarse es la renta ofertada dividida entre el ingreso, más el costo por cuadra multiplicado por la distancia en cuadras, menos el atractivo del destino.">
+                <msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                <mfrac>
+                  <mrow><msubsup><mi>r</mi><mi>j</mi><mtext>oferta</mtext></msubsup><mo>(</mo><mi>t</mi><mo>)</mo></mrow>
+                  <msub><mi>y</mi><mi>i</mi></msub>
+                </mfrac><mo>+</mo><mn data-rule="distance">0.009</mn><mo>&#x2062;</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo>
+                <msub><mi>a</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo>
+              </math>
+            </div>
+            <p><var>D<sub>ij</sub></var> cuenta pasos horizontales y verticales desde la última vivienda. Para el primer contrato vale cero. Si dos vacantes tienen el mismo costo, se elige por fila y columna.</p>
+          </li>
+          <li>
+            <strong>Solicitud.</strong>
+            <p>Cada hogar puede postular a una vivienda. Si puede quedarse, postula solo si la vacante mejora su costo en más de 10<sup>−10</sup>. <var>s<sub>i</sub>(t)</var> es la renta vigente o la propuesta asequible al vencer. <var>h<sub>i</sub></var> es su vivienda actual.</p>
+            <div class="method-equation">
+              <math display="block" aria-label="El costo de quedarse es la renta pactada dividida entre el ingreso, menos el atractivo de la vivienda actual.">
+                <msubsup><mi>C</mi><mi>i</mi><mtext>quedarse</mtext></msubsup><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                <mfrac>
+                  <mrow><msub><mi>s</mi><mi>i</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></mrow>
+                  <msub><mi>y</mi><mi>i</mi></msub>
+                </mfrac><mo>−</mo><msub><mi>a</mi><msub><mi>h</mi><mi>i</mi></msub></msub><mo>(</mo><mi>t</mi><mo>)</mo>
+              </math>
+            </div>
+          </li>
+          <li>
+            <strong>Adjudicación y cierre.</strong>
+            <p>Por vacante, se da prioridad a hogares sin vivienda o con renovación impagable. Si ninguno tiene prioridad, compiten todos los solicitantes. Gana el mayor ingreso del grupo que compite, con sorteo en caso de empate. El ganador firma a la renta ofertada.</p>
+            <p>Quien no obtiene la vacante conserva su contrato o renueva si puede. Quien queda sin vivienda vuelve a buscar en el turno siguiente, cuando también entran las viviendas liberadas.</p>
+          </li>
+          <li>
+            <strong>Conteo.</strong>
+            <p>Se registran las mudanzas por destino y las salidas por renta por origen, incluso si el hogar se realoja en el turno. El acumulado suma contratos que ocuparon vacantes desde el turno 1.</p>
+          </li>
+        </ol>
+
+        <p><strong>Gráficos.</strong> Las rentas ofertadas del turno se comparan con las del turno 0. La selección filtra viviendas y residentes por zona. «Sin vivienda» cuenta toda la ciudad. Los grupos de permanencia usan terciles de ingreso del turno 0.</p>
+        <p>Referencias de la regla de vacancia, elección residencial y flujos. <a href="https://doi.org/10.1016/j.jedc.2023.104738">Mérő et al.</a> · <a href="https://doi.org/10.1016/j.jebo.2019.01.010">Pangallo, Nadal y Vignes</a> · <a href="https://arxiv.org/html/2410.18004v3">Mauro et al.</a></p>
+      </div>
+    </details>
+    <noscript>Activa JavaScript para ejecutar la simulación.</noscript>
+  </main>
+</body>
+</html>

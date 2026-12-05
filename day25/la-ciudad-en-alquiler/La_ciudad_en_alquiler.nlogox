@@ -1,0 +1,992 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.4" snapToGrid="true">
+  <code><![CDATA[
+extensions [vid]
+
+breed [hogares hogar]
+breed [marcadores marcador]
+
+globals [
+  celdas muestra contrato-activo configuracion
+  radios-vacancia estadisticas-historicas zona indices-zona marcas-nucleos
+  ancla-mapa pulsado? celda-inspeccion
+  disponibles minimo-disponible entradas-turno mudanzas-turno salidas-turno alquileres-turno flujos-turno
+  limites-oferta corte-bajo corte-alto
+]
+
+patches-own [
+  celda-id residente residente-inicial salio-inicial? salida-renta-inicial?
+  renta-base oferta provisional solicitudes-previas postulantes ganador
+  entorno-rentas entorno-vacancia vacancia-previa vacancia-inicial vacancia-actual
+  puntuacion-espacial nucleo atractivo
+]
+
+hogares-own [
+  ingreso presupuesto vivienda ultima-vivienda paga vence edad-inicial estrato
+  propuesta busca? debe-salir? solicitud adjudicada
+]
+
+to iniciar
+  set muestra 0
+  preparar
+end
+
+to reiniciar-rentas
+  set muestra muestra + 1
+  preparar
+end
+
+to preparar
+  let salarios leer-distribucion distribucion-ingresos parametros-ingresos
+  let rentas leer-distribucion distribucion-rentas parametros-rentas
+  let centros read-from-string nucleos
+  if not is-list? centros [ error "Los núcleos deben ser una lista de tres pares [fila columna]." ]
+  if length centros != 3 [ error "Indica tres núcleos." ]
+  foreach centros [ par ->
+    if not is-list? par [ error "Cada núcleo requiere [fila columna]." ]
+    if length par != 2 [ error "Cada núcleo requiere [fila columna]." ]
+    foreach par [ valor ->
+      if not is-number? valor [ error "Las coordenadas deben ser números." ]
+      if valor != floor valor or valor < 1 or valor > 40 [ error "Usa coordenadas enteras de 1 a 40." ]
+    ]
+  ]
+  if length remove-duplicates centros != 3 [ error "Los núcleos deben estar en celdas distintas." ]
+  if renta-objetivo > tope-renta [ error "La renta objetivo debe ser menor o igual al tope de renta." ]
+  verificar-controles
+
+  clear-turtles
+  clear-patches
+  clear-drawing
+  clear-all-plots
+  set configuracion valores-parametros
+  set celdas sort patches
+  set estadisticas-historicas []
+  set zona patches
+  set indices-zona range count patches
+  set ancla-mapa nobody
+  set pulsado? false
+  set celda-inspeccion nobody
+  set entradas-turno []
+  set mudanzas-turno []
+  set salidas-turno []
+  set alquileres-turno []
+  set flujos-turno []
+
+  ask patches [
+    set celda-id ((max-pycor - pycor) * world-width + pxcor - min-pxcor)
+    set residente nobody
+    set residente-inicial nobody
+    set salio-inicial? false
+    set salida-renta-inicial? false
+    set postulantes []
+    set ganador nobody
+    set entorno-rentas (ventana self 3) with [self != myself]
+    set entorno-vacancia ventana self radio-vacancia
+    set nucleo -1
+  ]
+  set marcas-nucleos map [ par -> patch (item 1 par - 1) (max-pycor + 1 - item 0 par) ] centros
+  ask patches [
+    let mejor radio-atractivo ^ 2
+    foreach (range 3) [ i ->
+      let d (distance item i marcas-nucleos) ^ 2
+      if d < mejor [
+        set nucleo i
+        set mejor d
+      ]
+    ]
+    if nucleo >= 0 [ set atractivo atractivo-maximo * (1 - mejor / (radio-atractivo ^ 2)) ]
+  ]
+
+  random-seed semilla-netlogo semilla
+  create-hogares hogares-iniciales [
+    hide-turtle
+    set ingreso sortear-valor distribucion-ingresos salarios
+    set presupuesto ingreso * (tope-renta / 100)
+    set edad-inicial random duracion-contrato
+    set vivienda nobody
+    set ultima-vivienda nobody
+    set solicitud nobody
+    set adjudicada nobody
+  ]
+  set contrato-activo duracion-contrato
+  let orden-ingresos sort [ingreso] of hogares
+  let ultimo length orden-ingresos - 1
+  set corte-bajo item (floor (ultimo / 3)) orden-ingresos
+  set corte-alto item (floor (2 * ultimo / 3)) orden-ingresos
+  ask hogares [
+    set estrato (ifelse-value (ingreso < corte-bajo) [0] (ingreso > corte-alto) [2] [1])
+  ]
+
+  random-seed semilla-netlogo (semilla + 2654435761 + 104729 * muestra)
+  foreach celdas [ celda ->
+    ask celda [ set renta-base sortear-valor distribucion-rentas rentas ]
+  ]
+  let muestra-ordenada sort [renta-base] of patches
+  if suavizado > 0 [
+    let radio ceiling (3 * suavizado)
+    ask patches [
+      let origen self
+      let vecinos ventana self radio
+      let total 0
+      let pesos 0
+      foreach sort vecinos [ vecina ->
+        let peso exp (-0.5 * (([distance origen] of vecina / suavizado) ^ 2))
+        set total total + peso * [renta-base] of vecina
+        set pesos pesos + peso
+      ]
+      set puntuacion-espacial total / pesos
+    ]
+    let rango sort-by [[a b] -> [puntuacion-espacial] of a < [puntuacion-espacial] of b] celdas
+    (foreach rango muestra-ordenada [ [celda renta] -> ask celda [ set renta-base renta ] ])
+  ]
+  let centro item (round (0.5 * (length muestra-ordenada - 1))) muestra-ordenada
+  set limites-oferta (list
+    (min list (item (round (0.05 * (length muestra-ordenada - 1))) muestra-ordenada) (centro * 0.95))
+    centro
+    (max list (item (round (0.95 * (length muestra-ordenada - 1))) muestra-ordenada) (centro * 1.05)))
+  ask patches [ set oferta renta-base ]
+
+  random-seed semilla-netlogo (semilla + 7919)
+  let cupo min list count hogares (count patches - vacantes-minimas)
+  let sorteo sort hogares
+  if cupo < length sorteo [ set sorteo shuffle sorteo ]
+  let prioridad sort-by [[a b] -> [ingreso] of a < [ingreso] of b] (sublist sorteo 0 cupo)
+  let alojados 0
+  foreach sentence prioridad (sublist sorteo cupo length sorteo) [ agente ->
+    if alojados < cupo and [presupuesto] of agente >= first muestra-ordenada [
+      let objetivo [ingreso] of agente * renta-objetivo / 100
+      let tope [presupuesto] of agente
+      let opciones patches with [residente = nobody and oferta <= tope]
+      if any? opciones [
+        let elegida min-one-of (opciones with-min [abs (oferta - objetivo)]) [celda-id]
+        ask agente [ firmar elegida (duracion-contrato - edad-inicial) ]
+        set alojados alojados + 1
+      ]
+    ]
+  ]
+  ask patches [
+    set residente-inicial residente
+    set vacancia-previa fraccion-vacante
+    set vacancia-inicial vacancia-previa
+  ]
+  reset-ticks
+  guardar-mediciones
+  dibujar-mapa
+  graficar-turno 0 0
+end
+
+to go
+  if configuracion != valores-parametros [ error "Los parámetros cambiaron. Pulsa Iniciar para aplicarlos." ]
+  if ticks >= turno-final [ stop ]
+  avanzar
+end
+
+to avanzar
+  let turno ticks + 1
+  random-seed semilla-netlogo (semilla + 1000003 * turno)
+  set entradas-turno []
+  set mudanzas-turno []
+  set salidas-turno []
+  set alquileres-turno []
+  set flujos-turno []
+  set disponibles patches with [residente = nobody]
+  set minimo-disponible (ifelse-value any? disponibles [0] [1.0E300])
+
+  ; Las ofertas se calculan en dos pasadas antes de recibir solicitudes.
+  ask patches [
+    set vacancia-actual fraccion-vacante
+    set provisional oferta * exp (respuesta-vacancia * (vacancia-previa - vacancia-actual))
+    if ajuste-vecinal = 0 and tope-recargo = 0 [
+      set provisional renta-base * exp (respuesta-vacancia * (vacancia-inicial - vacancia-actual))
+    ]
+    set postulantes []
+    set ganador nobody
+  ]
+  let alfa ajuste-vecinal / 100
+  let lambda tope-recargo / 100
+  ask patches [
+    let vecinal provisional
+    if alfa > 0 [ set vecinal (1 - alfa) * provisional + alfa * mean [provisional] of entorno-rentas ]
+    set oferta vecinal * (1 + lambda * (1 - 1 / max list 1 solicitudes-previas))
+    set vacancia-previa vacancia-actual
+  ]
+  if any? disponibles [ set minimo-disponible min [oferta] of disponibles ]
+
+  ask hogares [
+    set propuesta paga
+    set debe-salir? false
+    set adjudicada nobody
+    set solicitud nobody
+    let rebalanceo? false
+    if vivienda != nobody and vence <= turno [
+      set rebalanceo? ingreso >= 4 * paga
+      ifelse rebalanceo?
+        [ set propuesta ingreso * (1 / 3) ]
+        [ let gamma ajuste-renovacion / 100
+          set propuesta (1 - gamma) * paga + gamma * mean [oferta] of [entorno-rentas] of vivienda ]
+      set debe-salir? propuesta > presupuesto
+    ]
+    set busca? vivienda = nobody or debe-salir? or rebalanceo? or (random-float 100 < busqueda-voluntaria)
+    if busca? and presupuesto >= minimo-disponible [
+      set solicitud elegir-vacante turno
+      if solicitud != nobody [ ask solicitud [ set postulantes lput myself postulantes ] ]
+    ]
+  ]
+
+  ask patches [
+    set solicitudes-previas length postulantes
+    if solicitudes-previas > 0 [
+      let candidatos turtle-set postulantes
+      let prioridad candidatos with [vivienda = nobody or debe-salir?]
+      if any? prioridad [ set candidatos prioridad ]
+      set ganador max-one-of candidatos [ingreso]
+      ask ganador [ set adjudicada myself ]
+    ]
+  ]
+
+  ; Las adjudicaciones quedan fijas antes de modificar cualquier ocupación.
+  ask hogares [
+    let origen vivienda
+    let anterior ultima-vivienda
+    if debe-salir? [
+      set salidas-turno lput origen salidas-turno
+      ask origen [ if residente-inicial = myself [ set salida-renta-inicial? true ] ]
+    ]
+    ifelse adjudicada != nobody [
+      if origen != nobody [ ask origen [ set residente nobody ] ]
+      firmar adjudicada (turno + contrato-activo)
+      set alquileres-turno lput vivienda alquileres-turno
+      ifelse anterior = nobody
+        [ set entradas-turno lput vivienda entradas-turno ]
+        [ if anterior != vivienda [
+          set mudanzas-turno lput vivienda mudanzas-turno
+          set flujos-turno lput (list anterior vivienda) flujos-turno
+        ] ]
+    ] [
+      if vivienda != nobody and vence <= turno [
+        ifelse debe-salir?
+          [ ask vivienda [ set residente nobody ]
+            set vivienda nobody set paga 0 set vence 0 ]
+          [ set paga propuesta set vence turno + contrato-activo ]
+      ]
+    ]
+  ]
+  ask patches with [residente-inicial != nobody and residente-inicial != residente] [
+    set salio-inicial? true
+  ]
+  tick
+  guardar-mediciones
+  dibujar-mapa
+  graficar-turno ticks acumulado-en-zona
+end
+
+to firmar [destino vencimiento]
+  set vivienda destino
+  set ultima-vivienda destino
+  set paga [oferta] of destino
+  set vence vencimiento
+  ask destino [ set residente myself ]
+end
+
+to-report elegir-vacante [turno]
+  let anterior ultima-vivienda
+  let limite presupuesto
+  let salario ingreso
+  let activo? turno >= inicio-nucleos
+  let por-cuadra costo-distancia
+  let opciones disponibles with [oferta <= limite]
+  if not any? opciones [ report nobody ]
+  let candidatas opciones with-min [
+    oferta / salario + por-cuadra * cuadras self anterior - (ifelse-value activo? [atractivo] [0])
+  ]
+  let destino min-one-of candidatas [celda-id]
+  if vivienda != nobody and not debe-salir? [
+    let quedarse propuesta / salario - (ifelse-value activo? [[atractivo] of vivienda] [0])
+    let mudarse [oferta] of destino / salario + por-cuadra * cuadras destino anterior -
+      (ifelse-value activo? [[atractivo] of destino] [0])
+    if mudarse >= quedarse - 1.0E-10 [ report nobody ]
+  ]
+  report destino
+end
+
+to-report cuadras [a b]
+  if b = nobody [ report 0 ]
+  report abs ([pxcor] of a - [pxcor] of b) + abs ([pycor] of a - [pycor] of b)
+end
+
+to-report ventana [centro radio]
+  let x [pxcor] of centro
+  let y [pycor] of centro
+  report patches with [abs (pxcor - x) <= radio and abs (pycor - y) <= radio]
+end
+
+to-report fraccion-vacante
+  report (count entorno-vacancia with [residente = nobody]) / count entorno-vacancia
+end
+
+to-report semilla-netlogo [valor]
+  report ((valor + 2147483648) mod 4294967296) - 2147483648
+end
+
+to-report leer-distribucion [familia texto]
+  let valores read-from-string texto
+  if not is-list? valores [ error "Escribe los parámetros de distribución dentro de corchetes." ]
+  let esperados (ifelse-value (familia = "triangular") [3] (familia = "mezcla") [5] [2])
+  if length valores != esperados [ error (word "Revisa los parámetros de la distribución " familia ".") ]
+  if not empty? filter [valor -> not is-number? valor] valores [ error "Los parámetros deben ser números." ]
+  let a first valores
+  let b item 1 valores
+  if a <= 0 or b < 0 [ error "Usa un primer parámetro positivo y un segundo parámetro no negativo." ]
+  if member? familia ["uniforme" "triangular"] [
+    if a < 1 or b < a or a != floor a or b != floor b [ error "Usa límites enteros positivos en orden ascendente." ]
+  ]
+  if familia = "triangular" [
+    if (item 2 valores < a) or (item 2 valores > b) [ error "La moda debe estar entre el mínimo y el máximo." ]
+  ]
+  if member? familia ["weibull" "pareto"] and b <= 0 [ error "La forma y la escala deben ser positivas." ]
+  if familia = "mezcla" [
+    if item 2 valores <= 0 or item 3 valores < 0 or item 4 valores < 0 or item 4 valores > 100 [
+      error "La mezcla requiere una segunda media positiva, desviación no negativa y peso del 0 al 100."
+    ]
+  ]
+  report valores
+end
+
+to-report sortear-valor [familia valores]
+  let a first valores
+  let b item 1 valores
+  if familia = "normal" [ report normal-positiva a b ]
+  if familia = "lognormal" [
+    let s2 ln (1 + (b / a) ^ 2)
+    report max list 1 (round exp (random-normal (ln a - s2 / 2) (sqrt s2)))
+  ]
+  if familia = "uniforme" [ report a + random (b - a + 1) ]
+  if familia = "triangular" [
+    if a = b [ report a ]
+    let moda item 2 valores
+    let u random-float 1
+    if u < (moda - a) / (b - a) [ report round (a + sqrt (u * (b - a) * (moda - a))) ]
+    report round (b - sqrt ((1 - u) * (b - a) * (b - moda)))
+  ]
+  if familia = "weibull" [ report max list 1 (round (b * ((- ln (1 - random-float 1)) ^ (1 / a)))) ]
+  if familia = "pareto" [ report max list 1 (round (a * ((1 - random-float 1) ^ (-1 / b)))) ]
+  if random-float 100 < item 4 valores [ report normal-positiva (item 2 valores) (item 3 valores) ]
+  report normal-positiva a b
+end
+
+to-report normal-positiva [media desviacion]
+  if desviacion = 0 [ report max list 1 (round media) ]
+  let valor round (random-normal media desviacion)
+  while [valor < 1] [ set valor round (random-normal media desviacion) ]
+  report valor
+end
+
+to verificar-controles
+  if semilla < 1 or semilla > 4294967295 or semilla != floor semilla [ error "Semilla fuera de rango." ]
+  if hogares-iniciales < 1 or hogares-iniciales > 10000 or hogares-iniciales != floor hogares-iniciales [ error "Usa de 1 a 10,000 hogares." ]
+  if turno-final < 1 or turno-final > 600 or turno-final != floor turno-final [ error "Usa de 1 a 600 turnos." ]
+  if duracion-contrato < 1 or duracion-contrato > 600 or duracion-contrato != floor duracion-contrato [ error "Duración de contrato fuera de rango." ]
+end
+
+to dibujar-mapa
+  clear-drawing
+  let inferior item 0 limites-oferta
+  let centro item 1 limites-oferta
+  let superior item 2 limites-oferta
+  let seleccionada celda-inspeccion
+  let area zona
+  let capa capa-mapa
+  ask patches [
+    let valor oferta
+    if capa = "Renta pactada" and residente != nobody [ set valor [paga] of residente ]
+    set pcolor (ifelse-value valor <= centro
+      [color-entre [38 62 117] [101 78 135] ((valor - inferior) / (centro - inferior))]
+      [color-entre [101 78 135] [253 184 83] ((valor - centro) / (superior - centro))])
+    set plabel ""
+    set plabel-color white
+    if capa = "Cambio desde el inicio" [
+      let cambio oferta / renta-base - 1
+      set pcolor (ifelse-value cambio < 0
+        [color-entre [30 39 60] [70 194 229] (-2 * cambio)]
+        [color-entre [30 39 60] [255 158 86] (2 * cambio)])
+    ]
+    if capa = "Permanencia y reemplazo" and residente != nobody [
+      set pcolor item [estrato] of residente [[102 202 186] [241 203 114] [206 173 253]]
+      set plabel-color black
+      ifelse residente-inicial = nobody
+        [ set plabel "●" ]
+        [ ifelse residente != residente-inicial
+          [ set plabel "■" ]
+          [ if salio-inicial? [ set plabel "↺" ] ] ]
+    ]
+    if residente = nobody [
+      if member? capa ["Renta pactada" "Permanencia y reemplazo"] [ set pcolor [39 50 71] ]
+      set plabel "·"
+    ]
+    if capa = "Permanencia y reemplazo" and salida-renta-inicial? [ set plabel "×" set plabel-color [172 20 56] ]
+    if not member? self area [
+      set pcolor map [c -> round (0.45 * c)] pcolor
+    ]
+    if capa != "Permanencia y reemplazo" and mostrar-flujos? [
+      if member? self entradas-turno [ set plabel "+" ]
+      if member? self salidas-turno [ set plabel "×" set plabel-color [255 116 152] ]
+    ]
+    if self = seleccionada [ set plabel "◆" set plabel-color white ]
+  ]
+  (foreach marcas-nucleos ["A" "B" "C"] [[celda clave] ->
+    ask celda [
+      if capa != "Permanencia y reemplazo" and self != seleccionada [
+        set plabel clave
+        set plabel-color [255 246 183]
+      ]
+    ]
+  ])
+  if capa != "Permanencia y reemplazo" and mostrar-flujos? [ dibujar-flujos ]
+end
+
+to dibujar-flujos
+  let pares map [par -> map [celda -> bloque-de celda] par] flujos-turno
+  set pares filter [par -> first par != last par] pares
+  let flujos map [par -> lput (length filter [otro -> otro = par] pares) par] (remove-duplicates pares)
+  set flujos sort-by [[a b] -> last a > last b] flujos
+  foreach sublist flujos 0 (min list 12 length flujos) [ flujo ->
+    let origen centro-bloque first flujo
+    let destino centro-bloque item 1 flujo
+    if member? origen zona or member? destino zona [
+      ask origen [
+        sprout-marcadores 1 [
+          set shape "default"
+          set color [244 227 125]
+          set size 1.2
+          set pen-size (min list 4 (1 + ln last flujo))
+          face destino
+          pen-down
+          move-to destino
+          pen-up
+          stamp
+          die
+        ]
+      ]
+    ]
+  ]
+end
+
+to-report bloque-de [celda]
+  report (floor ([pycor] of celda / 5)) * 8 + (floor ([pxcor] of celda / 5))
+end
+
+to-report centro-bloque [bloque]
+  report patch ((bloque mod 8) * 5 + 2) ((floor (bloque / 8)) * 5 + 2)
+end
+
+to-report color-entre [color-a color-b proporcion]
+  let peso max list 0 (min list 1 proporcion)
+  report (map [[a b] -> round ((1 - peso) * a + peso * b)] color-a color-b)
+end
+
+to explorar-mapa
+  if mouse-down? [
+    if not pulsado? and mouse-inside? [
+      set ancla-mapa patch mouse-xcor mouse-ycor
+      set pulsado? true
+    ]
+    stop
+  ]
+  if not pulsado? [ stop ]
+  set pulsado? false
+  if not mouse-inside? [ stop ]
+  let extremo patch mouse-xcor mouse-ycor
+  ifelse extremo = ancla-mapa
+    [ set celda-inspeccion extremo dibujar-mapa ]
+    [ seleccionar-zona ancla-mapa extremo ]
+end
+
+to seleccionar-zona [a b]
+  let primera-col min list [pxcor] of a [pxcor] of b
+  let ultima-col max list [pxcor] of a [pxcor] of b
+  let primera-fila min list [pycor] of a [pycor] of b
+  let ultima-fila max list [pycor] of a [pycor] of b
+  set zona patches with [pxcor >= primera-col and pxcor <= ultima-col and pycor >= primera-fila and pycor <= ultima-fila]
+  set indices-zona sort [celda-id] of zona
+  set celda-inspeccion nobody
+  dibujar-mapa
+  rehacer-graficas
+end
+
+to quitar-filtro
+  set zona patches
+  set indices-zona range count patches
+  set celda-inspeccion nobody
+  dibujar-mapa
+  rehacer-graficas
+end
+
+to-report detalle-celda
+  if not is-patch? celda-inspeccion [ report "Activa Explorar mapa y haz clic en una celda." ]
+  let celda celda-inspeccion
+  let inquilino [residente] of celda
+  report (word "Fila " (max-pycor + 1 - [pycor] of celda) " · columna " ([pxcor] of celda + 1)
+    " · oferta $" precision [oferta] of celda 1 " · solicitudes " [solicitudes-previas] of celda
+    (ifelse-value inquilino = nobody [" · vacante"]
+      [(word " · pactada $" precision [paga] of inquilino 1 " · ingreso $" [ingreso] of inquilino)]))
+end
+
+to guardar-mediciones
+  set estadisticas-historicas lput (list
+    (map [celda -> [oferta] of celda] celdas)
+    (map [celda -> [residente] of celda != nobody] celdas)
+    (map [celda -> [celda-id] of celda] alquileres-turno))
+    estadisticas-historicas
+end
+
+to-report contratos-en-zona [mediciones]
+  report length filter [id-celda -> member? (item id-celda celdas) zona] (item 2 mediciones)
+end
+
+to-report acumulado-en-zona
+  if not is-list? estadisticas-historicas [ report 0 ]
+  report sum map [registro -> contratos-en-zona registro] estadisticas-historicas
+end
+
+to-report cantidad-en-zona [lista]
+  if not is-list? lista [ report 0 ]
+  report length filter [celda -> member? celda zona] lista
+end
+
+to rehacer-graficas
+  clear-all-plots
+  let acumulado 0
+  foreach range length estadisticas-historicas [ turno ->
+    set acumulado acumulado + contratos-en-zona (item turno estadisticas-historicas)
+    graficar-series turno acumulado
+  ]
+  graficar-distribuciones
+end
+
+to graficar-turno [turno acumulado]
+  graficar-series turno acumulado
+  graficar-distribuciones
+end
+
+to graficar-series [turno total]
+  let registro item turno estadisticas-historicas
+  let ocupadas length filter [id-celda -> item id-celda (item 1 registro)] indices-zona
+  set-current-plot "Viviendas y alquileres"
+  set-current-plot-pen "Ocupadas" plotxy turno ocupadas
+  set-current-plot-pen "Vacantes" plotxy turno (length indices-zona - ocupadas)
+  set-current-plot-pen "Alquileres" plotxy turno (contratos-en-zona registro)
+  set-current-plot "Alquileres acumulados"
+  plotxy turno total
+  set-current-plot "Mediana de renta ofertada"
+  foreach range 3 [ i ->
+    let area zona with [nucleo = i]
+    if any? area [
+      let ids sort [celda-id] of area
+      set-current-plot-pen (item i ["A" "B" "C"])
+      plotxy turno median map [id-celda -> item id-celda (first registro)] ids
+    ]
+  ]
+  if count zona < count patches [
+    set-current-plot-pen "Selección"
+    plotxy turno median map [id-celda -> item id-celda (first registro)] indices-zona
+  ]
+end
+
+to graficar-distribuciones
+  let salarios (ifelse-value count zona = count patches [[ingreso] of hogares]
+    [[ingreso] of hogares with [vivienda != nobody and member? vivienda zona]])
+  set-current-plot "Ingresos de los hogares"
+  clear-plot
+  if not empty? salarios [
+    let inferior min salarios
+    let ancho max list 1 ((max salarios - inferior) / 16)
+    frecuencias "Turno visible" salarios inferior ancho
+  ]
+  set-current-plot "Distribución de rentas ofertadas"
+  clear-plot
+  let actual [oferta] of zona
+  let inicial [renta-base] of zona
+  let inferior min (sentence actual inicial)
+  let ancho max list 1 ((max (sentence actual inicial) - inferior) / 16)
+  frecuencias "Turno visible" actual inferior ancho
+  if ticks > 0 [ frecuencias "Turno 0" inicial inferior ancho ]
+end
+
+to frecuencias [lapiz valores inferior ancho]
+  let frecuencias-bin n-values 16 [0]
+  foreach valores [ valor ->
+    let bin min list 15 (floor ((valor - inferior) / ancho))
+    set frecuencias-bin replace-item bin frecuencias-bin (item bin frecuencias-bin + 1)
+  ]
+  set-plot-x-range inferior (inferior + 16 * ancho)
+  set-current-plot-pen lapiz
+  set-plot-pen-interval ancho
+  (foreach (range 16) frecuencias-bin [[bin cantidad] -> plotxy (inferior + bin * ancho) cantidad])
+end
+
+to cargar-ejemplo
+  aplicar-parametros parametros-base
+  if preset = "Demanda excedente" [ set hogares-iniciales 2200 set vacantes-minimas 100 ]
+  if preset = "Ingresos polarizados" [
+    set distribucion-ingresos "mezcla" set parametros-ingresos "[16000 4000 60000 10000 30]"
+  ]
+  if preset = "Núcleos más atractivos" [ set atractivo-maximo 0.55 ]
+  if preset = "Renovación ligada al vecindario" [ set ajuste-renovacion 85 ]
+  iniciar
+end
+
+to guardar-preset
+  let ruta user-new-file
+  if ruta = false [ stop ]
+  if file-exists? ruta [
+    if not user-yes-or-no? "El archivo existe. ¿Deseas reemplazarlo?" [ stop ]
+    file-delete ruta
+  ]
+  file-open ruta
+  file-write (list "la-ciudad-en-alquiler-netlogo" 1 valores-parametros)
+  file-close
+end
+
+to abrir-preset
+  let ruta user-file
+  if ruta = false [ stop ]
+  file-open ruta
+  let contenido false
+  carefully [ set contenido file-read ] [ file-close error error-message ]
+  file-close
+  if not is-list? contenido [ error "Archivo de preset inválido." ]
+  if length contenido != 3 [ error "Archivo de preset inválido." ]
+  if first contenido != "la-ciudad-en-alquiler-netlogo" or item 1 contenido != 1 [ error "Archivo de preset inválido." ]
+  let antiguos valores-parametros
+  carefully [
+    aplicar-parametros item 2 contenido
+    iniciar
+  ] [
+    aplicar-parametros antiguos
+    error error-message
+  ]
+end
+
+to exportar-video
+  if configuracion != valores-parametros [ error "Los parámetros cambiaron. Pulsa Iniciar para aplicarlos." ]
+  let ruta user-new-file
+  if ruta = false [ stop ]
+  if (length ruta < 4) or (substring ruta (length ruta - 4) length ruta != ".mp4") [ set ruta word ruta ".mp4" ]
+  if file-exists? ruta [
+    if not user-yes-or-no? "El video existe. ¿Deseas reemplazarlo?" [ stop ]
+  ]
+  grabar-video ruta
+end
+
+to grabar-video [ruta]
+  let turno-previo ticks
+  let area-previa sort zona
+  let celda-previa celda-inspeccion
+  preparar
+  carefully [
+    (vid:start-recorder 1800 1800)
+    repeat 8 [ vid:record-view ]
+    repeat turno-final [
+      avanzar
+      repeat 2 [ vid:record-view ]
+    ]
+    repeat 6 [ vid:record-view ]
+    vid:save-recording ruta
+  ] [
+    let problema error-message
+    if vid:recorder-status = "recording" [ vid:reset-recorder ]
+    restaurar-vista turno-previo area-previa celda-previa
+    error problema
+  ]
+  restaurar-vista turno-previo area-previa celda-previa
+end
+
+to restaurar-vista [turno area celda]
+  preparar
+  repeat turno [ avanzar ]
+  set zona patch-set area
+  set indices-zona sort [celda-id] of zona
+  set celda-inspeccion celda
+  dibujar-mapa
+  rehacer-graficas
+end
+
+to-report valores-parametros
+  report (list
+    semilla hogares-iniciales vacantes-minimas turno-final
+    distribucion-ingresos parametros-ingresos distribucion-rentas parametros-rentas
+    suavizado renta-objetivo tope-renta duracion-contrato
+    busqueda-voluntaria costo-distancia respuesta-vacancia radio-vacancia
+    ajuste-vecinal tope-recargo ajuste-renovacion inicio-nucleos
+    radio-atractivo atractivo-maximo nucleos)
+end
+
+to-report parametros-base
+  report (list
+    2411 1200 0 120
+    "lognormal" "[29000 22000]" "lognormal" "[11000 5500]"
+    2.5 25 33.333333333333336 6
+    10 0.009 1.6 2
+    10 10 25 4
+    8 0.27 "[[11 11] [17 27] [32 15]]")
+end
+
+to aplicar-parametros [valores]
+  if not is-list? valores [ error "Parámetros de preset inválidos." ]
+  if length valores != 23 [ error "Número de parámetros de preset inválido." ]
+  set semilla item 0 valores
+  set hogares-iniciales item 1 valores
+  set vacantes-minimas item 2 valores
+  set turno-final item 3 valores
+  set distribucion-ingresos item 4 valores
+  set parametros-ingresos item 5 valores
+  set distribucion-rentas item 6 valores
+  set parametros-rentas item 7 valores
+  set suavizado item 8 valores
+  set renta-objetivo item 9 valores
+  set tope-renta item 10 valores
+  set duracion-contrato item 11 valores
+  set busqueda-voluntaria item 12 valores
+  set costo-distancia item 13 valores
+  set respuesta-vacancia item 14 valores
+  set radio-vacancia item 15 valores
+  set ajuste-vecinal item 16 valores
+  set tope-recargo item 17 valores
+  set ajuste-renovacion item 18 valores
+  set inicio-nucleos item 19 valores
+  set radio-atractivo item 20 valores
+  set atractivo-maximo item 21 valores
+  set nucleos item 22 valores
+end
+]]></code>
+  <widgets>
+    <note x="10" y="8" width="293" height="23" fontSize="17" markdown="false" backgroundLight="0" backgroundDark="0" textColorLight="-14734789" textColorDark="-1">La ciudad en alquiler</note>
+    <button x="10" y="33" width="80" height="38" display="Iniciar" kind="Observer" disableUntilTicks="false" forever="false">iniciar</button>
+    <button x="94" y="33" width="96" height="38" display="+1 turno" kind="Observer" disableUntilTicks="true" forever="false">go</button>
+    <button x="194" y="33" width="106" height="38" display="Ejecutar" kind="Observer" disableUntilTicks="true" forever="true">go</button>
+    <button x="10" y="75" width="145" height="38" display="Reiniciar rentas" kind="Observer" disableUntilTicks="true" forever="false">reiniciar-rentas</button>
+    <button x="159" y="75" width="141" height="38" display="Guardar MP4" kind="Observer" disableUntilTicks="true" forever="false">exportar-video</button>
+    <chooser x="10" y="120" width="290" height="56" display="Presets de ejemplo" variable="preset" current="0">
+      <choice type="string" value="Mercado de referencia" />
+      <choice type="string" value="Demanda excedente" />
+      <choice type="string" value="Ingresos polarizados" />
+      <choice type="string" value="Núcleos más atractivos" />
+      <choice type="string" value="Renovación ligada al vecindario" />
+    </chooser>
+    <button x="10" y="180" width="95" height="38" display="Cargar" kind="Observer" disableUntilTicks="false" forever="false">cargar-ejemplo</button>
+    <button x="109" y="180" width="95" height="38" display="Guardar" kind="Observer" disableUntilTicks="false" forever="false">guardar-preset</button>
+    <button x="208" y="180" width="92" height="38" display="Abrir" kind="Observer" disableUntilTicks="false" forever="false">abrir-preset</button>
+    <note x="10" y="227" width="290" height="20" fontSize="12" markdown="false" backgroundLight="0" backgroundDark="0" textColorLight="-14734789" textColorDark="-1">POBLACIÓN Y CONTRATOS</note>
+    <input x="10" y="249" width="141" height="56" variable="semilla" type="number" multiline="false">2411</input>
+    <input x="157" y="249" width="143" height="56" variable="hogares-iniciales" type="number" multiline="false">1200</input>
+    <input x="10" y="307" width="141" height="56" variable="vacantes-minimas" type="number" multiline="false">0</input>
+    <input x="157" y="307" width="143" height="56" variable="turno-final" type="number" multiline="false">120</input>
+    <input x="10" y="365" width="141" height="56" variable="duracion-contrato" type="number" multiline="false">6</input>
+    <slider x="157" y="370" width="143" height="48" display="Búsqueda voluntaria" variable="busqueda-voluntaria" min="0" max="100" step="1" default="10" direction="Horizontal" units="%" />
+    <slider x="10" y="423" width="141" height="48" display="Renta objetivo" variable="renta-objetivo" min="0" max="100" step="0.1" default="25" direction="Horizontal" units="%" />
+    <input x="157" y="418" width="143" height="56" variable="tope-renta" type="number" multiline="false">33.333333333333336</input>
+    <slider x="10" y="473" width="141" height="48" display="Renegociación" variable="ajuste-renovacion" min="0" max="100" step="1" default="25" direction="Horizontal" units="%" />
+    <slider x="157" y="473" width="143" height="48" display="Tope por solicitudes" variable="tope-recargo" min="0" max="100" step="0.5" default="10" direction="Horizontal" units="%" />
+    <slider x="10" y="523" width="141" height="48" display="Ajuste vecinal" variable="ajuste-vecinal" min="0" max="100" step="1" default="10" direction="Horizontal" units="%" />
+    <slider x="157" y="523" width="143" height="48" display="Resp. a vacancia" variable="respuesta-vacancia" min="0" max="10" step="0.1" default="1.6" direction="Horizontal" />
+    <slider x="10" y="573" width="141" height="48" display="Radio de vacancia" variable="radio-vacancia" min="0" max="20" step="1" default="2" direction="Horizontal" />
+    <slider x="157" y="573" width="143" height="48" display="Costo por cuadra" variable="costo-distancia" min="0" max="1" step="0.001" default="0.009" direction="Horizontal" />
+    <note x="10" y="628" width="290" height="20" fontSize="12" markdown="false" backgroundLight="0" backgroundDark="0" textColorLight="-14734789" textColorDark="-1">DISTRIBUCIONES Y NÚCLEOS</note>
+    <chooser x="10" y="651" width="140" height="56" display="Ingresos" variable="distribucion-ingresos" current="0">
+      <choice type="string" value="lognormal" />
+      <choice type="string" value="normal" />
+      <choice type="string" value="uniforme" />
+      <choice type="string" value="triangular" />
+      <choice type="string" value="weibull" />
+      <choice type="string" value="pareto" />
+      <choice type="string" value="mezcla" />
+    </chooser>
+    <chooser x="157" y="651" width="143" height="56" display="Rentas" variable="distribucion-rentas" current="0">
+      <choice type="string" value="lognormal" />
+      <choice type="string" value="normal" />
+      <choice type="string" value="uniforme" />
+      <choice type="string" value="triangular" />
+      <choice type="string" value="weibull" />
+      <choice type="string" value="pareto" />
+      <choice type="string" value="mezcla" />
+    </chooser>
+    <input x="10" y="709" width="141" height="56" variable="parametros-ingresos" type="string" multiline="false">[29000 22000]</input>
+    <input x="157" y="709" width="143" height="56" variable="parametros-rentas" type="string" multiline="false">[11000 5500]</input>
+    <slider x="10" y="768" width="141" height="48" display="Suavizado inicial" variable="suavizado" min="0" max="20" step="0.5" default="2.5" direction="Horizontal" />
+    <slider x="157" y="768" width="143" height="48" display="Activación en turno" variable="inicio-nucleos" min="0" max="600" step="1" default="4" direction="Horizontal" />
+    <slider x="10" y="818" width="141" height="48" display="Radio de atractivo" variable="radio-atractivo" min="1" max="40" step="0.5" default="8" direction="Horizontal" />
+    <slider x="157" y="818" width="143" height="48" display="Atractivo máximo" variable="atractivo-maximo" min="0" max="2" step="0.01" default="0.27" direction="Horizontal" />
+    <input x="10" y="870" width="290" height="56" variable="nucleos" type="string" multiline="false">[[11 11] [17 27] [32 15]]</input>
+    <view x="316" y="8" width="492" height="516" wrappingAllowedX="false" wrappingAllowedY="false" minPxcor="0" maxPxcor="39" minPycor="0" maxPycor="39" patchSize="12" frameRate="30" showTickCounter="true" tickCounterLabel="Turno" fontSize="11" updateMode="1" />
+    <chooser x="316" y="530" width="255" height="56" display="Capa del mapa" variable="capa-mapa" current="0">
+      <choice type="string" value="Renta ofertada" />
+      <choice type="string" value="Cambio desde el inicio" />
+      <choice type="string" value="Renta pactada" />
+      <choice type="string" value="Permanencia y reemplazo" />
+    </chooser>
+    <button x="575" y="540" width="115" height="38" display="Ver capa" kind="Observer" disableUntilTicks="true" forever="false">dibujar-mapa</button>
+    <button x="692" y="540" width="116" height="38" display="Quitar filtro" kind="Observer" disableUntilTicks="true" forever="false">quitar-filtro</button>
+    <button x="316" y="592" width="145" height="38" display="Explorar mapa" kind="Observer" disableUntilTicks="true" forever="true">explorar-mapa</button>
+    <switch x="467" y="592" width="153" height="38" display="Mostrar flujos" variable="mostrar-flujos?" on="true" />
+    <note x="627" y="592" width="181" height="36" fontSize="11" markdown="false" backgroundLight="0" backgroundDark="0" textColorLight="-14734789" textColorDark="-1">Clic para ver. Arrastra para filtrar.</note>
+    <monitor x="316" y="634" width="492" height="54" display="Vivienda seleccionada" precision="0" fontSize="11">detalle-celda</monitor>
+    <monitor x="316" y="692" width="93" height="54" display="Ocupadas" precision="0" fontSize="11">ifelse-value is-agentset? zona [count zona with [residente != nobody]] [0]</monitor>
+    <monitor x="413" y="692" width="93" height="54" display="Vacantes" precision="0" fontSize="11">ifelse-value is-agentset? zona [count zona with [residente = nobody]] [0]</monitor>
+    <monitor x="510" y="692" width="94" height="54" display="Alquileres" precision="0" fontSize="11">cantidad-en-zona alquileres-turno</monitor>
+    <monitor x="608" y="692" width="94" height="54" display="Acumulado" precision="0" fontSize="11">acumulado-en-zona</monitor>
+    <monitor x="706" y="692" width="102" height="54" display="Sin vivienda (ciudad)" precision="0" fontSize="11">count hogares with [vivienda = nobody]</monitor>
+    <monitor x="316" y="751" width="155" height="54" display="Mudanzas" precision="0" fontSize="11">cantidad-en-zona mudanzas-turno</monitor>
+    <monitor x="482" y="751" width="155" height="54" display="Primer contrato" precision="0" fontSize="11">cantidad-en-zona entradas-turno</monitor>
+    <monitor x="648" y="751" width="160" height="54" display="Salidas por renta" precision="0" fontSize="11">cantidad-en-zona salidas-turno</monitor>
+    <note x="316" y="814" width="492" height="38" fontSize="12" markdown="false" backgroundLight="0" backgroundDark="0" textColorLight="-14734789" textColorDark="-1">Permanencia por ingreso. Bajo = verde, medio = amarillo, alto = morado.</note>
+    <note x="316" y="856" width="492" height="44" fontSize="12" markdown="false" backgroundLight="0" backgroundDark="0" textColorLight="-14734789" textColorDark="-1">■ Reemplazo     ● Vacante inicial ocupada     ↺ Regreso     × Salida por renta</note>
+    <plot x="822" y="8" width="368" height="171" display="Viviendas y alquileres" xAxis="Turno" yAxis="" xMin="0" xMax="10" yMin="0" yMax="1" autoPlotX="true" autoPlotY="true" legend="true">
+      <setup />
+      <update />
+      <pen display="Ocupadas" color="-16678217" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+      <pen display="Vacantes" color="-4230656" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+      <pen display="Alquileres" color="-14387713" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+    </plot>
+    <plot x="822" y="186" width="368" height="132" display="Alquileres acumulados" xAxis="Turno" yAxis="" xMin="0" xMax="10" yMin="0" yMax="1" autoPlotX="true" autoPlotY="true" legend="false">
+      <setup />
+      <update />
+      <pen display="Acumulado" color="-7655707" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+    </plot>
+    <plot x="822" y="325" width="368" height="164" display="Mediana de renta ofertada" xAxis="Turno" yAxis="" xMin="0" xMax="10" yMin="0" yMax="1" autoPlotX="true" autoPlotY="true" legend="true">
+      <setup />
+      <update />
+      <pen display="A" color="-16678217" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+      <pen display="B" color="-4230656" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+      <pen display="C" color="-7655707" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+      <pen display="Selección" color="-14387713" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+    </plot>
+    <plot x="822" y="496" width="368" height="165" display="Distribución de rentas ofertadas" xAxis="MXN" yAxis="" xMin="0" xMax="10" yMin="0" yMax="1" autoPlotX="true" autoPlotY="true" legend="true">
+      <setup />
+      <update />
+      <pen display="Turno visible" color="-4230656" interval="1" mode="1" legend="true">
+        <setup />
+        <update />
+      </pen>
+      <pen display="Turno 0" color="-7655707" interval="1" mode="0" legend="true">
+        <setup />
+        <update />
+      </pen>
+    </plot>
+    <plot x="822" y="668" width="368" height="165" display="Ingresos de los hogares" xAxis="MXN" yAxis="" xMin="0" xMax="10" yMin="0" yMax="1" autoPlotX="true" autoPlotY="true" legend="false">
+      <setup />
+      <update />
+      <pen display="Turno visible" color="-16678217" interval="1" mode="1" legend="true">
+        <setup />
+        <update />
+      </pen>
+    </plot>
+  </widgets>
+  <info><![CDATA[
+# La ciudad en alquiler
+
+## Uso
+
+En **Interfaz**, pulsa **Iniciar** y usa **+1 turno** o **Ejecutar**. Edita los controles antes de iniciar una corrida. **Reiniciar rentas** cambia la muestra de precios y conserva el sorteo de ingresos y edades de contrato bajo la misma configuración. **Ver capa** aplica la capa al turno actual. Enciende **Explorar mapa** para inspeccionar con clic o filtrar las gráficas arrastrando un rectángulo.
+
+El selector carga cinco ejemplos. **Guardar** y **Abrir** usan archivos de configuración que puedes compartir. **Guardar MP4** graba el mapa completo desde el turno 0 y restaura el turno visible al terminar. Activa **Mostrar flujos** para ver los principales desplazamientos entre bloques de 5 × 5. Los símbolos + y × marcan entradas y salidas por renta.
+
+## Reglas del modelo
+
+**Estado inicial.** 40 × 40 viviendas y una población fija. El suavizado gaussiano reubica las rentas muestreadas por rango. La asignación inicial sortea los cupos si hay exceso de hogares, atiende al grupo prioritario de menor a mayor ingreso y asigna la vivienda asequible más cercana a la renta objetivo. Las edades de contrato iniciales se sortean.
+
+**Oferta.** La celda aplica primero vacancia local, después ofertas vecinas y al final solicitudes.
+
+1. qⱼ(t) = rⱼ(t−1) exp[β(vⱼ(t−2) − vⱼ(t−1))], donde vⱼ es la fracción vacante al cierre en la ventana local. vⱼ(−1) = vⱼ(0).
+2. pⱼ(t) = (1 − α) qⱼ(t) + α promedio de q de las vecinas (radio tres, sin el centro).
+3. rⱼ(t) = pⱼ(t) [1 + λ (1 − 1 / max(1, nⱼ(t−1)))], con λ igual al tope y n igual a todas las solicitudes recibidas en el turno anterior.
+
+**Atractivo.** Desde el turno de inicio, aⱼ = A max(0, 1 − (d/R)²), con distancia euclídea al núcleo más cercano.
+
+**Renovación.** Al vencer, si el ingreso k ≥ 4x (x es la renta pactada), propone k/3 y el hogar busca. En los demás casos propone x + γ(m − x), con m igual al promedio de las ofertas finales vecinas. Si la propuesta excede el presupuesto, el hogar debe salir.
+
+**Búsqueda.** Los hogares sin vivienda, con rebalanceo o renovación impagable buscan. Los demás buscan por sorteo. Entre las vacantes iniciales asequibles minimizan oferta/ingreso + costo por cuadra × distancia Manhattan − atractivo. Si pueden quedarse, postulan únicamente cuando la alternativa mejora su costo. Empate entre vacantes por fila y columna.
+
+**Cierre.** Cada hogar postula a una sola celda. Cada celda prioriza a hogares sin vivienda o con renovación impagable. Gana el mayor ingreso dentro del grupo que compite y se sortea si los ingresos empatan. Los movimientos se aplican juntos. Las viviendas liberadas se ofrecen en el siguiente turno.
+
+## Parámetros de las distribuciones
+
+Escribe listas como [29000 22000]. Salarios y rentas se expresan en MXN.
+
+- Lognormal y normal truncada. [media desviación]. Para la lognormal, ambos están en pesos, antes de convertir al espacio logarítmico.
+- Uniforme. [mínimo máximo].
+- Triangular. [mínimo máximo moda].
+- Weibull. [forma escala].
+- Pareto. [mínimo exponente].
+- Mezcla de normales truncadas. [media1 desviación1 media2 desviación2 peso2-en-%].
+
+## Gráficas
+
+Las series refiltran toda la historia al seleccionar una zona. El histograma de rentas compara las ofertas actuales con el turno 0. El de ingresos usa la población de toda la ciudad o los hogares alojados en la selección. El acumulado cuenta contratos nuevos en vacantes desde el turno 1. Las mudanzas cuentan por destino y las salidas por renta, por origen.
+
+El generador aleatorio es el de NetLogo. La semilla reproduce la corrida dentro de NetLogo.
+
+## Referencias
+
+[Mérő et al.](https://doi.org/10.1016/j.jedc.2023.104738) · [Pangallo, Nadal y Vignes](https://doi.org/10.1016/j.jebo.2019.01.010) · [Mauro et al.](https://arxiv.org/html/2410.18004v3)
+]]></info>
+  <turtleShapes>
+    <shape name="default" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="5" />
+        <point x="40" y="250" />
+        <point x="150" y="205" />
+        <point x="260" y="250" />
+      </polygon>
+    </shape>
+  </turtleShapes>
+  <linkShapes>
+    <shape name="default" curviness="0.0">
+      <lines>
+        <line x="-0.2" visible="false">
+          <dash value="0.0" />
+          <dash value="1.0" />
+        </line>
+        <line x="0.0" visible="true">
+          <dash value="1.0" />
+          <dash value="0.0" />
+        </line>
+        <line x="0.2" visible="false">
+          <dash value="0.0" />
+          <dash value="1.0" />
+        </line>
+      </lines>
+      <indicator>
+        <shape name="link direction" rotatable="true" editableColorIndex="0">
+          <line endX="90" startY="150" marked="true" color="-1920102913" endY="180" startX="150" />
+          <line endX="210" startY="150" marked="true" color="-1920102913" endY="180" startX="150" />
+        </shape>
+      </indicator>
+    </shape>
+  </linkShapes>
+  
+  <previewCommands>iniciar repeat 8 [ go ]</previewCommands>
+</model>

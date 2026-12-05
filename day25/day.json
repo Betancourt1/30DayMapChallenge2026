@@ -1,0 +1,27 @@
+{
+  "day": 25,
+  "date": "2026-11-25",
+  "theme": "Is this a map?",
+  "concept": "Venice canal ribbons",
+  "sources": [
+    {
+      "id": "osm",
+      "label": "Venice canal centre lines",
+      "page": "https://www.openstreetmap.org/copyright",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:25];(way[\"waterway\"=\"canal\"](45.425,12.32,45.445,12.35);relation[\"waterway\"=\"canal\"](45.425,12.32,45.445,12.35););out geom;",
+      "filename": "osm.json",
+      "format": "overpass",
+      "required": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "instructions": "POST the bounded query; bbox south,west,north,east = 45.425,12.32,45.445,12.35. Retain query and retrieval date. Raw elements are not GeoJSON: convert geometry and assemble relation topology during map implementation; absence of mapped features is not evidence of absence."
+    }
+  ],
+  "steps": [
+    "Convert canal ways/relations, assemble members where appropriate and deduplicate repeated geometry.",
+    "Project and clip the geographic lines; retain a reference copy and OSM IDs to audit the transformation.",
+    "Apply a declared simplification tolerance and artistic ribbon/stroke rule while preserving major geographic anchors; do not infer physical width/depth.",
+    "Render the abstract plate with a small geographic reference, minimal names and a transformation/source note."
+  ],
+  "special_rules": []
+}
