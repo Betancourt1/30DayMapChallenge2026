@@ -1,0 +1,92 @@
+{
+  "total_locations": 138,
+  "unique_projects": 137,
+  "conflicts_in_deficit_aquifers": 82,
+  "conflicts_in_deficit_pct": 59.4,
+  "aquifers_total": 653,
+  "aquifers_in_deficit": 286,
+  "aquifers_in_deficit_pct": 43.8,
+  "aquifers_deficit_area_pct": 40.7,
+  "by_conflict_type": [
+    {
+      "key": "sobreexplotacion",
+      "label": "Sobreexplotación y acaparamiento",
+      "count": 65,
+      "in_deficit": 42,
+      "deficit_pct": 64.6
+    },
+    {
+      "key": "desplazamiento_rio",
+      "label": "Desplazamiento y alteración de ríos",
+      "count": 28,
+      "in_deficit": 10,
+      "deficit_pct": 35.7
+    },
+    {
+      "key": "trasvase_despojo",
+      "label": "Despojo por trasvase",
+      "count": 24,
+      "in_deficit": 17,
+      "deficit_pct": 70.8
+    },
+    {
+      "key": "contaminacion",
+      "label": "Contaminación y aguas residuales",
+      "count": 21,
+      "in_deficit": 13,
+      "deficit_pct": 61.9
+    }
+  ],
+  "classification_basis_counts": {
+    "ocsa_impacts_demands": 70,
+    "ocsa_project_type_fallback": 68
+  },
+  "top_states": [
+    {
+      "state": "Nuevo León",
+      "count": 20
+    },
+    {
+      "state": "México",
+      "count": 12
+    },
+    {
+      "state": "Hidalgo",
+      "count": 10
+    },
+    {
+      "state": "Baja California",
+      "count": 10
+    },
+    {
+      "state": "Oaxaca",
+      "count": 9
+    },
+    {
+      "state": "Puebla",
+      "count": 9
+    },
+    {
+      "state": "Sonora",
+      "count": 8
+    },
+    {
+      "state": "Jalisco",
+      "count": 8
+    },
+    {
+      "state": "Chihuahua",
+      "count": 7
+    },
+    {
+      "state": "Veracruz de Ignacio de la Llave",
+      "count": 5
+    }
+  ],
+  "raw_sha256": {
+    "ocsa_catalogs.json": "cfd0ce499daf04e8dd8abe0115e50d83d65a7e3377993a722b0566efd98542a0",
+    "ocsa_project_location.geojson": "16ccb67519a93905011a862e919ef123ec2313ffe1094eec6d3916afa3283179",
+    "ocsa_water_projects_detail.json": "11a65ea409a2fede1f215e525a35d4c8fc3c8c8c3415f6d48fa4767929e0b9ec",
+    "c_acuiferos_09112023.zip": "033084562bf100a6392deb411b47cfd1a7f0862fd6324e5c466b4dd043128ee0"
+  }
+}

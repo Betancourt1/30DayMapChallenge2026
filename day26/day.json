@@ -1,0 +1,58 @@
+{
+  "day": 26,
+  "date": "2026-11-26",
+  "theme": "Water",
+  "concept": "Conflictos por el agua en México (OCSA × acuíferos CONAGUA)",
+  "sources": [
+    {
+      "id": "ocsa_catalogs",
+      "label": "OCSA (IBERO) — Catálogos de conflictos socioambientales",
+      "page": "https://ocsa.ibero.mx/",
+      "url": "https://apiocsa.yeeko.org/api/catalogs/all/",
+      "filename": "ocsa_catalogs.json",
+      "format": "json",
+      "required": true,
+      "attribution": "Observatorio de Conflictos Socioambientales (OCSA), Universidad Iberoamericana",
+      "instructions": "Descarga directa del catálogo oficial desde apiocsa.yeeko.org."
+    },
+    {
+      "id": "ocsa_locations",
+      "label": "OCSA (IBERO) — Ubicaciones geolocalizadas de proyectos en conflicto",
+      "page": "https://ocsa.yeeko.mx/mapa",
+      "url": "https://apiocsa.yeeko.org/api/project_location/",
+      "filename": "ocsa_project_location.geojson",
+      "format": "geojson",
+      "required": true,
+      "attribution": "Observatorio de Conflictos Socioambientales (OCSA), Universidad Iberoamericana",
+      "instructions": "FeatureCollection GeoJSON con los proyectos geolocalizados de conflictos socioambientales en México."
+    },
+    {
+      "id": "conagua_aquifers",
+      "label": "CONAGUA — Acuíferos de México y Disponibilidad Media Anual (DOF nov 2023)",
+      "page": "https://sigagis.conagua.gob.mx/gas1/sections/Disponibilidad_Acuiferos.html",
+      "url": "https://sigagis.conagua.gob.mx/gas1/sections/docs/c_acuiferos_09112023.zip",
+      "filename": "c_acuiferos_09112023.zip",
+      "format": "zip",
+      "required": true,
+      "attribution": "CONAGUA — Gerencia de Aguas Subterráneas (DOF noviembre 2023)",
+      "instructions": "Shapefile oficial de los 653 acuíferos de México con recarga, extracción y disponibilidad media anual."
+    },
+    {
+      "id": "states",
+      "label": "Natural Earth Admin 1 States/Provinces, 1:10m",
+      "page": "https://www.naturalearthdata.com/downloads/",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip",
+      "filename": "ne_10m_admin_1_states_provinces.zip",
+      "format": "zip",
+      "required": true,
+      "attribution": "Made with Natural Earth; public-domain data",
+      "instructions": "Contorno nacional y división estatal de México para contexto cartográfico."
+    }
+  ],
+  "steps": [
+    "Filtrar en OCSA los 138 registros geolocalizados de Extractivismo hídrico (extractivism_type=5) y agruparlos en 5 tipologías.",
+    "Cruzar espacialmente las ubicaciones con los 653 acuíferos oficiales de CONAGUA (DOF nov 2023) para calcular déficit hídrico por tipología.",
+    "Proyectar a EPSG:6372 y renderizar el mapa editorial completo con gráfico de barras de déficit por tipología y anotaciones verificadas."
+  ],
+  "special_rules": []
+}

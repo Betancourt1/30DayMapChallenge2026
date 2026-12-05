@@ -1,0 +1,6279 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -110.91186,
+          29.14253
+        ]
+      },
+      "properties": {
+        "loc_id": 12847,
+        "project_id": 70,
+        "name": "Acuaférico Hermosillo tramo Oriente, Hermosillo, Sonora",
+        "state_name": "Sonora",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -110.91186,
+        "rep_lat": 29.14253,
+        "aquifer_id": "2621",
+        "aquifer_name": "MESA DEL SERI-LA VICTORIA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -49.603
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.52525,
+          20.65872
+        ]
+      },
+      "properties": {
+        "loc_id": 13812,
+        "project_id": 1673,
+        "name": "Acueducto III, Zimapán, Querétaro",
+        "state_name": "Querétaro",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.52525,
+        "rep_lat": 20.65872,
+        "aquifer_id": "2206",
+        "aquifer_name": "VALLE DE CADEREYTA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 0.441
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.42838,
+          24.91948
+        ]
+      },
+      "properties": {
+        "loc_id": 12328,
+        "project_id": 758,
+        "name": "Acueducto Monterrey VI, Linares, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.42838,
+        "rep_lat": 24.91948,
+        "aquifer_id": "1914",
+        "aquifer_name": "CITRÍCOLA SUR",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -88.861
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.99747,
+          25.2604
+        ]
+      },
+      "properties": {
+        "loc_id": 1771,
+        "project_id": 1053,
+        "name": "Acueducto Río Ramos-Monterrey, Allende, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.99747,
+        "rep_lat": 25.2604,
+        "aquifer_id": "1912",
+        "aquifer_name": "CITRÍCOLA NORTE",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -57.517
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.24283,
+          16.79448
+        ]
+      },
+      "properties": {
+        "loc_id": 2125,
+        "project_id": 976,
+        "name": "Arroyo Sangre, Xochistlahuaca, Guerrero",
+        "state_name": "Guerrero",
+        "megaproject_type_id": 251,
+        "megaproject_type_name": "Puntos y sistemas de extracción de agua",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -98.24283,
+        "rep_lat": 16.79448,
+        "aquifer_id": "1235",
+        "aquifer_name": "CUAJINICUILAPA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 111.557
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.34799,
+          25.64304
+        ]
+      },
+      "properties": {
+        "loc_id": 3546,
+        "project_id": 37,
+        "name": "Campo de golf Club Campestre de Monterrey AC, San Pedro Garza García, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.34799,
+        "rep_lat": 25.64304,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.98044,
+          25.25004
+        ]
+      },
+      "properties": {
+        "loc_id": 3553,
+        "project_id": 44,
+        "name": "Campo de golf Club del Sol, Montemorelos, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -99.98044,
+        "rep_lat": 25.25004,
+        "aquifer_id": "1912",
+        "aquifer_name": "CITRÍCOLA NORTE",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -57.517
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.48,
+          20.75528
+        ]
+      },
+      "properties": {
+        "loc_id": 12788,
+        "project_id": 1156,
+        "name": "Campo de Golf El Valle, Bahía de Banderas, Nayarit",
+        "state_name": "Nayarit",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -105.48,
+        "rep_lat": 20.75528,
+        "aquifer_id": "1808",
+        "aquifer_name": "PUNTA DE MITA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 0.79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.22891,
+          25.5658
+        ]
+      },
+      "properties": {
+        "loc_id": 3547,
+        "project_id": 38,
+        "name": "Campo de Golf La Herradura, Monterrey, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.22891,
+        "rep_lat": 25.5658,
+        "aquifer_id": "1911",
+        "aquifer_name": "CAÑÓN DEL HUAJUCO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -2.194
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.11439,
+          25.79743
+        ]
+      },
+      "properties": {
+        "loc_id": 3550,
+        "project_id": 41,
+        "name": "Campo de golf Las Cruces y Vishana Altos, Apodaca, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.11439,
+        "rep_lat": 25.79743,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.1917,
+          25.51808
+        ]
+      },
+      "properties": {
+        "loc_id": 3545,
+        "project_id": 1528,
+        "name": "Campo de Golf, Las Misiones Club Campestre",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.1917,
+        "rep_lat": 25.51808,
+        "aquifer_id": "1911",
+        "aquifer_name": "CAÑÓN DEL HUAJUCO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -2.194
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.10831,
+          15.78437
+        ]
+      },
+      "properties": {
+        "loc_id": 3515,
+        "project_id": 1128,
+        "name": "Campo de Golf Tangolunda, Santa María Huatulco, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -96.10831,
+        "rep_lat": 15.78437,
+        "aquifer_id": "2011",
+        "aquifer_name": "HUATULCO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 1.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.4129,
+          25.65471
+        ]
+      },
+      "properties": {
+        "loc_id": 3551,
+        "project_id": 42,
+        "name": "Campo de golf Tee de Práctica Sierra Madre, San Pedro Garza García, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.4129,
+        "rep_lat": 25.65471,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.60581,
+          25.7183
+        ]
+      },
+      "properties": {
+        "loc_id": 3549,
+        "project_id": 40,
+        "name": "Campo de golf Terralta Club de Golf & Country, García, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.60581,
+        "rep_lat": 25.7183,
+        "aquifer_id": "1909",
+        "aquifer_name": "CAMPO DURAZNO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.432
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.99966,
+          25.57134
+        ]
+      },
+      "properties": {
+        "loc_id": 3548,
+        "project_id": 39,
+        "name": "Campo de Golf, Tierra Dorada, Cadereyta Jiménez, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -99.99966,
+        "rep_lat": 25.57134,
+        "aquifer_id": "1912",
+        "aquifer_name": "CITRÍCOLA NORTE",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -57.517
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.26782,
+          25.56655
+        ]
+      },
+      "properties": {
+        "loc_id": 14247,
+        "project_id": 1529,
+        "name": "Campo de Golf Valle Alto, Monterrey, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 109,
+        "megaproject_type_name": "Campo de golf",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.26782,
+        "rep_lat": 25.56655,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.36895,
+          26.8449
+        ]
+      },
+      "properties": {
+        "loc_id": 14129,
+        "project_id": 1711,
+        "name": "Central Eléctrica Luis Donaldo Colosio, Sinaloa",
+        "state_name": "Sinaloa",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -108.36895,
+        "rep_lat": 26.8449,
+        "aquifer_id": "2501",
+        "aquifer_name": "RÍO FUERTE",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 60.906
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.25073,
+          15.95849
+        ]
+      },
+      "properties": {
+        "loc_id": 155,
+        "project_id": 378,
+        "name": "Central Hidroeléctrica Copalita, San Miguel del Puerto, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -96.25073,
+        "rep_lat": 15.95849,
+        "aquifer_id": "2011",
+        "aquifer_name": "HUATULCO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 1.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.17577,
+          19.98382
+        ]
+      },
+      "properties": {
+        "loc_id": 2756,
+        "project_id": 1198,
+        "name": "Central Hidroeléctrica El Encanto, Río Bobos, Veracruz",
+        "state_name": "Veracruz de Ignacio de la Llave",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -97.17577,
+        "rep_lat": 19.98382,
+        "aquifer_id": "3003",
+        "aquifer_name": "MARTíNEZ DE LA TORRE-NAUTLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 75.817
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.66941,
+          18.70222
+        ]
+      },
+      "properties": {
+        "loc_id": 1624,
+        "project_id": 505,
+        "name": "Central Hidroeléctrica El Gallo, Cutzamala de Pinzón, Guerrero",
+        "state_name": "Guerrero",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -100.66941,
+        "rep_lat": 18.70222,
+        "aquifer_id": "1208",
+        "aquifer_name": "ALTAMIRANO-CUTZAMALA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 31.919
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.66119,
+          16.73403
+        ]
+      },
+      "properties": {
+        "loc_id": 12496,
+        "project_id": 405,
+        "name": "Centro de extracción de agua, Coca Cola, San Cristóbal de las Casas, Chiapas",
+        "state_name": "Chiapas",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -92.66119,
+        "rep_lat": 16.73403,
+        "aquifer_id": "0712",
+        "aquifer_name": "SAN CRISTÓBAL LAS CASAS",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.605
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.1259,
+          19.61135
+        ]
+      },
+      "properties": {
+        "loc_id": 14552,
+        "project_id": 1842,
+        "name": "Centro de extracción de agua Comercializadora Bicentenario, Morelia, Michoacán",
+        "state_name": "Michoacán de Ocampo",
+        "megaproject_type_id": 251,
+        "megaproject_type_name": "Puntos y sistemas de extracción de agua",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -101.1259,
+        "rep_lat": 19.61135,
+        "aquifer_id": "1602",
+        "aquifer_name": "MORELIA-QUERÉNDARO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -39.898
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.487,
+          28.27865
+        ]
+      },
+      "properties": {
+        "loc_id": 2547,
+        "project_id": 1123,
+        "name": "Cervecera Heineken, Meoqui, Chihuahua",
+        "state_name": "Chihuahua",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -105.487,
+        "rep_lat": 28.27865,
+        "aquifer_id": "0831",
+        "aquifer_name": "MEOQUI-DELICIAS",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -167.119
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.3455,
+          21.01578
+        ]
+      },
+      "properties": {
+        "loc_id": 1754,
+        "project_id": 1046,
+        "name": "Colector de aguas negras, Barrio Abajo, Atlapexco, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 127,
+        "megaproject_type_name": "Sistema de drenaje (pluvial y/o residual)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -98.3455,
+        "rep_lat": 21.01578,
+        "aquifer_id": "1305",
+        "aquifer_name": "ATLAPEXCO-CANDELARIA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 7.447
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.95259,
+          19.52449
+        ]
+      },
+      "properties": {
+        "loc_id": 12794,
+        "project_id": 166,
+        "name": "Colectores de agua NAICM, Tepetlaoxtoc, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -98.95259,
+        "rep_lat": 19.52449,
+        "aquifer_id": "1507",
+        "aquifer_name": "TEXCOCO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -149.805
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.70782,
+          22.97159
+        ]
+      },
+      "properties": {
+        "loc_id": 12586,
+        "project_id": 465,
+        "name": "Compañía Cervecera de Zacatecas, Calera, Zacatecas",
+        "state_name": "Zacatecas",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -102.70782,
+        "rep_lat": 22.97159,
+        "aquifer_id": "3225",
+        "aquifer_name": "CALERA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -67.261
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.20534,
+          23.48055
+        ]
+      },
+      "properties": {
+        "loc_id": 14349,
+        "project_id": 533,
+        "name": "Complejo de presas Baluarte-Presidios, Concordia, Sinaloa",
+        "state_name": "Sinaloa",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -106.20534,
+        "rep_lat": 23.48055,
+        "aquifer_id": "2509",
+        "aquifer_name": "RÍO PRESIDIO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -22.109
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.39403,
+          25.5807
+        ]
+      },
+      "properties": {
+        "loc_id": 1963,
+        "project_id": 1059,
+        "name": "Complejo Lala, Torreón, Coahuila",
+        "state_name": "Coahuila de Zaragoza",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -103.39403,
+        "rep_lat": 25.5807,
+        "aquifer_id": "0523",
+        "aquifer_name": "PRINCIPAL-REGIÓN LAGUNERA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -111.446
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.28109,
+          17.95929
+        ]
+      },
+      "properties": {
+        "loc_id": 12917,
+        "project_id": 1458,
+        "name": "Compuerta El Macayo, Tabasco",
+        "state_name": "Tabasco",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -93.28109,
+        "rep_lat": 17.95929,
+        "aquifer_id": "0702",
+        "aquifer_name": "REFORMA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 180.335
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.60139,
+          31.81523
+        ]
+      },
+      "properties": {
+        "loc_id": 12369,
+        "project_id": 228,
+        "name": "Desalinizadora Ensenada, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 18,
+        "megaproject_type_name": "Desalinizadora",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -116.60139,
+        "rep_lat": 31.81523,
+        "aquifer_id": "0212",
+        "aquifer_name": "MANEADERO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -6.529
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.06569,
+          32.36603
+        ]
+      },
+      "properties": {
+        "loc_id": 12370,
+        "project_id": 229,
+        "name": "Desalinizadora Playas de Rosarito, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 18,
+        "megaproject_type_name": "Desalinizadora",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -117.06569,
+        "rep_lat": 32.36603,
+        "aquifer_id": "0245",
+        "aquifer_name": "ROSARITO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 0.733
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.02715,
+          30.5343
+        ]
+      },
+      "properties": {
+        "loc_id": 12371,
+        "project_id": 230,
+        "name": "Desalinizadora San Quintín, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 18,
+        "megaproject_type_name": "Desalinizadora",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -116.02715,
+        "rep_lat": 30.5343,
+        "aquifer_id": "0221",
+        "aquifer_name": "SAN QUINTÍN",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -37.907
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.13644,
+          19.1753
+        ]
+      },
+      "properties": {
+        "loc_id": 13396,
+        "project_id": 1671,
+        "name": "Embalses privados en subcuenca Valle de Bravo-Amanalco, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -100.13644,
+        "rep_lat": 19.1753,
+        "aquifer_id": "1505",
+        "aquifer_name": "VILLA VICTORIA-VALLE DE BRAVO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.351
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.07094,
+          20.05067
+        ]
+      },
+      "properties": {
+        "loc_id": 13862,
+        "project_id": 1612,
+        "name": "Embotelladora Bonafont, Santiago Mexquititlán, Querétaro",
+        "state_name": "Querétaro",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -100.07094,
+        "rep_lat": 20.05067,
+        "aquifer_id": "2209",
+        "aquifer_name": "VALLE DE AMEALCO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 2.649
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.71478,
+          16.94614
+        ]
+      },
+      "properties": {
+        "loc_id": 3155,
+        "project_id": 1388,
+        "name": "Envasadora Gugar, San Bartolo Coyotepec, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -96.71478,
+        "rep_lat": 16.94614,
+        "aquifer_id": "2025",
+        "aquifer_name": "VALLES CENTRALES",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 3.03
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.36207,
+          25.63806
+        ]
+      },
+      "properties": {
+        "loc_id": 1886,
+        "project_id": 987,
+        "name": "Fábrica Alfa, San Pedro Garza García, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.36207,
+        "rep_lat": 25.63806,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.79404,
+          20.35117
+        ]
+      },
+      "properties": {
+        "loc_id": 12498,
+        "project_id": 809,
+        "name": "Fábrica de Acetato de Celulosa Ocotlán, Jalisco",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -102.79404,
+        "rep_lat": 20.35117,
+        "aquifer_id": "1404",
+        "aquifer_name": "PONCITLÁN",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -3.521
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.54001,
+          19.62986
+        ]
+      },
+      "properties": {
+        "loc_id": 14891,
+        "project_id": 1897,
+        "name": "Fabrica de azulejos y porcelanatos Time Ceramics, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -98.54001,
+        "rep_lat": 19.62986,
+        "aquifer_id": "1320",
+        "aquifer_name": "APAN",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 2.756
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -115.52594,
+          32.60524
+        ]
+      },
+      "properties": {
+        "loc_id": 2454,
+        "project_id": 213,
+        "name": "Fábrica de productos de Poliestireno Expandido (EPS) FANOSA, Mexicali, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -115.52594,
+        "rep_lat": 32.60524,
+        "aquifer_id": "0210",
+        "aquifer_name": "VALLE DE MEXICALI",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -432.044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.38467,
+          20.75033
+        ]
+      },
+      "properties": {
+        "loc_id": 12500,
+        "project_id": 362,
+        "name": "Farmacéutica Química Rimsa, Zapopan, Jalisco",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -103.38467,
+        "rep_lat": 20.75033,
+        "aquifer_id": "1401",
+        "aquifer_name": "ATEMAJAC",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.679
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.16378,
+          16.98567
+        ]
+      },
+      "properties": {
+        "loc_id": 12765,
+        "project_id": 752,
+        "name": "Hidroeléctrica Chicoasén II, Chicoasén, Chiapas",
+        "state_name": "Chiapas",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -93.16378,
+        "rep_lat": 16.98567,
+        "aquifer_id": "0703",
+        "aquifer_name": "TUXTLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 190.085
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.88955,
+          18.39607
+        ]
+      },
+      "properties": {
+        "loc_id": 3784,
+        "project_id": 562,
+        "name": "Hidroeléctrica Coyolapa, Zoquitlán, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -96.88955,
+        "rep_lat": 18.39607,
+        "aquifer_id": "2010",
+        "aquifer_name": "TUXTEPEC",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.778
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.30463,
+          20.50107
+        ]
+      },
+      "properties": {
+        "loc_id": 12510,
+        "project_id": 379,
+        "name": "Hidroeléctrica Los Horcones, Cabo Corrientes, Jalisco",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -105.30463,
+        "rep_lat": 20.50107,
+        "aquifer_id": "1425",
+        "aquifer_name": "VISTA DEL MAR",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 0.374
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.52799,
+          17.87394
+        ]
+      },
+      "properties": {
+        "loc_id": 12512,
+        "project_id": 384,
+        "name": "Hidroeléctrica San Felipe Usila, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -96.52799,
+        "rep_lat": 17.87394,
+        "aquifer_id": "2010",
+        "aquifer_name": "TUXTEPEC",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.778
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.55121,
+          19.95674
+        ]
+      },
+      "properties": {
+        "loc_id": 12513,
+        "project_id": 812,
+        "name": "Hidroeléctrica Zacapoaxtla, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -97.55121,
+        "rep_lat": 19.95674,
+        "aquifer_id": "3002",
+        "aquifer_name": "TECOLUTLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 13.283
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -109.52719,
+          27.09364
+        ]
+      },
+      "properties": {
+        "loc_id": 12519,
+        "project_id": 387,
+        "name": "Laguna de Oxidación Navojoa, Sonora",
+        "state_name": "Sonora",
+        "megaproject_type_id": 254,
+        "megaproject_type_name": "Sistema de saneamiento de aguas residuales (colectores de agua, plantas de tratamiento)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -109.52719,
+        "rep_lat": 27.09364,
+        "aquifer_id": "2642",
+        "aquifer_name": "VALLE DEL MAYO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 22.157
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -115.54611,
+          32.60827
+        ]
+      },
+      "properties": {
+        "loc_id": 2455,
+        "project_id": 214,
+        "name": "Lagunas de Oxidación de la Colonia Zaragoza, Mexicali, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 254,
+        "megaproject_type_name": "Sistema de saneamiento de aguas residuales (colectores de agua, plantas de tratamiento)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -115.54611,
+        "rep_lat": 32.60827,
+        "aquifer_id": "0210",
+        "aquifer_name": "VALLE DE MEXICALI",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -432.044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.80556,
+          21.13694
+        ]
+      },
+      "properties": {
+        "loc_id": 12606,
+        "project_id": 1540,
+        "name": "Megaproyecto El Zapotillo, Jalisco - Guanajuato",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -102.80556,
+        "rep_lat": 21.13694,
+        "aquifer_id": "1447",
+        "aquifer_name": "YAHUALICA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 0.019
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.26948,
+          19.64747
+        ]
+      },
+      "properties": {
+        "loc_id": 1721,
+        "project_id": 354,
+        "name": "Papelera Kimberly Clark, La Mintzita, Michoacán",
+        "state_name": "Michoacán de Ocampo",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -101.26948,
+        "rep_lat": 19.64747,
+        "aquifer_id": "1602",
+        "aquifer_name": "MORELIA-QUERÉNDARO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -39.898
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.3801,
+          19.13787
+        ]
+      },
+      "properties": {
+        "loc_id": 1600,
+        "project_id": 1068,
+        "name": "Parque Industrial Mercatus, Juan C. Bonilla, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -98.3801,
+        "rep_lat": 19.13787,
+        "aquifer_id": "2104",
+        "aquifer_name": "VALLE DE PUEBLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 18.017
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.24307,
+          16.41831
+        ]
+      },
+      "properties": {
+        "loc_id": 14170,
+        "project_id": 955,
+        "name": "Parque industrial Mixtequilla, Santa María Mixtequilla, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -95.24307,
+        "rep_lat": 16.41831,
+        "aquifer_id": "2007",
+        "aquifer_name": "TEHUANTEPEC",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 19.097
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.97496,
+          16.71377
+        ]
+      },
+      "properties": {
+        "loc_id": 14171,
+        "project_id": 956,
+        "name": "Parque industrial Rincón Vaquero, El Barrio de la Soledad, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -94.97496,
+        "rep_lat": 16.71377,
+        "aquifer_id": "2013",
+        "aquifer_name": "COATZACOALCOS",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 179.155
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.54767,
+          25.76747
+        ]
+      },
+      "properties": {
+        "loc_id": 1888,
+        "project_id": 989,
+        "name": "Planta Alcali, García, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.54767,
+        "rep_lat": 25.76747,
+        "aquifer_id": "1909",
+        "aquifer_name": "CAMPO DURAZNO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.432
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.28172,
+          21.73724
+        ]
+      },
+      "properties": {
+        "loc_id": 14235,
+        "project_id": 1602,
+        "name": "Planta Automotriz Nissan, Ejido Peñuelas, Aguascalientes",
+        "state_name": "Aguascalientes",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -102.28172,
+        "rep_lat": 21.73724,
+        "aquifer_id": "0101",
+        "aquifer_name": "VALLE DE AGUASCALIENTES",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -95.758
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.0763,
+          20.04837
+        ]
+      },
+      "properties": {
+        "loc_id": 14140,
+        "project_id": 353,
+        "name": "Planta Bonafont, Amealco de Bonfil, Querétaro",
+        "state_name": "Querétaro",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.0763,
+        "rep_lat": 20.04837,
+        "aquifer_id": "2209",
+        "aquifer_name": "VALLE DE AMEALCO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 2.649
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.35307,
+          19.10971
+        ]
+      },
+      "properties": {
+        "loc_id": 4213,
+        "project_id": 1393,
+        "name": "Planta Bonafont/Danone, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -98.35307,
+        "rep_lat": 19.10971,
+        "aquifer_id": "2104",
+        "aquifer_name": "VALLE DE PUEBLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 18.017
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.05301,
+          19.36971
+        ]
+      },
+      "properties": {
+        "loc_id": 1961,
+        "project_id": 1057,
+        "name": "Planta Bonafont, Iztapalapa, Ciudad de México",
+        "state_name": "Ciudad de México",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -99.05301,
+        "rep_lat": 19.36971,
+        "aquifer_id": "0901",
+        "aquifer_name": "ZONA METROPOLITANA DE LA CD. DE MÉXICO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -480.43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.24778,
+          19.13278
+        ]
+      },
+      "properties": {
+        "loc_id": 2514,
+        "project_id": 521,
+        "name": "Planta Bonafont, Juan C. Bonilla, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -98.24778,
+        "rep_lat": 19.13278,
+        "aquifer_id": "2104",
+        "aquifer_name": "VALLE DE PUEBLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 18.017
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.53872,
+          19.69732
+        ]
+      },
+      "properties": {
+        "loc_id": 12866,
+        "project_id": 1499,
+        "name": "Planta cervecera Grupo Modelo, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -98.53872,
+        "rep_lat": 19.69732,
+        "aquifer_id": "1320",
+        "aquifer_name": "APAN",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 2.756
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.31847,
+          25.69578
+        ]
+      },
+      "properties": {
+        "loc_id": 3049,
+        "project_id": 1117,
+        "name": "Planta cervecera Heineken, Monterrey, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -100.31847,
+        "rep_lat": 25.69578,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.31329,
+          25.70742
+        ]
+      },
+      "properties": {
+        "loc_id": 3894,
+        "project_id": 1437,
+        "name": "Planta Coca-Cola Monterrey, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -100.31329,
+        "rep_lat": 25.70742,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.38874,
+          25.74873
+        ]
+      },
+      "properties": {
+        "loc_id": 14223,
+        "project_id": 1119,
+        "name": "Planta de Grupo Embotellador Noreste Nuevo León (Coca-Cola), Monterrey, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.38874,
+        "rep_lat": 25.74873,
+        "aquifer_id": "1906",
+        "aquifer_name": "ÁREA METROPOLITANA DE MONTERREY",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -12.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.88294,
+          21.33947
+        ]
+      },
+      "properties": {
+        "loc_id": 3704,
+        "project_id": 1005,
+        "name": "Planta de tratamiento de aguas negras Las Ánimas, Nochistlán de Mejía, Zacatecas",
+        "state_name": "Zacatecas",
+        "megaproject_type_id": 254,
+        "megaproject_type_name": "Sistema de saneamiento de aguas residuales (colectores de agua, plantas de tratamiento)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -102.88294,
+        "rep_lat": 21.33947,
+        "aquifer_id": "3208",
+        "aquifer_name": "NOCHISTLÁN",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.765
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.2989,
+          19.95865
+        ]
+      },
+      "properties": {
+        "loc_id": 1087,
+        "project_id": 73,
+        "name": "Planta de Tratamiento de Aguas Residuales, Atotonilco de Tula, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 254,
+        "megaproject_type_name": "Sistema de saneamiento de aguas residuales (colectores de agua, plantas de tratamiento)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -99.2989,
+        "rep_lat": 19.95865,
+        "aquifer_id": "1310",
+        "aquifer_name": "VALLE DEL MEZQUITAL",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.463
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.11635,
+          32.47424
+        ]
+      },
+      "properties": {
+        "loc_id": 12592,
+        "project_id": 471,
+        "name": "Planta de Tratamiento de Aguas Residuales Punta Bandera, Tijuana",
+        "state_name": "Baja California",
+        "megaproject_type_id": 254,
+        "megaproject_type_name": "Sistema de saneamiento de aguas residuales (colectores de agua, plantas de tratamiento)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -117.11635,
+        "rep_lat": 32.47424,
+        "aquifer_id": "0245",
+        "aquifer_name": "ROSARITO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 0.733
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.56025,
+          21.0612
+        ]
+      },
+      "properties": {
+        "loc_id": 12877,
+        "project_id": 130,
+        "name": "Planta Municipal de Tratamiento de Aguas Residuales (Sapal), León, Guanajuato",
+        "state_name": "Guanajuato",
+        "megaproject_type_id": 254,
+        "megaproject_type_name": "Sistema de saneamiento de aguas residuales (colectores de agua, plantas de tratamiento)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -101.56025,
+        "rep_lat": 21.0612,
+        "aquifer_id": "1113",
+        "aquifer_name": "VALLE DE LEÓN",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -61.638
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.77562,
+          25.47423
+        ]
+      },
+      "properties": {
+        "loc_id": 12869,
+        "project_id": 1459,
+        "name": "Planta potabilizadora, Agua Saludable para La Laguna",
+        "state_name": "Durango",
+        "megaproject_type_id": 249,
+        "megaproject_type_name": "Planta potabilizadora",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -103.77562,
+        "rep_lat": 25.47423,
+        "aquifer_id": "1022",
+        "aquifer_name": "VILLA JUÁREZ",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.454
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.52498,
+          25.53677
+        ]
+      },
+      "properties": {
+        "loc_id": 1164,
+        "project_id": 1459,
+        "name": "Planta potabilizadora, Agua Saludable para La Laguna",
+        "state_name": "Durango",
+        "megaproject_type_id": 249,
+        "megaproject_type_name": "Planta potabilizadora",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -103.52498,
+        "rep_lat": 25.53677,
+        "aquifer_id": "0523",
+        "aquifer_name": "PRINCIPAL-REGIÓN LAGUNERA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -111.446
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.07817,
+          19.38578
+        ]
+      },
+      "properties": {
+        "loc_id": 12655,
+        "project_id": 440,
+        "name": "Planta potabilizadora de Berros, Villa de Allende, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.07817,
+        "rep_lat": 19.38578,
+        "aquifer_id": "1505",
+        "aquifer_name": "VILLA VICTORIA-VALLE DE BRAVO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.351
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.26743,
+          19.52257
+        ]
+      },
+      "properties": {
+        "loc_id": 14071,
+        "project_id": 14,
+        "name": "Planta potabilizadora Madín II, Atizapán de Zaragoza, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 249,
+        "megaproject_type_name": "Planta potabilizadora",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -99.26743,
+        "rep_lat": 19.52257,
+        "aquifer_id": "0901",
+        "aquifer_name": "ZONA METROPOLITANA DE LA CD. DE MÉXICO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -480.43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -115.45385,
+          32.62544
+        ]
+      },
+      "properties": {
+        "loc_id": 13878,
+        "project_id": 1758,
+        "name": "Planta potabilizadora Niágara Bottling, Mexicali, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 249,
+        "megaproject_type_name": "Planta potabilizadora",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -115.45385,
+        "rep_lat": 32.62544,
+        "aquifer_id": "0210",
+        "aquifer_name": "VALLE DE MEXICALI",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -432.044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.17252,
+          19.96653
+        ]
+      },
+      "properties": {
+        "loc_id": 12620,
+        "project_id": 511,
+        "name": "Plantas de tratamiento en la Rivera del Lago del Cuitzeo, Michoacán",
+        "state_name": "Michoacán de Ocampo",
+        "megaproject_type_id": 254,
+        "megaproject_type_name": "Sistema de saneamiento de aguas residuales (colectores de agua, plantas de tratamiento)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -101.17252,
+        "rep_lat": 19.96653,
+        "aquifer_id": "1602",
+        "aquifer_name": "MORELIA-QUERÉNDARO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -39.898
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.06613,
+          20.05333
+        ]
+      },
+      "properties": {
+        "loc_id": 14074,
+        "project_id": 1770,
+        "name": "Pozo de agua, Santiago Mexquititlán, Querétaro",
+        "state_name": "Querétaro",
+        "megaproject_type_id": 251,
+        "megaproject_type_name": "Puntos y sistemas de extracción de agua",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -100.06613,
+        "rep_lat": 20.05333,
+        "aquifer_id": "2209",
+        "aquifer_name": "VALLE DE AMEALCO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 2.649
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.21388,
+          26.59466
+        ]
+      },
+      "properties": {
+        "loc_id": 2594,
+        "project_id": 1093,
+        "name": "Pozos agrícolas en Jiménez, Chihuahua",
+        "state_name": "Chihuahua",
+        "megaproject_type_id": 171,
+        "megaproject_type_name": "Pozos agrícolas",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -105.21388,
+        "rep_lat": 26.59466,
+        "aquifer_id": "0832",
+        "aquifer_name": "JIMÉNEZ-CAMARGO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -167.375
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -107.56575,
+          30.01273
+        ]
+      },
+      "properties": {
+        "loc_id": 12845,
+        "project_id": 476,
+        "name": "Pozos de agua, La Mojina, Chihuahua",
+        "state_name": "Chihuahua",
+        "megaproject_type_id": 251,
+        "megaproject_type_name": "Puntos y sistemas de extracción de agua",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -107.56575,
+        "rep_lat": 30.01273,
+        "aquifer_id": "0804",
+        "aquifer_name": "BUENAVENTURA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -121.394
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.33914,
+          20.42296
+        ]
+      },
+      "properties": {
+        "loc_id": 1335,
+        "project_id": 986,
+        "name": "Pozos Domo Sur de la Primavera, Sub-cuenca San Marcos, Tlajomulco de Zúñiga",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 251,
+        "megaproject_type_name": "Puntos y sistemas de extracción de agua",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -103.33914,
+        "rep_lat": 20.42296,
+        "aquifer_id": "1403",
+        "aquifer_name": "CAJITITLÁN",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -16.945
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.29458,
+          20.74175
+        ]
+      },
+      "properties": {
+        "loc_id": 12603,
+        "project_id": 517,
+        "name": "Presa Arcediano, Guadalajara, Jalisco",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -103.29458,
+        "rep_lat": 20.74175,
+        "aquifer_id": "1446",
+        "aquifer_name": "CUQUÍO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -2.156
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.42838,
+          24.91947
+        ]
+      },
+      "properties": {
+        "loc_id": 1839,
+        "project_id": 565,
+        "name": "Presa Cerro Prieto, Linares, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.42838,
+        "rep_lat": 24.91947,
+        "aquifer_id": "1914",
+        "aquifer_name": "CITRÍCOLA SUR",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -88.861
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.28011,
+          28.98539
+        ]
+      },
+      "properties": {
+        "loc_id": 12854,
+        "project_id": 100,
+        "name": "Presa El Granero, Aldama, Chihuahua",
+        "state_name": "Chihuahua",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -105.28011,
+        "rep_lat": 28.98539,
+        "aquifer_id": "0841",
+        "aquifer_name": "POTRERO DEL LLANO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 5.389
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.23069,
+          20.71512
+        ]
+      },
+      "properties": {
+        "loc_id": 12604,
+        "project_id": 519,
+        "name": "Presa El Purgatorio, Zapopan, Jalisco",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -103.23069,
+        "rep_lat": 20.71512,
+        "aquifer_id": "1413",
+        "aquifer_name": "ALTOS DE JALISCO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -14.1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.0175,
+          19.77528
+        ]
+      },
+      "properties": {
+        "loc_id": 12605,
+        "project_id": 830,
+        "name": "Presa El Salto, Amecameca, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.0175,
+        "rep_lat": 19.77528,
+        "aquifer_id": "1502",
+        "aquifer_name": "IXTLAHUACA-ATLACOMULCO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -6.761
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.25885,
+          19.43637
+        ]
+      },
+      "properties": {
+        "loc_id": 13776,
+        "project_id": 1759,
+        "name": "Presa El Sordo, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -99.25885,
+        "rep_lat": 19.43637,
+        "aquifer_id": "0901",
+        "aquifer_name": "ZONA METROPOLITANA DE LA CD. DE MÉXICO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -480.43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.36787,
+          20.13526
+        ]
+      },
+      "properties": {
+        "loc_id": 1153,
+        "project_id": 515,
+        "name": "Presa Endhó, Tepetitlán, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.36787,
+        "rep_lat": 20.13526,
+        "aquifer_id": "1310",
+        "aquifer_name": "VALLE DEL MEZQUITAL",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.463
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.51793,
+          18.0758
+        ]
+      },
+      "properties": {
+        "loc_id": 1147,
+        "project_id": 137,
+        "name": "Presa General Andrés Figueroa, Ajuchitlán del Progreso, Guerrero",
+        "state_name": "Guerrero",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.51793,
+        "rep_lat": 18.0758,
+        "aquifer_id": "1208",
+        "aquifer_name": "ALTAMIRANO-CUTZAMALA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 31.919
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.97885,
+          18.83207
+        ]
+      },
+      "properties": {
+        "loc_id": 12602,
+        "project_id": 482,
+        "name": "Presa hidroeléctrica El Naranjal, Veracruz",
+        "state_name": "Veracruz de Ignacio de la Llave",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -96.97885,
+        "rep_lat": 18.83207,
+        "aquifer_id": "3007",
+        "aquifer_name": "ORIZABA-CORDOBA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -6.3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.77779,
+          16.40083
+        ]
+      },
+      "properties": {
+        "loc_id": 12753,
+        "project_id": 739,
+        "name": "Presa Hidroeléctrica La Angostura, Venustiano Carranza, Chiapas",
+        "state_name": "Chiapas",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -92.77779,
+        "rep_lat": 16.40083,
+        "aquifer_id": "0708",
+        "aquifer_name": "LA TRINITARIA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 143.592
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.62246,
+          16.9181
+        ]
+      },
+      "properties": {
+        "loc_id": 12609,
+        "project_id": 525,
+        "name": "Presa hidroeléctrica La Parota, Acapulco de Juárez, Guerrero",
+        "state_name": "Guerrero",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.62246,
+        "rep_lat": 16.9181,
+        "aquifer_id": "1230",
+        "aquifer_name": "PAPAGAYO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 226.449
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.94674,
+          22.06979
+        ]
+      },
+      "properties": {
+        "loc_id": 12610,
+        "project_id": 527,
+        "name": "Presa hidroeléctrica Las Cruces, San Pedro, Nayarit",
+        "state_name": "Nayarit",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -104.94674,
+        "rep_lat": 22.06979,
+        "aquifer_id": "1802",
+        "aquifer_name": "SAN PEDRO-TUXPAN",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 3.883
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.61135,
+          16.42422
+        ]
+      },
+      "properties": {
+        "loc_id": 12511,
+        "project_id": 425,
+        "name": "Presa hidroeléctrica Paso de la Reina, Santiago Jamiltepec, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -97.61135,
+        "rep_lat": 16.42422,
+        "aquifer_id": "2004",
+        "aquifer_name": "JAMILTEPEC",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -8.655
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.32871,
+          16.20352
+        ]
+      },
+      "properties": {
+        "loc_id": 12619,
+        "project_id": 1087,
+        "name": "Presa Hidroeléctrica Santo Domingo, Maravilla Tenejapa, Chiapas",
+        "state_name": "Chiapas",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -91.32871,
+        "rep_lat": 16.20352,
+        "aquifer_id": "0715",
+        "aquifer_name": "OCOSINGO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 388.454
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -110.72627,
+          29.2126
+        ]
+      },
+      "properties": {
+        "loc_id": 15075,
+        "project_id": 1958,
+        "name": "Presa Ing. Rodolfo Félix Valdés",
+        "state_name": "Sonora",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -110.72627,
+        "rep_lat": 29.2126,
+        "aquifer_id": "2624",
+        "aquifer_name": "RÍO SONORA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 3.744
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.77175,
+          19.32889
+        ]
+      },
+      "properties": {
+        "loc_id": 12607,
+        "project_id": 524,
+        "name": "Presa Jalcomulco, Jalcomulco, Veracruz",
+        "state_name": "Veracruz de Ignacio de la Llave",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -96.77175,
+        "rep_lat": 19.32889,
+        "aquifer_id": "3006",
+        "aquifer_name": "COSTERA DE VERACRUZ",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -15.618
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.41377,
+          27.54522
+        ]
+      },
+      "properties": {
+        "loc_id": 12852,
+        "project_id": 98,
+        "name": "Presa La Boquilla, San Francisco de Conchos, Chihuahua",
+        "state_name": "Chihuahua",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -105.41377,
+        "rep_lat": 27.54522,
+        "aquifer_id": "0831",
+        "aquifer_name": "MEOQUI-DELICIAS",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -167.119
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.53589,
+          25.00065
+        ]
+      },
+      "properties": {
+        "loc_id": 12672,
+        "project_id": 634,
+        "name": "Presa La Libertad, Montemorelos, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.53589,
+        "rep_lat": 25.00065,
+        "aquifer_id": "1914",
+        "aquifer_name": "CITRÍCOLA SUR",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -88.861
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.82605,
+          23.52476
+        ]
+      },
+      "properties": {
+        "loc_id": 12608,
+        "project_id": 356,
+        "name": "Presa La Maroma, Villa de Guadalupe, San Luis Potosí",
+        "state_name": "San Luis Potosí",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -100.82605,
+        "rep_lat": 23.52476,
+        "aquifer_id": "2413",
+        "aquifer_name": "MATEHUALA-HUIZACHE",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -42.388
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.62903,
+          28.16543
+        ]
+      },
+      "properties": {
+        "loc_id": 12853,
+        "project_id": 99,
+        "name": "Presa Las Vírgenes, Delicias, Chihuahua",
+        "state_name": "Chihuahua",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -105.62903,
+        "rep_lat": 28.16543,
+        "aquifer_id": "0831",
+        "aquifer_name": "MEOQUI-DELICIAS",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -167.119
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.62026,
+          20.29966
+        ]
+      },
+      "properties": {
+        "loc_id": 12611,
+        "project_id": 528,
+        "name": "Presa Los Panales, Cabo Corrientes, Jalisco",
+        "state_name": "Jalisco",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -105.62026,
+        "rep_lat": 20.29966,
+        "aquifer_id": "1425",
+        "aquifer_name": "VISTA DEL MAR",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 0.374
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.86091,
+          27.42075
+        ]
+      },
+      "properties": {
+        "loc_id": 12731,
+        "project_id": 687,
+        "name": "Presa Los Pilares, Álamos, Sonora",
+        "state_name": "Sonora",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -108.86091,
+        "rep_lat": 27.42075,
+        "aquifer_id": "2658",
+        "aquifer_name": "SAN BERNARDO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 19.811
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.26086,
+          19.52672
+        ]
+      },
+      "properties": {
+        "loc_id": 14121,
+        "project_id": 1727,
+        "name": "Presa Madín, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.26086,
+        "rep_lat": 19.52672,
+        "aquifer_id": "0901",
+        "aquifer_name": "ZONA METROPOLITANA DE LA CD. DE MÉXICO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -480.43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.69019,
+          23.28754
+        ]
+      },
+      "properties": {
+        "loc_id": 14330,
+        "project_id": 1783,
+        "name": "Presa Milpillas, Zacatecas",
+        "state_name": "Zacatecas",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -103.69019,
+        "rep_lat": 23.28754,
+        "aquifer_id": "3203",
+        "aquifer_name": "CORRALES",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 2.009
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.72993,
+          32.70549
+        ]
+      },
+      "properties": {
+        "loc_id": 12613,
+        "project_id": 831,
+        "name": "Presa Morelos, Mexicali, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -114.72993,
+        "rep_lat": 32.70549,
+        "aquifer_id": "0210",
+        "aquifer_name": "VALLE DE MEXICALI",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -432.044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.02816,
+          30.03035
+        ]
+      },
+      "properties": {
+        "loc_id": 14448,
+        "project_id": 1805,
+        "name": "Presa Palanganas, Chihuahua",
+        "state_name": "Chihuahua",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -108.02816,
+        "rep_lat": 30.03035,
+        "aquifer_id": "0820",
+        "aquifer_name": "IGNACIO ZARAGOZA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 70.214
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.20529,
+          23.4806
+        ]
+      },
+      "properties": {
+        "loc_id": 12827,
+        "project_id": 534,
+        "name": "Presa Picachos, Rosario, Sinaloa",
+        "state_name": "Sinaloa",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -106.20529,
+        "rep_lat": 23.4806,
+        "aquifer_id": "2509",
+        "aquifer_name": "RÍO PRESIDIO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -22.109
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.31967,
+          19.94523
+        ]
+      },
+      "properties": {
+        "loc_id": 3825,
+        "project_id": 1229,
+        "name": "Presa Requena, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -99.31967,
+        "rep_lat": 19.94523,
+        "aquifer_id": "1316",
+        "aquifer_name": "TEPEJI DEL RÍO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -4.254
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.56268,
+          22.5074
+        ]
+      },
+      "properties": {
+        "loc_id": 4312,
+        "project_id": 1176,
+        "name": "Presa San Aparicio, Genaro Codina,  Zacatecas",
+        "state_name": "Zacatecas",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -102.56268,
+        "rep_lat": 22.5074,
+        "aquifer_id": "3212",
+        "aquifer_name": "OJOCALIENTE",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -17.318
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.67812,
+          23.10241
+        ]
+      },
+      "properties": {
+        "loc_id": 12828,
+        "project_id": 575,
+        "name": "Presa Santa María, Rosario, Sinaloa",
+        "state_name": "Sinaloa",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -105.67812,
+        "rep_lat": 23.10241,
+        "aquifer_id": "2510",
+        "aquifer_name": "RÍO BALUARTE",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -36.367
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.00336,
+          19.46875
+        ]
+      },
+      "properties": {
+        "loc_id": 12816,
+        "project_id": 652,
+        "name": "Presa Villa Victoria, Villa Victoria, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -100.00336,
+        "rep_lat": 19.46875,
+        "aquifer_id": "1505",
+        "aquifer_name": "VILLA VICTORIA-VALLE DE BRAVO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.351
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.76967,
+          18.27041
+        ]
+      },
+      "properties": {
+        "loc_id": 12615,
+        "project_id": 833,
+        "name": "Presa Yuribia, Tatahuicapan de Juárez, Veracruz",
+        "state_name": "Veracruz de Ignacio de la Llave",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -94.76967,
+        "rep_lat": 18.27041,
+        "aquifer_id": "3011",
+        "aquifer_name": "SOTEAPAN-HUEYAPAN",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 75.795
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.84654,
+          20.12132
+        ]
+      },
+      "properties": {
+        "loc_id": 12833,
+        "project_id": 599,
+        "name": "Proyecto Hidroeléctrico Puebla 1 (PHP1), Tlapacoya, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -97.84654,
+        "rep_lat": 20.12132,
+        "aquifer_id": "3002",
+        "aquifer_name": "TECOLUTLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 13.283
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.57192,
+          16.4675
+        ]
+      },
+      "properties": {
+        "loc_id": 4481,
+        "project_id": 600,
+        "name": "Proyecto Hidroeléctrico Río Verde, Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -97.57192,
+        "rep_lat": 16.4675,
+        "aquifer_id": "2004",
+        "aquifer_name": "JAMILTEPEC",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -8.655
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.87352,
+          18.40899
+        ]
+      },
+      "properties": {
+        "loc_id": 2340,
+        "project_id": 341,
+        "name": "Proyecto Hidroeléctrico Sierra Negra, Zoquitlán, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -96.87352,
+        "rep_lat": 18.40899,
+        "aquifer_id": "2010",
+        "aquifer_name": "TUXTEPEC",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.778
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.88025,
+          18.80213
+        ]
+      },
+      "properties": {
+        "loc_id": 12817,
+        "project_id": 368,
+        "name": "Proyecto Integral Morelos",
+        "state_name": "Morelos",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -98.88025,
+        "rep_lat": 18.80213,
+        "aquifer_id": "1702",
+        "aquifer_name": "CUAUTLA-YAUTEPEC",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -0.706
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.94447,
+          17.53426
+        ]
+      },
+      "properties": {
+        "loc_id": 12623,
+        "project_id": 512,
+        "name": "Purificadora de agua, Cuenca del Papaloapan, Santiago Jocotepec,Oaxaca",
+        "state_name": "Oaxaca",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -95.94447,
+        "rep_lat": 17.53426,
+        "aquifer_id": "2010",
+        "aquifer_name": "TUXTEPEC",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.778
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.07617,
+          19.26084
+        ]
+      },
+      "properties": {
+        "loc_id": 2344,
+        "project_id": 21,
+        "name": "Sistema de Drenaje Canal Caltongo, San Gregorio Atlapulco, Xochimilco, CDMX",
+        "state_name": "Ciudad de México",
+        "megaproject_type_id": 127,
+        "megaproject_type_name": "Sistema de drenaje (pluvial y/o residual)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Point",
+        "rep_lon": -99.07617,
+        "rep_lat": 19.26084,
+        "aquifer_id": "0901",
+        "aquifer_name": "ZONA METROPOLITANA DE LA CD. DE MÉXICO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -480.43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.91879,
+          18.36883
+        ]
+      },
+      "properties": {
+        "loc_id": 12812,
+        "project_id": 510,
+        "name": "Sistema Hidroeléctrico Coyolapa-Atzalan-Huitzilatl, Zoquitlán, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 245,
+        "megaproject_type_name": "Central hidroeléctrica",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "Point",
+        "rep_lon": -96.91879,
+        "rep_lat": 18.36883,
+        "aquifer_id": "2010",
+        "aquifer_name": "TUXTEPEC",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.778
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -110.93638,
+            29.14495
+          ],
+          [
+            -110.93537,
+            29.14445
+          ],
+          [
+            -110.9336,
+            29.14366
+          ],
+          [
+            -110.93215,
+            29.14325
+          ],
+          [
+            -110.93176,
+            29.14218
+          ],
+          [
+            -110.93128,
+            29.14142
+          ],
+          [
+            -110.93075,
+            29.14115
+          ],
+          [
+            -110.92992,
+            29.14094
+          ],
+          [
+            -110.92907,
+            29.14073
+          ],
+          [
+            -110.92734,
+            29.14024
+          ],
+          [
+            -110.92629,
+            29.13956
+          ],
+          [
+            -110.9257,
+            29.13874
+          ],
+          [
+            -110.92112,
+            29.13834
+          ],
+          [
+            -110.91708,
+            29.13725
+          ],
+          [
+            -110.91569,
+            29.13656
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 387,
+        "project_id": 584,
+        "name": "Acuaférico Ramal Norte, Sonora",
+        "state_name": "Sonora",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -110.92629,
+        "rep_lat": 29.13956,
+        "aquifer_id": "2621",
+        "aquifer_name": "MESA DEL SERI-LA VICTORIA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -49.603
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -99.00981,
+            19.73741
+          ],
+          [
+            -99.02171,
+            19.89972
+          ],
+          [
+            -99.00981,
+            20.1382
+          ],
+          [
+            -99.03162,
+            20.31868
+          ],
+          [
+            -98.988,
+            20.35587
+          ],
+          [
+            -98.96261,
+            20.38311
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 1304,
+        "project_id": 870,
+        "name": "Acueducto Actopan-Santiago de Anaya, Santiago de Anaya, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -99.00981,
+        "rep_lat": 20.1382,
+        "aquifer_id": "1313",
+        "aquifer_name": "ACTOPAN - SANTIAGO DE ANAYA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 53.144
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -98.87849,
+            18.79996
+          ],
+          [
+            -98.88483,
+            18.79277
+          ],
+          [
+            -98.89294,
+            18.78054
+          ],
+          [
+            -98.89745,
+            18.77706
+          ],
+          [
+            -98.90236,
+            18.78134
+          ],
+          [
+            -98.90504,
+            18.78266
+          ],
+          [
+            -98.90864,
+            18.77426
+          ],
+          [
+            -98.91817,
+            18.78008
+          ],
+          [
+            -98.92155,
+            18.78391
+          ],
+          [
+            -98.93637,
+            18.78809
+          ],
+          [
+            -98.93701,
+            18.78984
+          ],
+          [
+            -98.9358,
+            18.79632
+          ],
+          [
+            -98.94058,
+            18.79545
+          ],
+          [
+            -98.94528,
+            18.79585
+          ],
+          [
+            -98.9487,
+            18.7972
+          ],
+          [
+            -98.95184,
+            18.79943
+          ],
+          [
+            -98.95419,
+            18.79855
+          ],
+          [
+            -98.9574,
+            18.80085
+          ],
+          [
+            -98.96026,
+            18.79848
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 12319,
+        "project_id": 355,
+        "name": "Acueducto del Proyecto Integral Morelos (PIM)",
+        "state_name": "Morelos",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -98.92155,
+        "rep_lat": 18.78391,
+        "aquifer_id": "1702",
+        "aquifer_name": "CUAUTLA-YAUTEPEC",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -0.706
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -99.27456,
+            25.72338
+          ],
+          [
+            -99.28958,
+            25.74211
+          ],
+          [
+            -99.34041,
+            25.75148
+          ],
+          [
+            -99.4041,
+            25.71878
+          ],
+          [
+            -99.49126,
+            25.67251
+          ],
+          [
+            -99.59524,
+            25.63189
+          ],
+          [
+            -99.68073,
+            25.60689
+          ],
+          [
+            -99.76968,
+            25.59126
+          ],
+          [
+            -99.87437,
+            25.57488
+          ],
+          [
+            -99.94946,
+            25.57592
+          ],
+          [
+            -100.06627,
+            25.59076
+          ],
+          [
+            -100.14021,
+            25.60639
+          ],
+          [
+            -100.16996,
+            25.61068
+          ],
+          [
+            -100.18781,
+            25.64895
+          ],
+          [
+            -100.23342,
+            25.66647
+          ],
+          [
+            -100.29986,
+            25.65629
+          ],
+          [
+            -100.36629,
+            25.67291
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 3140,
+        "project_id": 1242,
+        "name": "Acueducto El Cuchillo, Monterrey, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -99.76968,
+        "rep_lat": 25.59126,
+        "aquifer_id": "1924",
+        "aquifer_name": "EL CARMEN-SALINAS-VICTORIA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -39.174
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -100.25942,
+            21.62041
+          ],
+          [
+            -100.27321,
+            21.63065
+          ],
+          [
+            -100.29284,
+            21.63755
+          ],
+          [
+            -100.33553,
+            21.66974
+          ],
+          [
+            -100.39703,
+            21.72249
+          ],
+          [
+            -100.46953,
+            21.72773
+          ],
+          [
+            -100.68381,
+            21.77786
+          ],
+          [
+            -100.70556,
+            21.80179
+          ],
+          [
+            -100.7547,
+            21.89152
+          ],
+          [
+            -100.80223,
+            21.95429
+          ],
+          [
+            -100.87836,
+            22.11023
+          ],
+          [
+            -100.91945,
+            22.13187
+          ],
+          [
+            -100.96697,
+            22.14231
+          ],
+          [
+            -100.99758,
+            22.15127
+          ],
+          [
+            -101.01531,
+            22.15574
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 2123,
+        "project_id": 1241,
+        "name": "Acueducto El Realito, Guanajuato",
+        "state_name": "Guanajuato",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -100.70556,
+        "rep_lat": 21.80179,
+        "aquifer_id": "2417",
+        "aquifer_name": "SANTA MARÍA DEL RÍO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -27.884
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -109.66451,
+            28.99324
+          ],
+          [
+            -109.7187,
+            28.97993
+          ],
+          [
+            -109.7206,
+            28.94832
+          ],
+          [
+            -109.74342,
+            28.9425
+          ],
+          [
+            -109.7805,
+            28.90422
+          ],
+          [
+            -109.82138,
+            28.88424
+          ],
+          [
+            -109.94402,
+            28.91005
+          ],
+          [
+            -110.08663,
+            28.96413
+          ],
+          [
+            -110.14557,
+            29.00488
+          ],
+          [
+            -110.2492,
+            28.99906
+          ],
+          [
+            -110.32145,
+            29.01319
+          ],
+          [
+            -110.34617,
+            29.02566
+          ],
+          [
+            -110.40227,
+            29.02649
+          ],
+          [
+            -110.43934,
+            29.04229
+          ],
+          [
+            -110.48213,
+            29.04062
+          ],
+          [
+            -110.52206,
+            29.06888
+          ],
+          [
+            -110.5867,
+            29.05642
+          ],
+          [
+            -110.74928,
+            29.03397
+          ],
+          [
+            -110.82343,
+            29.03231
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 2653,
+        "project_id": 1267,
+        "name": "Acueducto Independencia, Sonora",
+        "state_name": "Sonora",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -110.2492,
+        "rep_lat": 28.99906,
+        "aquifer_id": "2623",
+        "aquifer_name": "SANTA ROSALÍA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -0.182
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -102.65245,
+            22.81691
+          ],
+          [
+            -102.68667,
+            22.91152
+          ],
+          [
+            -102.79506,
+            23.05768
+          ],
+          [
+            -102.82453,
+            23.12415
+          ],
+          [
+            -102.85875,
+            23.14688
+          ],
+          [
+            -102.87587,
+            23.18359
+          ],
+          [
+            -102.93957,
+            23.1932
+          ],
+          [
+            -103.05555,
+            23.19233
+          ],
+          [
+            -103.16489,
+            23.15475
+          ],
+          [
+            -103.36454,
+            23.2133
+          ],
+          [
+            -103.40542,
+            23.18883
+          ],
+          [
+            -103.46817,
+            23.24563
+          ],
+          [
+            -103.52806,
+            23.20194
+          ],
+          [
+            -103.62884,
+            23.18708
+          ],
+          [
+            -103.66782,
+            23.26047
+          ],
+          [
+            -103.76194,
+            23.28318
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 16220,
+        "project_id": 1784,
+        "name": "Acueducto Milpillas, Zacatecas",
+        "state_name": "Zacatecas",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -103.16489,
+        "rep_lat": 23.15475,
+        "aquifer_id": "3214",
+        "aquifer_name": "AGUANAVAL",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -89.539
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -110.33759,
+            30.91816
+          ],
+          [
+            -110.32772,
+            30.89801
+          ],
+          [
+            -110.32209,
+            30.86979
+          ],
+          [
+            -110.31645,
+            30.85608
+          ],
+          [
+            -110.30283,
+            30.8464
+          ],
+          [
+            -110.30142,
+            30.82986
+          ],
+          [
+            -110.31927,
+            30.81291
+          ],
+          [
+            -110.32397,
+            30.79354
+          ],
+          [
+            -110.32913,
+            30.77175
+          ],
+          [
+            -110.32819,
+            30.75044
+          ],
+          [
+            -110.30705,
+            30.71894
+          ],
+          [
+            -110.28826,
+            30.68784
+          ],
+          [
+            -110.26242,
+            30.65834
+          ],
+          [
+            -110.26114,
+            30.65529
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 1029,
+        "project_id": 380,
+        "name": "Acueducto Mina Buenavista del Cobre, Cananea, Sonora",
+        "state_name": "Sonora",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -110.32397,
+        "rep_lat": 30.79354,
+        "aquifer_id": "2628",
+        "aquifer_name": "RÍO BACANUCHI",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -0.047
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -96.14985,
+            19.03824
+          ],
+          [
+            -96.14911,
+            19.04062
+          ],
+          [
+            -96.15165,
+            19.04945
+          ],
+          [
+            -96.15519,
+            19.05376
+          ],
+          [
+            -96.15891,
+            19.05649
+          ],
+          [
+            -96.16022,
+            19.05984
+          ],
+          [
+            -96.16122,
+            19.06606
+          ],
+          [
+            -96.16278,
+            19.06624
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 14390,
+        "project_id": 1795,
+        "name": "Acueducto Río Cotaxtla a Río Jamapa, Veracruz",
+        "state_name": "Veracruz de Ignacio de la Llave",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -96.15519,
+        "rep_lat": 19.05376,
+        "aquifer_id": "3008",
+        "aquifer_name": "COTAXTLA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -29.205
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -99.37925,
+            24.94066
+          ],
+          [
+            -99.51086,
+            25.01069
+          ],
+          [
+            -99.65678,
+            25.05735
+          ],
+          [
+            -99.7678,
+            25.08876
+          ],
+          [
+            -99.86794,
+            25.11985
+          ],
+          [
+            -99.94781,
+            25.19567
+          ],
+          [
+            -100.01361,
+            25.24226
+          ],
+          [
+            -100.03364,
+            25.37676
+          ],
+          [
+            -100.05367,
+            25.43362
+          ],
+          [
+            -100.12234,
+            25.50853
+          ],
+          [
+            -100.14523,
+            25.57823
+          ],
+          [
+            -100.16366,
+            25.61668
+          ],
+          [
+            -100.21484,
+            25.64485
+          ],
+          [
+            -100.25395,
+            25.66699
+          ],
+          [
+            -100.35049,
+            25.67419
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 1768,
+        "project_id": 1052,
+        "name": "Acueducto Río Pilón-Monterrey, Nuevo León",
+        "state_name": "Nuevo León",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -99.94781,
+        "rep_lat": 25.19567,
+        "aquifer_id": "1912",
+        "aquifer_name": "CITRÍCOLA NORTE",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -57.517
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -109.94809,
+            27.61213
+          ],
+          [
+            -109.95621,
+            27.62133
+          ],
+          [
+            -109.988,
+            27.61303
+          ],
+          [
+            -110.02134,
+            27.61233
+          ],
+          [
+            -110.04203,
+            27.59883
+          ],
+          [
+            -110.07387,
+            27.59148
+          ],
+          [
+            -110.11837,
+            27.59691
+          ],
+          [
+            -110.20464,
+            27.61556
+          ],
+          [
+            -110.2845,
+            27.63449
+          ],
+          [
+            -110.31189,
+            27.65803
+          ],
+          [
+            -110.35432,
+            27.68077
+          ],
+          [
+            -110.38185,
+            27.72251
+          ],
+          [
+            -110.49354,
+            27.87782
+          ],
+          [
+            -110.52298,
+            27.89833
+          ],
+          [
+            -110.63063,
+            27.94152
+          ],
+          [
+            -110.70189,
+            27.95687
+          ],
+          [
+            -110.76329,
+            27.95451
+          ],
+          [
+            -110.85954,
+            27.95597
+          ],
+          [
+            -110.88732,
+            27.93621
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 404,
+        "project_id": 583,
+        "name": "Acueducto Río Yaqui-Guaymas, Sonora",
+        "state_name": "Sonora",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -110.38185,
+        "rep_lat": 27.72251,
+        "aquifer_id": "2640",
+        "aquifer_name": "VALLE DEL YAQUI",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 11.734
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -98.98723,
+            19.5733
+          ],
+          [
+            -98.74637,
+            19.71157
+          ],
+          [
+            -98.46253,
+            19.82681
+          ],
+          [
+            -98.29301,
+            19.98594
+          ],
+          [
+            -98.20251,
+            20.02972
+          ],
+          [
+            -98.17002,
+            20.06124
+          ],
+          [
+            -98.12899,
+            20.11836
+          ],
+          [
+            -98.04153,
+            20.18053
+          ],
+          [
+            -98.01027,
+            20.21069
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 1305,
+        "project_id": 885,
+        "name": "Acueducto Tecolutla-Necaxa, Puebla",
+        "state_name": "México",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -98.46253,
+        "rep_lat": 19.82681,
+        "aquifer_id": "1319",
+        "aquifer_name": "TECOCOMULCO",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 17.344
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -98.9864,
+            19.77062
+          ],
+          [
+            -98.99316,
+            19.78547
+          ],
+          [
+            -98.98865,
+            19.85761
+          ],
+          [
+            -99.01121,
+            19.89367
+          ],
+          [
+            -98.99542,
+            19.93926
+          ],
+          [
+            -98.9458,
+            20.05583
+          ],
+          [
+            -98.95595,
+            20.15643
+          ],
+          [
+            -98.96159,
+            20.23369
+          ],
+          [
+            -99.02587,
+            20.30246
+          ],
+          [
+            -99.03489,
+            20.36061
+          ],
+          [
+            -99.1736,
+            20.53813
+          ],
+          [
+            -99.22773,
+            20.54658
+          ],
+          [
+            -99.26043,
+            20.54552
+          ],
+          [
+            -99.31907,
+            20.52968
+          ],
+          [
+            -99.42282,
+            20.51067
+          ],
+          [
+            -99.46116,
+            20.50433
+          ],
+          [
+            -99.52882,
+            20.45362
+          ],
+          [
+            -99.56603,
+            20.43143
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 1303,
+        "project_id": 649,
+        "name": "Acueducto Valle del Mezquital, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -99.02587,
+        "rep_lat": 20.30246,
+        "aquifer_id": "1313",
+        "aquifer_name": "ACTOPAN - SANTIAGO DE ANAYA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 53.144
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -100.65852,
+            23.63979
+          ],
+          [
+            -100.64882,
+            23.63202
+          ],
+          [
+            -100.65189,
+            23.62189
+          ],
+          [
+            -100.66522,
+            23.60497
+          ],
+          [
+            -100.67193,
+            23.58164
+          ],
+          [
+            -100.67977,
+            23.57491
+          ],
+          [
+            -100.6884,
+            23.55419
+          ],
+          [
+            -100.6961,
+            23.54759
+          ],
+          [
+            -100.72334,
+            23.537
+          ],
+          [
+            -100.73325,
+            23.52863
+          ],
+          [
+            -100.73382,
+            23.5221
+          ],
+          [
+            -100.74016,
+            23.51857
+          ],
+          [
+            -100.74544,
+            23.5234
+          ],
+          [
+            -100.76519,
+            23.52988
+          ],
+          [
+            -100.77688,
+            23.53053
+          ],
+          [
+            -100.78922,
+            23.52765
+          ],
+          [
+            -100.79115,
+            23.53112
+          ],
+          [
+            -100.81576,
+            23.5306
+          ],
+          [
+            -100.82105,
+            23.52499
+          ],
+          [
+            -100.83445,
+            23.52606
+          ],
+          [
+            -100.83908,
+            23.53087
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 12327,
+        "project_id": 161,
+        "name": "Acueducto Villa de Guadalupe, Villa de Guadalupe, San Luis Potosí",
+        "state_name": "San Luis Potosí",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -100.72334,
+        "rep_lat": 23.537,
+        "aquifer_id": "2407",
+        "aquifer_name": "CEDRAL-MATEHUALA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -0.269
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -114.98703,
+            32.6453
+          ],
+          [
+            -114.98746,
+            32.62665
+          ],
+          [
+            -114.98974,
+            32.62427
+          ],
+          [
+            -115.01321,
+            32.61448
+          ],
+          [
+            -115.19313,
+            32.61419
+          ],
+          [
+            -115.20087,
+            32.61545
+          ],
+          [
+            -115.2215,
+            32.61444
+          ],
+          [
+            -115.25279,
+            32.61474
+          ],
+          [
+            -115.25994,
+            32.61616
+          ],
+          [
+            -115.27314,
+            32.61442
+          ],
+          [
+            -115.27394,
+            32.59053
+          ],
+          [
+            -115.28156,
+            32.58578
+          ],
+          [
+            -115.29381,
+            32.58322
+          ],
+          [
+            -115.30056,
+            32.56478
+          ],
+          [
+            -115.29728,
+            32.56228
+          ],
+          [
+            -115.30475,
+            32.55196
+          ],
+          [
+            -115.36988,
+            32.53461
+          ],
+          [
+            -115.39116,
+            32.53357
+          ],
+          [
+            -115.39424,
+            32.5279
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 12304,
+        "project_id": 1218,
+        "name": "Acueducto Villahermosa-El Choropo, Mexicali, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -115.19313,
+        "rep_lat": 32.61419,
+        "aquifer_id": "0210",
+        "aquifer_name": "VALLE DE MEXICALI",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -432.044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -100.05505,
+            19.46077
+          ],
+          [
+            -100.05676,
+            19.46032
+          ],
+          [
+            -100.05637,
+            19.45946
+          ],
+          [
+            -100.05876,
+            19.45728
+          ],
+          [
+            -100.06088,
+            19.45619
+          ],
+          [
+            -100.0628,
+            19.4557
+          ],
+          [
+            -100.06289,
+            19.45429
+          ],
+          [
+            -100.06161,
+            19.45309
+          ],
+          [
+            -100.0616,
+            19.45121
+          ],
+          [
+            -100.06246,
+            19.45122
+          ],
+          [
+            -100.06169,
+            19.44769
+          ],
+          [
+            -100.06122,
+            19.44688
+          ],
+          [
+            -100.06134,
+            19.44525
+          ],
+          [
+            -100.06038,
+            19.44112
+          ],
+          [
+            -100.05969,
+            19.43973
+          ],
+          [
+            -100.05878,
+            19.43646
+          ],
+          [
+            -100.05761,
+            19.4367
+          ],
+          [
+            -100.05913,
+            19.43375
+          ],
+          [
+            -100.05745,
+            19.43252
+          ],
+          [
+            -100.05687,
+            19.43135
+          ],
+          [
+            -100.05724,
+            19.43021
+          ],
+          [
+            -100.05817,
+            19.4291
+          ],
+          [
+            -100.05695,
+            19.42775
+          ],
+          [
+            -100.05776,
+            19.4256
+          ],
+          [
+            -100.05653,
+            19.42429
+          ],
+          [
+            -100.05675,
+            19.4201
+          ],
+          [
+            -100.0571,
+            19.41783
+          ],
+          [
+            -100.0562,
+            19.4159
+          ],
+          [
+            -100.05416,
+            19.41481
+          ],
+          [
+            -100.05425,
+            19.41389
+          ],
+          [
+            -100.05281,
+            19.41162
+          ],
+          [
+            -100.051,
+            19.4117
+          ],
+          [
+            -100.05034,
+            19.41044
+          ],
+          [
+            -100.04949,
+            19.41036
+          ],
+          [
+            -100.04999,
+            19.40868
+          ],
+          [
+            -100.04972,
+            19.40667
+          ],
+          [
+            -100.04664,
+            19.40547
+          ],
+          [
+            -100.04688,
+            19.40315
+          ],
+          [
+            -100.0483,
+            19.40178
+          ],
+          [
+            -100.04928,
+            19.40167
+          ],
+          [
+            -100.05146,
+            19.40055
+          ],
+          [
+            -100.05343,
+            19.40075
+          ],
+          [
+            -100.05724,
+            19.39901
+          ],
+          [
+            -100.05813,
+            19.40026
+          ],
+          [
+            -100.06024,
+            19.39862
+          ],
+          [
+            -100.06193,
+            19.39874
+          ],
+          [
+            -100.06243,
+            19.39798
+          ],
+          [
+            -100.0646,
+            19.39798
+          ],
+          [
+            -100.07032,
+            19.39521
+          ],
+          [
+            -100.07144,
+            19.3939
+          ],
+          [
+            -100.07412,
+            19.3899
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 1022,
+        "project_id": 653,
+        "name": "Canal Ing. Héctor. Martínez de Meza, Jiquipilco, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 250,
+        "megaproject_type_name": "Presa / complejo de presas (incluye obra hidráulica: compuertas, embalses)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "LineString",
+        "rep_lon": -100.05675,
+        "rep_lat": 19.4201,
+        "aquifer_id": "1505",
+        "aquifer_name": "VILLA VICTORIA-VALLE DE BRAVO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.351
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -115.39531,
+              32.53096
+            ],
+            [
+              -115.40515,
+              32.53096
+            ],
+            [
+              -115.39883,
+              32.51281
+            ],
+            [
+              -115.38839,
+              32.51291
+            ],
+            [
+              -115.37826,
+              32.52829
+            ],
+            [
+              -115.38118,
+              32.5307
+            ],
+            [
+              -115.39066,
+              32.53096
+            ],
+            [
+              -115.3906,
+              32.53322
+            ],
+            [
+              -115.39626,
+              32.53317
+            ],
+            [
+              -115.39531,
+              32.53096
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 396,
+        "project_id": 582,
+        "name": "Cervecera Constellation Brands, Mexicali, Baja California",
+        "state_name": "Baja California",
+        "megaproject_type_id": 248,
+        "megaproject_type_name": "Planta de producción industrial (alcoholera, refresquera, embotelladora de agua, industria automotriz)",
+        "conflict_type_key": "sobreexplotacion",
+        "conflict_type_label": "Sobreexplotación y acaparamiento",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "Polygon",
+        "rep_lon": -115.392434,
+        "rep_lat": 32.5206,
+        "aquifer_id": "0210",
+        "aquifer_name": "VALLE DE MEXICALI",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -432.044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -98.75573,
+              19.66801
+            ],
+            [
+              -98.75754,
+              19.67646
+            ],
+            [
+              -98.76634,
+              19.68331
+            ]
+          ],
+          [
+            [
+              -98.82178,
+              19.49811
+            ],
+            [
+              -98.82734,
+              19.50098
+            ],
+            [
+              -98.83524,
+              19.51148
+            ]
+          ],
+          [
+            [
+              -98.78588,
+              19.39089
+            ],
+            [
+              -98.79788,
+              19.39204
+            ],
+            [
+              -98.80275,
+              19.39446
+            ],
+            [
+              -98.8207,
+              19.3978
+            ],
+            [
+              -98.82611,
+              19.39494
+            ],
+            [
+              -98.84391,
+              19.3913
+            ],
+            [
+              -98.86259,
+              19.39248
+            ],
+            [
+              -98.87844,
+              19.39958
+            ],
+            [
+              -98.8821,
+              19.40381
+            ],
+            [
+              -98.89388,
+              19.4048
+            ],
+            [
+              -98.91139,
+              19.41085
+            ],
+            [
+              -98.91035,
+              19.42212
+            ]
+          ],
+          [
+            [
+              -98.77184,
+              19.39407
+            ],
+            [
+              -98.77605,
+              19.39206
+            ],
+            [
+              -98.79044,
+              19.39827
+            ],
+            [
+              -98.87897,
+              19.42663
+            ],
+            [
+              -98.89933,
+              19.42509
+            ],
+            [
+              -98.90682,
+              19.42071
+            ],
+            [
+              -98.92444,
+              19.42529
+            ],
+            [
+              -98.92565,
+              19.44372
+            ],
+            [
+              -98.93459,
+              19.45592
+            ]
+          ],
+          [
+            [
+              -98.78375,
+              19.4075
+            ],
+            [
+              -98.80111,
+              19.40863
+            ],
+            [
+              -98.81723,
+              19.41806
+            ],
+            [
+              -98.82368,
+              19.43129
+            ],
+            [
+              -98.83719,
+              19.44554
+            ],
+            [
+              -98.84919,
+              19.45225
+            ],
+            [
+              -98.86114,
+              19.45195
+            ],
+            [
+              -98.88167,
+              19.44358
+            ],
+            [
+              -98.90538,
+              19.44646
+            ],
+            [
+              -98.91784,
+              19.44558
+            ],
+            [
+              -98.92359,
+              19.45347
+            ],
+            [
+              -98.9413,
+              19.45811
+            ],
+            [
+              -98.94945,
+              19.46411
+            ]
+          ],
+          [
+            [
+              -98.84277,
+              19.46477
+            ],
+            [
+              -98.85911,
+              19.47316
+            ],
+            [
+              -98.86442,
+              19.47319
+            ],
+            [
+              -98.89706,
+              19.48293
+            ],
+            [
+              -98.90493,
+              19.47984
+            ],
+            [
+              -98.92039,
+              19.48249
+            ],
+            [
+              -98.94225,
+              19.48375
+            ]
+          ],
+          [
+            [
+              -98.80566,
+              19.45331
+            ],
+            [
+              -98.82574,
+              19.47174
+            ],
+            [
+              -98.83589,
+              19.47587
+            ],
+            [
+              -98.8501,
+              19.47491
+            ],
+            [
+              -98.85834,
+              19.47842
+            ],
+            [
+              -98.87003,
+              19.4794
+            ],
+            [
+              -98.87228,
+              19.48564
+            ],
+            [
+              -98.8807,
+              19.48789
+            ],
+            [
+              -98.88699,
+              19.48312
+            ],
+            [
+              -98.89729,
+              19.48638
+            ],
+            [
+              -98.93854,
+              19.48775
+            ],
+            [
+              -98.94249,
+              19.48571
+            ]
+          ],
+          [
+            [
+              -98.79207,
+              19.46232
+            ],
+            [
+              -98.80556,
+              19.47712
+            ],
+            [
+              -98.81153,
+              19.47709
+            ],
+            [
+              -98.81864,
+              19.48212
+            ],
+            [
+              -98.82422,
+              19.48101
+            ],
+            [
+              -98.82765,
+              19.48549
+            ],
+            [
+              -98.83829,
+              19.49029
+            ],
+            [
+              -98.85245,
+              19.50885
+            ],
+            [
+              -98.86836,
+              19.50918
+            ],
+            [
+              -98.87798,
+              19.49942
+            ],
+            [
+              -98.89907,
+              19.50582
+            ],
+            [
+              -98.91505,
+              19.5041
+            ],
+            [
+              -98.93468,
+              19.50737
+            ],
+            [
+              -98.94884,
+              19.50244
+            ]
+          ],
+          [
+            [
+              -98.80364,
+              19.49783
+            ],
+            [
+              -98.814,
+              19.50429
+            ],
+            [
+              -98.83632,
+              19.51201
+            ],
+            [
+              -98.84309,
+              19.51933
+            ],
+            [
+              -98.85162,
+              19.52311
+            ],
+            [
+              -98.85818,
+              19.52975
+            ],
+            [
+              -98.86838,
+              19.53009
+            ],
+            [
+              -98.87728,
+              19.52434
+            ],
+            [
+              -98.88475,
+              19.53129
+            ],
+            [
+              -98.89358,
+              19.53453
+            ],
+            [
+              -98.91184,
+              19.53153
+            ],
+            [
+              -98.92581,
+              19.53206
+            ],
+            [
+              -98.92986,
+              19.51914
+            ],
+            [
+              -98.93596,
+              19.5177
+            ]
+          ],
+          [
+            [
+              -98.80763,
+              19.54579
+            ],
+            [
+              -98.81579,
+              19.5444
+            ],
+            [
+              -98.82612,
+              19.53937
+            ],
+            [
+              -98.83363,
+              19.5389
+            ],
+            [
+              -98.84707,
+              19.54546
+            ],
+            [
+              -98.85361,
+              19.54189
+            ],
+            [
+              -98.86177,
+              19.54594
+            ],
+            [
+              -98.8746,
+              19.54267
+            ],
+            [
+              -98.88676,
+              19.54375
+            ],
+            [
+              -98.89452,
+              19.54762
+            ],
+            [
+              -98.90635,
+              19.54663
+            ],
+            [
+              -98.91227,
+              19.5422
+            ],
+            [
+              -98.92889,
+              19.53696
+            ],
+            [
+              -98.93193,
+              19.5332
+            ],
+            [
+              -98.93552,
+              19.51834
+            ],
+            [
+              -98.95239,
+              19.51384
+            ]
+          ],
+          [
+            [
+              -98.77472,
+              19.56065
+            ],
+            [
+              -98.7806,
+              19.56335
+            ],
+            [
+              -98.79069,
+              19.57598
+            ],
+            [
+              -98.81132,
+              19.57896
+            ],
+            [
+              -98.81975,
+              19.57342
+            ],
+            [
+              -98.8321,
+              19.5764
+            ],
+            [
+              -98.83782,
+              19.57186
+            ],
+            [
+              -98.85198,
+              19.57172
+            ],
+            [
+              -98.85951,
+              19.56562
+            ],
+            [
+              -98.86644,
+              19.56803
+            ],
+            [
+              -98.87713,
+              19.57513
+            ],
+            [
+              -98.883,
+              19.58406
+            ],
+            [
+              -98.89189,
+              19.58789
+            ],
+            [
+              -98.90378,
+              19.58931
+            ],
+            [
+              -98.92426,
+              19.5764
+            ],
+            [
+              -98.92969,
+              19.56477
+            ],
+            [
+              -98.94681,
+              19.54221
+            ]
+          ],
+          [
+            [
+              -98.79486,
+              19.6345
+            ],
+            [
+              -98.80827,
+              19.64485
+            ],
+            [
+              -98.82318,
+              19.66116
+            ],
+            [
+              -98.85841,
+              19.66655
+            ],
+            [
+              -98.88302,
+              19.6696
+            ]
+          ],
+          [
+            [
+              -98.73525,
+              19.66755
+            ],
+            [
+              -98.74526,
+              19.67671
+            ],
+            [
+              -98.76863,
+              19.68391
+            ],
+            [
+              -98.7725,
+              19.69258
+            ],
+            [
+              -98.78402,
+              19.69775
+            ],
+            [
+              -98.79783,
+              19.69996
+            ],
+            [
+              -98.81072,
+              19.69674
+            ],
+            [
+              -98.81934,
+              19.68902
+            ],
+            [
+              -98.82924,
+              19.68953
+            ],
+            [
+              -98.83333,
+              19.68182
+            ],
+            [
+              -98.84293,
+              19.67862
+            ],
+            [
+              -98.85371,
+              19.68121
+            ],
+            [
+              -98.8727,
+              19.67301
+            ],
+            [
+              -98.89532,
+              19.66742
+            ],
+            [
+              -98.91489,
+              19.64129
+            ],
+            [
+              -98.91708,
+              19.63624
+            ],
+            [
+              -98.91765,
+              19.61756
+            ],
+            [
+              -98.92028,
+              19.61514
+            ],
+            [
+              -98.92448,
+              19.59312
+            ],
+            [
+              -98.92711,
+              19.58732
+            ],
+            [
+              -98.93963,
+              19.57551
+            ],
+            [
+              -98.94538,
+              19.56182
+            ],
+            [
+              -98.94687,
+              19.53728
+            ],
+            [
+              -98.95572,
+              19.52528
+            ],
+            [
+              -98.94933,
+              19.5038
+            ],
+            [
+              -98.94236,
+              19.48503
+            ],
+            [
+              -98.94983,
+              19.47077
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 4592,
+        "project_id": 175,
+        "name": "Obras hidráulicas de NAICM, Texcoco, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 247,
+        "megaproject_type_name": "Entubamiento de ríos",
+        "conflict_type_key": "desplazamiento_rio",
+        "conflict_type_label": "Desplazamiento y alteración de ríos",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "MultiLineString",
+        "rep_lon": -98.86838,
+        "rep_lat": 19.53009,
+        "aquifer_id": "1507",
+        "aquifer_name": "TEXCOCO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -149.805
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -99.35912,
+            20.12954
+          ],
+          [
+            -99.35853,
+            20.12173
+          ],
+          [
+            -99.35633,
+            20.11996
+          ],
+          [
+            -99.35499,
+            20.11516
+          ],
+          [
+            -99.35109,
+            20.11719
+          ],
+          [
+            -99.34877,
+            20.11606
+          ],
+          [
+            -99.34604,
+            20.10546
+          ],
+          [
+            -99.35076,
+            20.1063
+          ],
+          [
+            -99.35512,
+            20.10122
+          ],
+          [
+            -99.35496,
+            20.09786
+          ],
+          [
+            -99.351,
+            20.09199
+          ],
+          [
+            -99.35346,
+            20.08664
+          ],
+          [
+            -99.35045,
+            20.08413
+          ],
+          [
+            -99.35081,
+            20.07974
+          ],
+          [
+            -99.34887,
+            20.07671
+          ],
+          [
+            -99.34482,
+            20.07472
+          ],
+          [
+            -99.34125,
+            20.0698
+          ],
+          [
+            -99.34698,
+            20.06422
+          ],
+          [
+            -99.34636,
+            20.06104
+          ],
+          [
+            -99.34021,
+            20.05904
+          ],
+          [
+            -99.33968,
+            20.05535
+          ],
+          [
+            -99.33655,
+            20.05358
+          ],
+          [
+            -99.33821,
+            20.05054
+          ],
+          [
+            -99.33705,
+            20.04261
+          ],
+          [
+            -99.34435,
+            20.03476
+          ],
+          [
+            -99.33884,
+            20.03189
+          ],
+          [
+            -99.34041,
+            20.02791
+          ],
+          [
+            -99.33636,
+            20.0248
+          ],
+          [
+            -99.3364,
+            20.01594
+          ],
+          [
+            -99.33092,
+            20.01399
+          ],
+          [
+            -99.32826,
+            20.01553
+          ],
+          [
+            -99.32607,
+            20.0125
+          ],
+          [
+            -99.32694,
+            20.00833
+          ],
+          [
+            -99.32507,
+            19.99173
+          ],
+          [
+            -99.32272,
+            19.9881
+          ],
+          [
+            -99.31478,
+            19.98762
+          ],
+          [
+            -99.31922,
+            19.98274
+          ],
+          [
+            -99.31159,
+            19.97738
+          ],
+          [
+            -99.31129,
+            19.97036
+          ],
+          [
+            -99.30375,
+            19.96437
+          ],
+          [
+            -99.30248,
+            19.95864
+          ],
+          [
+            -99.29651,
+            19.95164
+          ],
+          [
+            -99.29549,
+            19.94264
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 12315,
+        "project_id": 548,
+        "name": "Revestimiento del Río Tula, Atotonilco de Tula, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 247,
+        "megaproject_type_name": "Entubamiento de ríos",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -99.33705,
+        "rep_lat": 20.04261,
+        "aquifer_id": "1310",
+        "aquifer_name": "VALLE DEL MEZQUITAL",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 30.463
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -100.49997,
+            19.79853
+          ],
+          [
+            -100.56652,
+            19.57139
+          ],
+          [
+            -100.1395,
+            19.21044
+          ],
+          [
+            -100.1395,
+            19.27327
+          ],
+          [
+            -100.03413,
+            19.37271
+          ],
+          [
+            -100.02027,
+            19.4224
+          ],
+          [
+            -99.23,
+            19.41717
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 16421,
+        "project_id": 554,
+        "name": "Sistema Cutzamala, Villa de Allende, Estado de México",
+        "state_name": "México",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_project_type_fallback",
+        "geom_type": "LineString",
+        "rep_lon": -100.02027,
+        "rep_lat": 19.4224,
+        "aquifer_id": "1505",
+        "aquifer_name": "VILLA VICTORIA-VALLE DE BRAVO",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -1.351
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -98.37953,
+            19.15654
+          ],
+          [
+            -98.37716,
+            19.15573
+          ],
+          [
+            -98.37716,
+            19.15349
+          ],
+          [
+            -98.37649,
+            19.15295
+          ],
+          [
+            -98.37506,
+            19.15223
+          ],
+          [
+            -98.37459,
+            19.15178
+          ],
+          [
+            -98.37421,
+            19.15124
+          ],
+          [
+            -98.37411,
+            19.14891
+          ],
+          [
+            -98.37354,
+            19.13301
+          ],
+          [
+            -98.37354,
+            19.1322
+          ],
+          [
+            -98.36708,
+            19.12501
+          ],
+          [
+            -98.36527,
+            19.12304
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 12326,
+        "project_id": 693,
+        "name": "Sistema de Alcantarillado Sanitario y Pluvial del Parque Industrial Ciudad Textil, Huejotzingo, Puebla",
+        "state_name": "Puebla",
+        "megaproject_type_id": 127,
+        "megaproject_type_name": "Sistema de drenaje (pluvial y/o residual)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -98.37354,
+        "rep_lat": 19.13301,
+        "aquifer_id": "2104",
+        "aquifer_name": "VALLE DE PUEBLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 18.017
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -97.77154,
+            22.26589
+          ],
+          [
+            -97.81663,
+            22.25134
+          ],
+          [
+            -97.83209,
+            22.23942
+          ],
+          [
+            -97.83879,
+            22.22821
+          ],
+          [
+            -97.83776,
+            22.21318
+          ],
+          [
+            -97.84369,
+            22.20626
+          ],
+          [
+            -97.86559,
+            22.2108
+          ],
+          [
+            -97.88414,
+            22.2201
+          ],
+          [
+            -97.90424,
+            22.22392
+          ],
+          [
+            -97.91944,
+            22.21843
+          ],
+          [
+            -97.93593,
+            22.20889
+          ],
+          [
+            -97.95989,
+            22.20507
+          ],
+          [
+            -97.9854,
+            22.2127
+          ],
+          [
+            -98.00035,
+            22.2065
+          ],
+          [
+            -98.01271,
+            22.18861
+          ],
+          [
+            -98.01632,
+            22.17429
+          ],
+          [
+            -98.00524,
+            22.16045
+          ],
+          [
+            -97.9988,
+            22.15687
+          ],
+          [
+            -97.99906,
+            22.15234
+          ],
+          [
+            -98.02019,
+            22.14446
+          ],
+          [
+            -98.02895,
+            22.13349
+          ],
+          [
+            -98.03513,
+            22.12967
+          ],
+          [
+            -98.04235,
+            22.13158
+          ],
+          [
+            -98.04338,
+            22.14041
+          ],
+          [
+            -98.039,
+            22.14423
+          ],
+          [
+            -98.04363,
+            22.15067
+          ],
+          [
+            -98.05781,
+            22.14733
+          ],
+          [
+            -98.06992,
+            22.14184
+          ],
+          [
+            -98.0645,
+            22.13134
+          ],
+          [
+            -98.05317,
+            22.12895
+          ],
+          [
+            -98.03925,
+            22.12179
+          ],
+          [
+            -98.04415,
+            22.10341
+          ],
+          [
+            -98.05523,
+            22.10126
+          ],
+          [
+            -98.07301,
+            22.11009
+          ],
+          [
+            -98.08641,
+            22.11463
+          ],
+          [
+            -98.09027,
+            22.10771
+          ],
+          [
+            -98.08383,
+            22.0972
+          ],
+          [
+            -98.07249,
+            22.09458
+          ],
+          [
+            -98.05755,
+            22.09171
+          ],
+          [
+            -98.03874,
+            22.08861
+          ],
+          [
+            -98.03333,
+            22.07906
+          ],
+          [
+            -98.03487,
+            22.07046
+          ],
+          [
+            -98.05033,
+            22.0676
+          ],
+          [
+            -98.05497,
+            22.05398
+          ],
+          [
+            -98.05755,
+            22.0504
+          ],
+          [
+            -98.07945,
+            22.07046
+          ],
+          [
+            -98.10315,
+            22.08479
+          ],
+          [
+            -98.11063,
+            22.08455
+          ],
+          [
+            -98.12531,
+            22.05589
+          ],
+          [
+            -98.11939,
+            22.04682
+          ],
+          [
+            -98.10934,
+            22.043
+          ],
+          [
+            -98.10779,
+            22.03655
+          ],
+          [
+            -98.11166,
+            22.03344
+          ],
+          [
+            -98.12351,
+            22.03392
+          ],
+          [
+            -98.12892,
+            22.03727
+          ],
+          [
+            -98.1351,
+            22.05088
+          ],
+          [
+            -98.13768,
+            22.06521
+          ],
+          [
+            -98.14515,
+            22.07906
+          ],
+          [
+            -98.1552,
+            22.08359
+          ],
+          [
+            -98.16061,
+            22.07094
+          ],
+          [
+            -98.16293,
+            22.05804
+          ],
+          [
+            -98.16448,
+            22.05255
+          ],
+          [
+            -98.16654,
+            22.04801
+          ],
+          [
+            -98.17685,
+            22.05876
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 14225,
+        "project_id": 1615,
+        "name": "Trasvase del río Pánuco, Tamaulipas",
+        "state_name": "Tamaulipas",
+        "megaproject_type_id": 1,
+        "megaproject_type_name": "Acueductos / trasvases",
+        "conflict_type_key": "trasvase_despojo",
+        "conflict_type_label": "Despojo por trasvase",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "LineString",
+        "rep_lon": -98.02019,
+        "rep_lat": 22.14446,
+        "aquifer_id": "3017",
+        "aquifer_name": "TAMPICO-MISANTLA",
+        "aquifer_in_deficit": false,
+        "aquifer_dma_net_hm3": 93.954
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -99.29573,
+              19.94283
+            ],
+            [
+              -99.29253,
+              19.93893
+            ],
+            [
+              -99.28508,
+              19.93325
+            ],
+            [
+              -99.27941,
+              19.92935
+            ],
+            [
+              -99.27515,
+              19.92545
+            ],
+            [
+              -99.27089,
+              19.91871
+            ],
+            [
+              -99.26735,
+              19.91374
+            ],
+            [
+              -99.2638,
+              19.90593
+            ],
+            [
+              -99.26238,
+              19.90026
+            ],
+            [
+              -99.2599,
+              19.89742
+            ],
+            [
+              -99.25351,
+              19.89281
+            ],
+            [
+              -99.24322,
+              19.88429
+            ],
+            [
+              -99.23187,
+              19.87543
+            ],
+            [
+              -99.22158,
+              19.86798
+            ],
+            [
+              -99.21733,
+              19.85804
+            ],
+            [
+              -99.21449,
+              19.85024
+            ],
+            [
+              -99.20952,
+              19.84102
+            ],
+            [
+              -99.20207,
+              19.83108
+            ],
+            [
+              -99.19853,
+              19.82434
+            ],
+            [
+              -99.19711,
+              19.81654
+            ],
+            [
+              -99.19498,
+              19.8137
+            ],
+            [
+              -99.19001,
+              19.80909
+            ],
+            [
+              -99.18363,
+              19.80341
+            ],
+            [
+              -99.18008,
+              19.79915
+            ],
+            [
+              -99.17476,
+              19.79632
+            ],
+            [
+              -99.17121,
+              19.79312
+            ],
+            [
+              -99.16837,
+              19.78816
+            ],
+            [
+              -99.16354,
+              19.78516
+            ]
+          ],
+          [
+            [
+              -99.07762,
+              19.50389
+            ],
+            [
+              -99.06479,
+              19.52355
+            ],
+            [
+              -99.02474,
+              19.58038
+            ],
+            [
+              -99.1065,
+              19.7516
+            ],
+            [
+              -99.12866,
+              19.75199
+            ],
+            [
+              -99.14881,
+              19.76648
+            ],
+            [
+              -99.15136,
+              19.76692
+            ],
+            [
+              -99.15451,
+              19.77123
+            ],
+            [
+              -99.16372,
+              19.78543
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "loc_id": 304,
+        "project_id": 439,
+        "name": "Túnel Emisor Oriente (TEO), Tula de Allende, Hidalgo",
+        "state_name": "Hidalgo",
+        "megaproject_type_id": 127,
+        "megaproject_type_name": "Sistema de drenaje (pluvial y/o residual)",
+        "conflict_type_key": "contaminacion",
+        "conflict_type_label": "Contaminación y aguas residuales",
+        "classification_basis": "ocsa_impacts_demands",
+        "geom_type": "MultiLineString",
+        "rep_lon": -99.12866,
+        "rep_lat": 19.75199,
+        "aquifer_id": "1508",
+        "aquifer_name": "CUAUTITLÁN-PACHUCA",
+        "aquifer_in_deficit": true,
+        "aquifer_dma_net_hm3": -229.943
+      }
+    }
+  ]
+}
