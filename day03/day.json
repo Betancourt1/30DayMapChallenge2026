@@ -1,0 +1,27 @@
+{
+  "day": 3,
+  "date": "2026-11-03",
+  "theme": "Polygons",
+  "concept": "300 years of urban expansion: Chihuahua 1722–2005",
+  "sources": [
+    {
+      "id": "expansion",
+      "label": "IMPLAN Chihuahua — Crecimiento Histórico de la Mancha Urbana 1722–2005",
+      "page": "https://www.implanmunicipiochihuahua.org/",
+      "url": "https://services7.arcgis.com/6JsCPbBHS12Xob9M/arcgis/rest/services/Crec_Hist_1990_2005/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&outSR=4326",
+      "filename": "chihuahua_crecimiento_1722_2005.geojson",
+      "format": "geojson",
+      "required": true,
+      "attribution": "Datos Abiertos de la Infraestructura de Datos Espaciales (IDE) del IMPLAN Chihuahua",
+      "instructions": "Capa vectorial oficial de polígonos de expansión histórica del IMPLAN Chihuahua (1722 a 2005). Proyectar a UTM Zona 13N o métrica local."
+    }
+  ],
+  "steps": [
+    "Descargar y verificar la capa GeoJSON de polígonos de expansión histórica del IMPLAN Chihuahua.",
+    "Proyectar las geometrías poligonales a coordenadas métricas locales centradas en el valle de Chihuahua.",
+    "Ordenar cronológicamente los polígonos de cada período de crecimiento (1722 a 2005).",
+    "Asignar una rampa de color secuencial de alto contraste para evidenciar las fases virreinal, porfiriana, industrial y suburbana.",
+    "Exportar mapa vectorial SVG autocontenido con su leyenda cronológica, tabla de superficie en hectáreas y notas metodológicas."
+  ],
+  "special_rules": []
+}
