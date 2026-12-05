@@ -1,0 +1,58 @@
+{
+  "consulta_local": "2026-11-09 America/Mexico_City",
+  "download_utc_date": "2026-11-10",
+  "sources": [
+    {
+      "name": "INEGI ITER 2020",
+      "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/iter/iter_00_cpv2020_csv.zip",
+      "reference_year": 2020,
+      "unit": "personas por municipio y localidad",
+      "evidence": "censo",
+      "coverage": "2469 municipios; 126014024 personas",
+      "cadence": "edición censal fija"
+    },
+    {
+      "name": "INEGI Marco Geoestadístico 2020 / CENAPRED",
+      "url": "https://anr.cenapred.unam.mx/server/rest/services/INEGI/Marco_Geoestad%C3%ADstico_Municipios_2020/FeatureServer/7",
+      "reference_year": 2020,
+      "unit": "polígono municipal",
+      "source_crs": "EPSG:6372",
+      "download_crs": "EPSG:4326",
+      "simplification_degrees": 0.003,
+      "repairs_make_valid": 37,
+      "coverage": "2469 municipios",
+      "evidence": "límites geoestadísticos"
+    },
+    {
+      "name": "INECC ANVCC completo inundaciones",
+      "url": "https://atlasvulnerabilidad.inecc.gob.mx/geoserver/ows",
+      "metadata": "https://atlasvulnerabilidad.inecc.gob.mx/api/v2/resources/1",
+      "typeName": "geonode:vulnerabilidad_inundacion_completa",
+      "field": "clase_vulnerabilidad_actual",
+      "category": "Población (2023)",
+      "publication": "2024-09-03",
+      "metadata_last_updated": "2024-09-26",
+      "unit": "categoría ordinal municipal y valor continuo publicado",
+      "coverage": "2469 municipios; 0 clases faltantes",
+      "evidence": "evaluación modelada, no daños observados",
+      "license": "not_specified",
+      "cadence": "no especificada; portal en revisión metodológica"
+    }
+  ],
+  "cache_policy": "Originales incluidos. Descarga solo si falta el archivo. No hay imputación ni sustitución silenciosa de fuentes. Se aborta si no coincide el universo esperado.",
+  "cartography": {
+    "display_crs": "+proj=aea +lat_1=17.5 +lat_2=29.5 +lat_0=12 +lon_0=-102 +datum=WGS84 +units=m +no_defs",
+    "decorative_layers": null
+  },
+  "variables": {
+    "pct_rural": "Inferida del censo por tamaño de localidad; no ruralidad geoestadística exacta",
+    "vul_grupo": "Reagrupación de categorías publicadas; muy bajo+bajo / medio / alto+muy alto",
+    "rural_grupo": "Cortes editoriales <25 / [25,75] / >75"
+  },
+  "limitations": [
+    "Análisis ecológico sin identificación causal",
+    "No daños observados ni atribución antropogénica",
+    "No población afectada a partir de categoría municipal",
+    "No áreas calculadas a partir de polígonos simplificados"
+  ]
+}

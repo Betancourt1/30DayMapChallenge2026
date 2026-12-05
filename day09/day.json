@@ -1,0 +1,26 @@
+{
+  "day": 9,
+  "date": "2026-11-09",
+  "theme": "Urban-rural",
+  "concept": "Nairobi’s categorical urban–rural edge",
+  "sources": [
+    {
+      "id": "settlement",
+      "label": "GHSL GHS-SMOD settlement classes, epoch 2020",
+      "page": "https://human-settlement.emergency.copernicus.eu/datasets.php",
+      "url": null,
+      "filename": "nairobi_smod_2020.tif",
+      "format": "geotiff",
+      "required": true,
+      "attribution": "European Commission, Joint Research Centre, GHSL; record the exact GHS-SMOD product/release citation, DOI and licence when acquired",
+      "instructions": "Manually select the categorical GHS-SMOD settlement-model raster for epoch 2020 covering Nairobi and its peri-urban edge. Supply a georeferenced tile/subset named nairobi_smod_2020.tif. Record release, tile IDs, original URLs, CRS, resolution, no-data code, class dictionary and exact recommended citation/DOI/licence from that release. Do not substitute population counts or interpolate categories."
+    }
+  ],
+  "steps": [
+    "Select GHS-SMOD epoch 2020 and record the exact release citation, DOI, licence and class dictionary before manually saving the required GeoTIFF.",
+    "Inspect CRS, no-data and category values; crop to Nairobi’s edge in the native grid, preserving categorical values.",
+    "If reprojection is needed use nearest-neighbor resampling only, with a declared output cell size; do not bilinearly mix settlement codes.",
+    "Render the class palette and legend with epoch/release/resolution and a no-data key."
+  ],
+  "special_rules": []
+}
