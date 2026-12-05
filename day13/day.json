@@ -1,0 +1,70 @@
+{
+  "day": 13,
+  "date": "2026-11-13",
+  "theme": "Interactions",
+  "concept": "Global hazardous and recyclable waste import flows (UN Comtrade HS 3825, 8549, 2620, 3915)",
+  "sources": [
+    {
+      "id": "countries",
+      "label": "Natural Earth 110m Admin 0 Countries",
+      "page": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+      "filename": "ne_110m_admin_0_countries.zip",
+      "format": "zip",
+      "required": true,
+      "attribution": "Natural Earth (Public Domain)",
+      "instructions": "Country boundaries and ISO numeric codes for mapping waste importers and exporters."
+    },
+    {
+      "id": "comtrade_3825_world",
+      "label": "UN Comtrade 2023 HS 3825 (Chemical/clinical/hazardous waste) world imports",
+      "page": "https://comtradeplus.un.org/",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&cmdCode=3825&flowCode=M&partnerCode=0&partner2Code=0&motCode=0&customsCode=C00&format=CSV",
+      "filename": "comtrade_3825_world.csv",
+      "format": "csv",
+      "required": true,
+      "attribution": "UN Comtrade Database (United Nations)",
+      "instructions": "Annual 2023 import totals (partnerCode=0) for HS 3825; bilateral partner breakdowns for top importers are fetched by fetch_bilateral.py."
+    },
+    {
+      "id": "comtrade_8549_world",
+      "label": "UN Comtrade 2023 HS 8549 (Electrical and electronic waste / e-waste) world imports",
+      "page": "https://comtradeplus.un.org/",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&cmdCode=8549&flowCode=M&partnerCode=0&partner2Code=0&motCode=0&customsCode=C00&format=CSV",
+      "filename": "comtrade_8549_world.csv",
+      "format": "csv",
+      "required": true,
+      "attribution": "UN Comtrade Database (United Nations)",
+      "instructions": "Annual 2023 import totals (partnerCode=0) for HS 8549; bilateral partner breakdowns for top importers are fetched by fetch_bilateral.py."
+    },
+    {
+      "id": "comtrade_2620_world",
+      "label": "UN Comtrade 2023 HS 2620 (Metal-bearing slag, ash and residues) world imports",
+      "page": "https://comtradeplus.un.org/",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&cmdCode=2620&flowCode=M&partnerCode=0&partner2Code=0&motCode=0&customsCode=C00&format=CSV",
+      "filename": "comtrade_2620_world.csv",
+      "format": "csv",
+      "required": true,
+      "attribution": "UN Comtrade Database (United Nations)",
+      "instructions": "Annual 2023 import totals (partnerCode=0) for HS 2620; bilateral partner breakdowns for top importers are fetched by fetch_bilateral.py."
+    },
+    {
+      "id": "comtrade_3915_world",
+      "label": "UN Comtrade 2023 HS 3915 (Plastic waste, parings and scrap) world imports",
+      "page": "https://comtradeplus.un.org/",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&cmdCode=3915&flowCode=M&partnerCode=0&partner2Code=0&motCode=0&customsCode=C00&format=CSV",
+      "filename": "comtrade_3915_world.csv",
+      "format": "csv",
+      "required": true,
+      "attribution": "UN Comtrade Database (United Nations)",
+      "instructions": "Annual 2023 import totals (partnerCode=0) for HS 3915; bilateral partner breakdowns for top importers are fetched by fetch_bilateral.py."
+    }
+  ],
+  "steps": [
+    "Download Natural Earth 110m countries and UN Comtrade 2023 world import totals for HS 3825, 8549, 2620, and 3915.",
+    "Fetch bilateral partner breakdowns for the top importing countries of each HS waste category via UN Comtrade public preview API.",
+    "Join UN M49/ISO numeric country codes to Natural Earth country centroids and polygons in Equal Earth / Robinson projection.",
+    "Render four animated flow-map GIFs (and summary PNGs) showing directional waste corridors from exporting origins to top importing destinations."
+  ],
+  "special_rules": []
+}
