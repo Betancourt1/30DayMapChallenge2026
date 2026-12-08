@@ -5,7 +5,7 @@ Cada proyecto vive en la carpeta de su día de noviembre. Usa este índice para 
 | Día | Proyecto | Dónde abrirlo |
 | --- | --- | --- |
 | 01 · Points | Bibliotecas públicas de México | [Mapa](day01/bibliotecas.png) · [metodología](day01/MAP.md) · [dataset](day01/DATASET.md) |
-| 02 · Lines | Viajes de MiBici por hora, septiembre de 2026 | [Código, instrucciones y datos](day02/mibici-septiembre/). Video original de Codex (`day02/mibici-septiembre/video_viajes_por_hora.mp4`, conservado solo localmente por tamaño). No se recuperó el HTML. |
+| 02 · Lines | Viajes de MiBici por hora, septiembre de 2026 | [Código, instrucciones y datos](day02/mibici-septiembre/). [Video original de Codex](day02/mibici-septiembre/video_viajes_por_hora.mp4), conservado solo localmente por tamaño. [HTML de Kepler.gl](day02/mibici-septiembre/mapa_viajes.html) regenerado localmente a partir de los datos agregados; no es el HTML original. |
 | 03 · Polygons | Expansión urbana | [Chihuahua](day03/output/day03-chihuahua-expansion.png) · [CDMX](day03/output/day03-cdmx.png) · [GDL](day03/output/day03-gdl.png) · [Torreón](day03/output/day03-torreon.png) · [comparador HTML](day03/output/day03-expansion-urbana.html) |
 | 05 · Sight | Estrellas visibles en Guadalajara, Monterrey y CDMX | [Comparación](day05/cielo_2014_por_celda/resultados/comparacion.png) · [proyecto por celda](day05/cielo_2014_por_celda/) |
 | 09 · Urban–rural | Campo, ciudad y agua | [Mapa](day09/campo_ciudad_agua/outputs/campo_ciudad_agua.png) · [proyecto](day09/campo_ciudad_agua/) |
